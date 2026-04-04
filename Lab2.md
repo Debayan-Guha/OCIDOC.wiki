@@ -1,6 +1,6 @@
 # Differenece between Region,AD and FD 
 
-## Visual Hierarchy
+ Visual Hierarchy
 ```
 ┌─────────────────────────────────────────────────────────────────-┐
 │                         OCI Region (us-phoenix-1)                │
@@ -43,7 +43,7 @@
 └─────────────────────────────────────────────────────────────────-┘
 ```
 
-## Key Differences
+ Key Differences
 
 | Feature | Availability Domain (AD) | Fault Domain (FD) |
 |---------|--------------------------|-------------------|
@@ -61,7 +61,7 @@
 
 Detailed Deep Dive
 
-### Regions
+* Regions
 
 1. What is a Region?
 
@@ -87,7 +87,7 @@ A Region is a **large geographic area** that contains one or more Availability D
 > - **EMEA Regions**: London (uk-london-1), Frankfurt, Amsterdam, Zurich, Stockholm
 > - **APAC Regions**: Tokyo, Seoul, Sydney, Mumbai, Singapore, Melbourne
 
-### Availability Domains (ADs)
+* Availability Domains (ADs)
 
 1. What is an AD?
 
@@ -105,7 +105,7 @@ An Availability Domain is a **distinct data center location** within an OCI regi
 > - Geo-distributed applications requiring fault tolerance
 > - Critical workloads requiring maximum availability
 
-### Fault Domains (FDs)
+* Fault Domains (FDs)
 
 1. What is an FD?
 
