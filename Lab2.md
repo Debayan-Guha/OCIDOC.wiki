@@ -1,3 +1,48 @@
+# On-Prem vs Cloud
+
+ Detailed Comparison with Architecture Diagram
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    DEPLOYMENT ARCHITECTURES                      │
+└─────────────────────────────────────────────────────────────────┘
+
+ON-PREMISES                          CLOUD
+┌──────────────────┐                ┌──────────────────┐
+│  Your Building   │                │  Cloud Provider  │
+│                  │                │   Data Center    │
+│  ┌────────────┐  │                │                  │
+│  │  Servers   │  │                │  ┌────────────┐  │
+│  │  Storage   │  │                │  │  Compute   │  │
+│  │  Network   │  │                │  │  Storage   │  │
+│  │  Security  │  │                │  │  Network   │  │
+│  └────────────┘  │                │  │  Security  │  │
+│                  │                │  └────────────┘  │
+│ YOU MANAGE ALL   │                │   PROVIDER       │
+│ ✓ Hardware       │                │   MANAGES        │
+│ ✓ Software       │                │   ✓ Hardware     │
+│ ✓ Maintenance    │                │   ✓ Updates      │
+│ ✓ Security       │                │   ✓ Backup       │
+│ ✓ Scaling        │                │   ✓ Scaling      │
+│ ✓ Compliance     │                │   ✓ Compliance   │
+└──────────────────┘                └──────────────────┘
+```
+
+Key Characteristics
+
+| Aspect | On-Premises | Cloud |
+|--------|-------------|-------|
+| **Infrastructure** | You own and maintain | Provider owns |
+| **Capital Cost** | High upfront investment | Pay-as-you-go |
+| **Scalability** | Limited by hardware | Elastic scaling |
+| **Maintenance** | Your responsibility | Provider's responsibility |
+| **Deployment Speed** | Weeks/Months | Minutes/Hours |
+| **Security Control** | Full control | Shared responsibility |
+| **Compliance** | You ensure compliance | Provider provides tools |
+| **Flexibility** | Full customization | Predefined services |
+
+***
+
 # Differenece between Region,AD and FD 
 
  Visual Hierarchy
