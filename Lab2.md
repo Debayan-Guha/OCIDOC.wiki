@@ -1,3 +1,16 @@
+# What is Tenancy?
+
+A **tenancy** in Oracle Cloud Infrastructure (OCI) is a secure and isolated partition of OCI resources. It represents a logical entity that contains OCI resources like compute instances, networks, storage, and databases. 
+
+Key characteristics of a tenancy:
+- **Isolation**: Each tenancy is completely isolated from others, ensuring security and data privacy
+- **Unique Identity**: Every tenancy has a unique identifier and operates as a separate account
+- **Resource Management**: All OCI resources belong to a specific tenancy
+- **Access Control**: Only authorized users within the tenancy can access its resources
+
+
+***
+
 # On-Prem vs Cloud
 
  Detailed Comparison with Architecture Diagram
