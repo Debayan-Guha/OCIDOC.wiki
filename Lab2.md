@@ -1,9 +1,6 @@
-# Cloud Infrastructure Hierarchy (OCI Example)
+# Differenece between Region,AD and FD 
 
 ## Visual Hierarchy
-
-### Regional Architecture Diagram
-
 ```
 ┌─────────────────────────────────────────────────────────────────-┐
 │                         OCI Region (us-phoenix-1)                │
@@ -60,94 +57,99 @@
 
 
 
-## Detailed Deep Dive
+***
+
+Detailed Deep Dive
 
 ### Regions
 
-#### What is a Region?
+1. What is a Region?
+
 A Region is a **large geographic area** that contains one or more Availability Domains. Each region is a completely independent deployment of OCI services with its own infrastructure, management systems, and API endpoints.
 
-#### Characteristics:
-- **Geographic Independence**: Typically separated by hundreds to thousands of kilometers
-- **Complete Service Isolation**: Each region has its own services, databases, and networks
-- **Independent Operations**: Regions operate independently with their own billing, access controls, and compartments
-- **Regional Endpoints**: Each region has its own API endpoint (e.g., us-phoenix-1.oraclecloud.com)
-- **Data Residency**: Data stays within the region unless explicitly replicated
-- **Regulatory Compliance**: Enables compliance with data sovereignty and residency requirements
+>  Characteristics:
+> - **Geographic Independence**: Typically separated by hundreds to thousands of kilometers
+> - **Complete Service Isolation**: Each region has its own services, databases, and networks
+> - **Independent Operations**: Regions operate independently with their own billing, access controls, and compartments
+> - **Regional Endpoints**: Each region has its own API endpoint (e.g., us-phoenix-1.oraclecloud.com)
+> - **Data Residency**: Data stays within the region unless explicitly replicated
+> - **Regulatory Compliance**: Enables compliance with data sovereignty and residency requirements
 
-#### Use Cases:
-- Global applications requiring presence in multiple geographic locations
-- Data residency compliance (GDPR, HIPAA, local regulations)
-- Disaster recovery across continents
-- Reducing latency for end users in different regions
-- Meeting local data sovereignty requirements
+> Use Cases:
+> - Global applications requiring presence in multiple geographic locations
+> - Data residency compliance (GDPR, HIPAA, local regulations)
+> - Disaster recovery across continents
+> - Reducing latency for end users in different regions
+> - Meeting local data sovereignty requirements
 
-#### OCI Regions (Examples):
-- **US Regions**: Phoenix (us-phoenix-1), Ashburn (us-ashburn-1), Sao Paulo, Toronto
-- **EMEA Regions**: London (uk-london-1), Frankfurt, Amsterdam, Zurich, Stockholm
-- **APAC Regions**: Tokyo, Seoul, Sydney, Mumbai, Singapore, Melbourne
+> OCI Regions (Examples):
+> - **US Regions**: Phoenix (us-phoenix-1), Ashburn (us-ashburn-1), Sao Paulo, Toronto
+> - **EMEA Regions**: London (uk-london-1), Frankfurt, Amsterdam, Zurich, Stockholm
+> - **APAC Regions**: Tokyo, Seoul, Sydney, Mumbai, Singapore, Melbourne
 
 ### Availability Domains (ADs)
 
-#### What is an AD?
+1. What is an AD?
+
 An Availability Domain is a **distinct data center location** within an OCI region. Each AD is geographically isolated from other ADs in the same region.
 
-#### Characteristics:
-- **Physical Isolation**: Separate physical facilities with independent infrastructure
-- **Independent Infrastructure**: Each AD has its own power supplies, cooling systems, and network connectivity
-- **Geographic Distribution**: Typically spread several kilometers apart to protect against regional disasters
-- **Network Redundancy**: Each AD connects to the internet independently
-- **High Availability**: Deploying resources across multiple ADs ensures your application survives AD-level failures
+> Characteristics:
+> - **Physical Isolation**: Separate physical facilities with independent infrastructure
+> - **Independent Infrastructure**: Each AD has its own power supplies, cooling systems, and network connectivity
+> - **Geographic Distribution**: Typically spread several kilometers apart to protect against regional disasters
+> - **Network Redundancy**: Each AD connects to the internet independently
+> - **High Availability**: Deploying resources across multiple ADs ensures your application survives AD-level failures
 
-#### Use Cases:
-- Multi-AD deployments for disaster recovery
-- Geo-distributed applications requiring fault tolerance
-- Critical workloads requiring maximum availability
+> Use Cases:
+> - Multi-AD deployments for disaster recovery
+> - Geo-distributed applications requiring fault tolerance
+> - Critical workloads requiring maximum availability
 
 ### Fault Domains (FDs)
 
-#### What is an FD?
+1. What is an FD?
+
 A Fault Domain is a **logical grouping of hardware** within a single Availability Domain. Think of it as a shared infrastructure unit like a server rack.
 
-#### Characteristics:
-- **Hardware Grouping**: Represents servers that share common infrastructure (power, cooling, network switch)
-- **Limited Scope**: Exists only within a single AD
-- **Fixed Count**: OCI provides exactly 3 Fault Domains per AD
-- **Maintenance Windows**: OCI ensures only one FD undergoes maintenance at a time
-- **Planned Outage Protection**: Provides protection against planned and unplanned infrastructure maintenance
-#### Why 3 Fault Domains?
+> Characteristics:
+> - **Hardware Grouping**: Represents servers that share common infrastructure (power, cooling, network switch)
+> - **Limited Scope**: Exists only within a single AD
+> - **Fixed Count**: OCI provides exactly 3 Fault Domains per AD
+> - **Maintenance Windows**: OCI ensures only one FD undergoes maintenance at a time
+> - **Planned Outage Protection**: Provides protection against planned and unplanned infrastructure maintenance
+2. Why 3 Fault Domains?
 - **Resilience**: Can lose one FD and still have 2 operating
 - **Maintenance**: Can maintain one FD while others serve traffic
 - **Load Distribution**: Can spread 3-way redundancy
 - **Majority Consensus**: Useful for database quorums
 
-#### Automatic Spreading:
+3. Automatic Spreading:
 - OCI automatically distributes instances across FDs
 - When you provision 3 or more instances, they're automatically spread across FDs
 - This happens without any configuration needed
 
-#### Performance Characteristics:
+4. Performance Characteristics:
 - **Intra-FD Latency**: <1ms (same physical rack)
 - **Inter-FD Latency**: <1ms (within same AD)
 - **No Network Penalty**: All within same datacenter
 
-#### Use Cases:
-- **Automatic HA**: Just deploy 3 instances, OCI spreads them
-- **Database HA**: Spread DB nodes across FDs for tolerance of rack failures
-- **Web Tier HA**: Spread web servers for tolerance of switch failures
-- **Maintenance Protection**: Guaranteed one FD stays up during updates
-- Spreading compute workloads across FDs for fault tolerance
-- Database deployments with high availability requirements
-- Applications that need automatic failover capability
+> Use Cases:
+> - **Automatic HA**: Just deploy 3 instances, OCI spreads them
+> - **Database HA**: Spread DB nodes across FDs for tolerance of rack failures
+> - **Web Tier HA**: Spread web servers for tolerance of switch failures
+> - **Maintenance Protection**: Guaranteed one FD stays up during updates
+> - Spreading compute workloads across FDs for fault tolerance
+> - Database deployments with high availability requirements
+> - Applications that need automatic failover capability
 
-#### Fault Domain Examples:
+  Fault Domain Examples:
 - FD-1: Rack 1A (Servers 1-3, PSU-A, ToR-A)
 - FD-2: Rack 1B (Servers 4-6, PSU-B, ToR-B)
 - FD-3: Rack 1C (Servers 7-9, PSU-C, ToR-C)
 
-## Practical Deployment Strategies
+ Practical Deployment Strategies
 
-### Strategy 1: High Availability within a Single AD
+ Strategy 1: High Availability within a Single AD
 ```
 Availability Domain 1
 ├── Fault Domain 1 → Web Server 1
@@ -159,7 +161,7 @@ Shared Database (replicated across FDs)
 **Benefit**: Cost-effective, protects against FD-level failures
 **Trade-off**: Single point of failure at AD level
 
-### Strategy 2: Disaster Recovery Across ADs
+ Strategy 2: Disaster Recovery Across ADs
 ```
 Availability Domain 1          Availability Domain 2
 ├── FD1 → DB Primary           ├── FD1 → DB Standby
@@ -169,7 +171,7 @@ Availability Domain 1          Availability Domain 2
 **Benefit**: Maximum protection against region-wide outages
 **Trade-off**: Higher latency, increased data transfer costs
 
-## Summary Table
+ Summary Table
 
 | Deployment Level | Protection | Availability | Cost |
 |-----------------|-----------|--------------|------|
@@ -177,14 +179,14 @@ Availability Domain 1          Availability Domain 2
 | Single AD (3 FDs) | Local failures | ~99.9% | Medium |
 | Multiple ADs | Major outages | ~99.99% | High |
 
-## Related Concepts
+ Related Concepts
 
 - **Regions**: Geographic areas containing multiple ADs (e.g., us-phoenix-1, uk-london-1)
 - **Compartments**: Logical containers for organizing resources within a tenancy
 - **Network Isolation**: VCN (Virtual Cloud Network) provides additional network-level isolation
 - **Backup & Recovery**: Complements FD/AD strategy for comprehensive disaster recovery
 
-## Best Practices
+ Best Practices
 
 1. **Always distribute resources across multiple Fault Domains** within an AD for HA
 2. **Use multiple Availability Domains** for disaster recovery scenarios
