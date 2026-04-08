@@ -6,7 +6,7 @@ A Group is a collection of users who share the same access requirements.` In OCI
 * **Standard Groups:** Static collections where users are added manually.
 * **Dynamic Groups:** These do not contain users. Instead, they contain resources (like Compute instances or Functions) based on defined "matching rules". This allows resources to make authorized API calls to other services without needing hardcoded credentials.
 
-# Comparison Table: Users vs. Groups
+# Comparison : Users vs. Groups
 | Feature | User | Group |
 | :--- | :--- | :--- |
 | **Definition** | An individual identity (human or machine) | A logical collection of users |
