@@ -1,5 +1,5 @@
 # Users
-An OCI user is an individual or system account that requires access to cloud resources. Users do not have any permissions by default.
+An OCI user is an individual or system account that requires access to cloud resources. Users do not have any permissions by default.` In OCI, you cannot assign a policy directly to a single user; you must assign the policy to a group and then add the user to that group.`
 
 # Groups
 A Group is a collection of users who share the same access requirements.` In OCI, you cannot assign a policy directly to a single user; you must assign the policy to a group and then add the user to that group.`
