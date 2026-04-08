@@ -92,3 +92,14 @@ Total on Path (Root → B → E) = 10 + 0 + 0 = 10 ✓ (OK)
 Benefit: Each path has its own budget of 500.
 Leaf policies only affect ONE path.
 ```
+
+### How to create Policy
+* Step 1- Click on burger menu
+* Step 2- Navigate to Identity & Security and select the option Policies
+<img width="1888" height="807" alt="image" src="https://github.com/user-attachments/assets/b03c8c67-f1ea-4ad5-b875-9ec9dbb1a458" />
+
+* Step 3- Select the compartment inside which we want to create policy, after that click on create policy
+<img width="1914" height="759" alt="image" src="https://github.com/user-attachments/assets/b5a512da-3dd3-4ad7-b743-085dadc70690" />
+<img width="1894" height="881" alt="image" src="https://github.com/user-attachments/assets/1472ea90-2717-4640-bafd-7a73124d87df" />
+<img width="1909" height="727" alt="image" src="https://github.com/user-attachments/assets/f8dee98a-81b4-40b8-b414-a4660c91b699" />
+
