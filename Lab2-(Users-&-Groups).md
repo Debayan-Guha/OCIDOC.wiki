@@ -14,7 +14,7 @@ A Group is a collection of users who share the same access requirements.` In OCI
 | **Scope** | Global across all regions in a tenancy | Global across all regions in a tenancy |
 | **Assignment** | Belongs to one or more groups | Contains one or more users |
 
-## How to create users and groups
+# How to create users and groups
 * Step 1- Select burger menu 
 <img width="1909" height="826" alt="image" src="https://github.com/user-attachments/assets/1127d19a-d7af-4146-be7d-84303e351bee" />
 
