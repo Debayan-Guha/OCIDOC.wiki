@@ -42,7 +42,7 @@ Verbs define the level of access. They are cumulative (each higher level include
 
 
 
-### Policy Examples
+### Examples
 
 1. Network Administrator
 
