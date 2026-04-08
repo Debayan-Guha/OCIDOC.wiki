@@ -65,5 +65,30 @@ Allows a group to see everything in the tenancy but change nothing.
 ```
 Allow group Auditors to inspect all-resources in tenancy
 ```
+### Limitations
+OCI limits IAM policy statements to 500 per compartment hierarchy path (root to leaf), not per compartment. Root policies count against all paths, so place policies at leaf compartments and use TBAC(Tag-Based Access Control) for scale.
 
+***Scenario 1: Policies at Root (BAD for scaling)***
+```
+Root Compartment: 300 policy statements
+Comp A: 100 policy statements
+Comp D (leaf): 100 policy statements
 
+Total on Path (Root → A → D) = 300 + 100 + 100 = 500 ✓ (AT LIMIT)
+Total on Path (Root → B → E) = 300 + 0 + 0 = 300 ✓ (OK)
+
+Problem: Root's 300 policies affect ALL paths!
+You cannot add ANY policy to ANY compartment without checking ALL paths.
+```
+***Scenario 2: Policies at Leaf (GOOD - Recommended)***
+```
+Root Compartment: 10 policy statements
+Comp A: 10 policy statements
+Comp D (leaf): 100 policy statements
+
+Total on Path (Root → A → D) = 10 + 10 + 100 = 120 ✓ (OK)
+Total on Path (Root → B → E) = 10 + 0 + 0 = 10 ✓ (OK)
+
+Benefit: Each path has its own budget of 500.
+Leaf policies only affect ONE path.
+```
