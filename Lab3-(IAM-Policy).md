@@ -1,0 +1,69 @@
+# Identity and Access Management (IAM) Policies
+In Oracle Cloud Infrastructure (OCI), Identity and Access Management (IAM) is the framework that ensures the right people and resources have access to the right services. OCI is Secure by Default, meaning a user has zero permissions until a policy is explicitly written for their group.
+
+## Policy
+A policy is a document that specifies who can access which resources, and at what level.
+
+***The Four Policy Verbs***
+Verbs define the level of access. They are cumulative (each higher level includes the lower ones).
+
+| Verb | Access Level | Description |
+| :--- | :--- | :--- |
+| **Inspect** | Minimum | List resources without seeing metadata or confidential information. |
+| **Read** | Basic | Includes **Inspect** plus the ability to view detailed metadata and actual data. |
+| **Use** | Intermediate | Includes **Read** plus the ability to work with existing resources (e.g., stop/start a VM). |
+| **Manage** | Full | All permissions, including creating, updating, and deleting resources. |
+
+***Key Characteristics of Policies***
+| Property | Details |
+| :--- | :--- |
+| **Attachment** | Policies can be attached to the **Tenancy (Root)** or a **Compartment**. |
+| **Inheritance** | A policy applied to a parent compartment automatically applies to all sub-compartments. |
+| **Global Scope** | Policies are global; they apply across all regions within your tenancy. |
+| **Allow-Only** | You can only "Allow" access. There are no "Deny" statements (the default is already Deny). |
+| **Resource Types** | You can specify individual resources (e.g., `instances`) or families (e.g., `instance-family`). |
+
+***Policy Components (The "Who, What, Where")***
+*   **Subject**: The **Group** or **Dynamic Group** (Never an individual user).
+*   **Verb**: The action allowed (**Inspect, Read, Use, Manage**).
+*   **Resource-Type**: What you are accessing (e.g., `vpus`, `buckets`, `all-resources`).
+*   **Location**: Where the resource sits (**tenancy** or **compartment <name>**).
+*   **Conditions (Optional)**: Specific rules using `where` (e.g., `where request.region='us-ashburn-1'`).
+
+***IAM policies can be applied and managed at 2 primary levels :***
+* **Tenancy Level(Root Level) :-** Poilices applies here have the broadest scope.They apply to every resource accross the entire OCI account.
+  * **Scope :-** The entire tenancy , including all child compartments.
+  * **Management :-** Only members of the default **Administrators** group can create , update ,delete policies.
+  * **Syntax :-** ```Allow <group> to <verb> <resource> in tenancy```
+* **Compartment Level :-** Policies applied at this level are scoped only to a specific folder and its descendants.
+  * **Scope :-** Limited to the resources wwithin that specific compartment and any sub compartments nested inside it `upto 6 levels deep`.
+  * **Management :-** Can be managed by anyone with the `manage policy` permission for that specific compartment.
+  * **Syntax :-** ```Allow <group> to <verb> <resource> in compartment <compartment_name>```
+
+
+
+### Policy Examples
+
+1. Network Administrator
+
+Allows a group to manage all networking components in a specific compartment.
+```
+Allow group NetworkAdmins to manage virtual-network-family in compartment Networking
+```
+2. Instance Launcher
+
+Allows users to create and manage VMs but prevents them from changing the network.
+```
+Allow group AppDevelopers to manage instance-family in compartment Development
+```
+```
+Allow group AppDevelopers to use virtual-network-family in compartment Networking
+```
+3. Read-Only Auditor
+
+Allows a group to see everything in the tenancy but change nothing.
+```
+Allow group Auditors to inspect all-resources in tenancy
+```
+
+
