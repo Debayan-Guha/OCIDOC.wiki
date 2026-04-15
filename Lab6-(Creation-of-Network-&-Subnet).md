@@ -1,5 +1,4 @@
-# Creation of Network & Subnet
-## Steps to Create VCN
+# Steps to Create VCN
 - **Step 1:** Create a Hub-compartment and two child compartments
 <img width="1824" height="880" alt="image" src="https://github.com/user-attachments/assets/4332158a-fd15-4275-882c-5fd3555ad6a6" />
 <img width="1827" height="816" alt="image" src="https://github.com/user-attachments/assets/77d0f482-c18a-47e4-a868-66f64d9c0b11" />
