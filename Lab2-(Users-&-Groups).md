@@ -1,6 +1,16 @@
 # Users
 An OCI user is an individual or system account that requires access to cloud resources. Users do not have any permissions by default.` In OCI, you cannot assign a policy directly to a single user; you must assign the policy to a group and then add the user to that group.`
 
+***User Creation workflow***
+```
+The standard workflow in OCI:
+step 1.Create the user (global).
+step 2.Create the group (global).
+step 3.Add the user to the group.
+step 4.Create a policy (at the tenancy or compartment level) that gives the group specific permissions on St practice1 compartment.
+```
+
+
 # Groups
 A Group is a collection of users who share the same access requirements.` In OCI, you cannot assign a policy directly to a single user; you must assign the policy to a group and then add the user to that group.`
 * **Standard Groups:** Static collections where users are added manually.
