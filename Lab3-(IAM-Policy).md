@@ -40,6 +40,29 @@ Verbs define the level of access. They are cumulative (each higher level include
   * **Management :-** Can be managed by anyone with the `manage policy` permission for that specific compartment.
   * **Syntax :-** ```Allow <group> to <verb> <resource> in compartment <compartment_name>```
 
+### what is ResourseType in the Policy
+Resource-types are fixed by Oracle. You cannot create custom resource-types.(Inbuilt / Pre-defined)
+* ***Individual Resource-Types***
+
+| Service | Resource-Types |
+| :--- | :--- |
+| Networking | vcns, subnets, route-tables, security-lists, internet-gateways, nat-gateways, load-balancers, network-security-groups, drgs |
+| Compute | instances, instance-images, console-histories, volume-attachments |
+| Storage | volumes, volume-backups, buckets, objects |
+| Database | db-systems, autonomous-databases, backups |
+| Identity | users, groups, compartments, policies, dynamic-groups |
+
+* ***Family Resource-Types (Bundles)***
+
+| Family Name | Includes |
+| :--- | :--- |
+| virtual-network-family | All networking resources (VCNs, subnets, gateways, etc.) |
+| instance-family | All compute instance resources |
+| volume-family | All block storage resources |
+| object-family | All object storage resources |
+| database-family | All database resources |
+| all-resources | Every OCI resource type |
+
 
 
 ### Examples
@@ -53,7 +76,6 @@ Allow group NetworkAdmins to manage virtual-network-family in compartment Networ
 ```
 Allow group TestDebGroup to use network in compartment id <compartment_OCID>
 ```
-* ***specify the full path***
 ```
 Allow group TestDebGroup to use network in compartment St_practice:St_practice1:flipkart
 ```
@@ -71,6 +93,10 @@ Allow group AppDevelopers to use virtual-network-family in compartment Networkin
 Allows a group to see everything in the tenancy but change nothing.
 ```
 Allow group Auditors to inspect all-resources in tenancy
+```
+4. Give permission to THE COMPARTMENT ITSELF
+```
+Allow group TestDebGroup to manage compartments in compartment St_practice1:flipkart:network
 ```
 ### Limitations
 OCI limits IAM policy statements to 500 per compartment hierarchy path (root to leaf), not per compartment. Root policies count against all paths, so place policies at leaf compartments and use TBAC(Tag-Based Access Control) for scale.
