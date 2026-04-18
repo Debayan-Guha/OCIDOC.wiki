@@ -53,6 +53,10 @@ Allow group NetworkAdmins to manage virtual-network-family in compartment Networ
 ```
 Allow group TestDebGroup to use network in compartment id <compartment_OCID>
 ```
+* ***specify the full path***
+```
+Allow group TestDebGroup to use network in compartment St_practice:St_practice1:flipkart
+```
 2. Instance Launcher
 
 Allows users to create and manage VMs but prevents them from changing the network.
