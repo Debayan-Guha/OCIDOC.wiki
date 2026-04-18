@@ -40,7 +40,7 @@ Verbs define the level of access. They are cumulative (each higher level include
   * **Management :-** Can be managed by anyone with the `manage policy` permission for that specific compartment.
   * **Syntax :-** ```Allow <group> to <verb> <resource> in compartment <compartment_name>```
 
-### what is ResourseType in the Policy
+### what is Resource in the Policy
 Resource-types are fixed by Oracle. You cannot create custom resource-types.(Inbuilt / Pre-defined)
 * ***Individual Resource-Types***
 
