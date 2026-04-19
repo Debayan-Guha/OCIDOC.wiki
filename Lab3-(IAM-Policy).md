@@ -78,25 +78,54 @@ Allow group TestDebGroup to use network in compartment id <compartment_OCID>
 ```
 Allow group TestDebGroup to use network in compartment St_practice:St_practice1:flipkart
 ```
-2. Instance Launcher
-
-Allows users to create and manage VMs but prevents them from changing the network.
-```
-Allow group AppDevelopers to manage instance-family in compartment Development
-```
-```
-Allow group AppDevelopers to use virtual-network-family in compartment Networking
-```
-3. Read-Only Auditor
-
-Allows a group to see everything in the tenancy but change nothing.
-```
-Allow group Auditors to inspect all-resources in tenancy
-```
-4. Give permission to THE COMPARTMENT ITSELF
+2. Give permission to THE COMPARTMENT ITSELF
 ```
 Allow group TestDebGroup to manage compartments in compartment St_practice1:flipkart:network
 ```
+3. Writing policy of child compartment but at parent level(Here parent is flipkart)
+<img width="751" height="499" alt="image" src="https://github.com/user-attachments/assets/be09e75c-d1a8-4289-9124-5651f37586e6" />
+<img width="751" height="499" alt="image" src="https://github.com/user-attachments/assets/5b4cd7a6-555d-499a-8ea8-651228e81afa" />
+
+```
+Allow group groupName to manage instance-family in compartment St_practise1:flipkart:hub_compute_and_storage_flipkart
+This policy:
+i.Only applies to hub_compute_and_storage_flipkart
+ii.Does NOT automatically apply to other children like hub_network_flipkart
+iii.Must be explicitly written for each child compartment you want to manage
+```
+```
+Important: The dropdown does NOT mean:
+❌ The policy only applies to flipkart compartment
+❌ The policy automatically affects child compartments
+❌ You cannot target other compartments
+
+How It Works:
+Dropdown Selection: flipkart (Policy Location)
+         │
+         │ You write policy statement:
+         │ "Allow group X to manage instance-family 
+         │  in compartment St_practise1:flipkart:hub_compute..."
+         │
+         ▼
+    Policy is stored here (flipkart)
+         │
+         │ But the policy RULE points to:
+         ▼
+    hub_compute_and_storage_flipkart (Target)
+
+note:- The dropdown = where policy lives. The policy statement = what it actually does and where.
+```
+```
+What happens with this policy:
+"Allow group groupName to manage instance-family in compartment St_practise1:flipkart"
+When you create this policy at the flipkart level (dropdown = flipkart)
+It apply to:-
+i.flipkart compartment itself
+ii.hub_compute_and_storage_flipkart (child)
+iii.hub_network_flipkart (child)
+```
+
+
 ### Limitations
 OCI limits IAM policy statements to 500 per compartment hierarchy path (root to leaf), not per compartment. Root policies count against all paths, so place policies at leaf compartments and use TBAC(Tag-Based Access Control) for scale.
 
