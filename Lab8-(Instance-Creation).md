@@ -51,7 +51,7 @@ Instead of looking at raw numbers (like "2.4GHz 4-core 16GB RAM"), you look at s
 | **Location** | Can run anywhere (On-premise, AWS, Azure, OCI). | Runs exclusively on Oracle Cloud Infrastructure (OCI). |
 | **Automation** | Basic tools available for you to use. | Includes self-tuning and automatic fault detection using ML. |
 
-# Shape
+# What is Shape?
 It is a templates that determine the number of cpus, amount of memory and other resources allocate to  newly created instance.
 # Difference between VM vs Bare Metal Machine
 | Virtual Machine | Bare Metal Machine |
