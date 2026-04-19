@@ -12,14 +12,16 @@ A compartment is a logical container used to organized and isolate cloud resourc
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/2c406e93-ea9b-4fb1-a33c-a1dd303e2815" />
 
 * Step 4- To create application compartment go to root compartment(we are using St_practise1 as root which is not a root. As we are using SHA account they create me as user and assign that compartment) inside that click on create compartment
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/088ebf11-9bbb-4bf6-a084-1c9cff2a472e" />
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/c72343a6-261a-4e6d-a965-250a670e97d7" />
 
 * Step 5- To Create compartment, we have to provide the following details:
   * Name: Enter a unique name for the new compartment. This name must be unique within its parent compartment and can contain letters, numbers, periods, hyphens, and underscores.
   * Description: Enter a friendly description for the compartment.
   * Parent Compartment: Choose where this compartment will reside (often the root compartment for new applications).
   * Click Create Compartment to finalize the creation.
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/088ebf11-9bbb-4bf6-a084-1c9cff2a472e" />
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/77418d3f-f4a8-4636-8cf0-9b061d8f344a" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/3bec73de-eec2-4dc3-bde1-9e53d6c4ef09" />
 
 * Step 6- When creating a service compartment, first navigate into the application compartment(parent compartment). From there, click Create Compartment. On the create compartment page, provide the name and description for the service(child)compartment, ensuring that the parent compartment is set to your application compartment.
