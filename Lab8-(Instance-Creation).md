@@ -65,3 +65,17 @@ It is a templates that determine the number of cpus, amount of memory and other 
 ```
 Modern processors (like Intel and AMD) use hyper-threading to run two threads per core. The reliability of Ocpu is High because it gives Dedicated core where for Vcpu is a variable because it is shared threads.
 
+# How to create instance?
+Navigate to Instances: Open the navigation menu, select Compute, and then click Instances.
+Initiate Creation: Select the correct Compartment and click Create instance.
+Basic Details: Enter a Name for the instance (e.g., App-Server-01).
+Placement: Choose an Availability Domain (AD) where the instance will run.
+Image and Shape:
+Image: Choose an operating system (e.g., Oracle Linux, Ubuntu, or Windows).
+Shape: Select the CPU and memory configuration (e.g., a flexible shape like VM.Standard.E4.Flex).
+Networking:
+Select your VCN and Subnet.
+(Optional) Check Assign a public IPv4 address if you need to access it from the internet.
+Add SSH Keys (Linux): Upload your public key, paste it, or select Generate a key pair for me to download new keys immediately.
+Boot Volume: (Optional) Customize the storage size or use the default.
+Create: Click Create. The instance will show a "Provisioning" status for several minutes before turning green ("Running").
