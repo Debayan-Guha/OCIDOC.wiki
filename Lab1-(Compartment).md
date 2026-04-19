@@ -23,28 +23,22 @@ Root (Tenancy)
 ***Note :-*** We can create only 6 nested compartments inside a compartment (excluding the root)
 
 ## How to create Comapartment
-* Step 1- Login to the OCI Console
-* Step 2 - Select burger menu
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/def92c63-c189-4173-990c-0a3bad96c84e" />
+* **Step 1 :** Open burger menu
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/ebc75b50-4d33-4a18-a07e-5b2fb829d1a2" />
 
-* Step 3- Select Identity & Security, and then under that, click Compartments. 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/2c406e93-ea9b-4fb1-a33c-a1dd303e2815" />
+* **Step 2 :** Go to Identity & Security: Under the Identity section, select Compartments.
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/c2e165a6-f4d2-4526-a278-a3adecb3f61c" />
 
-* Step 4- To create application compartment go to root compartment(we are using St_practise1 as root which is not a root. As we are using SHA account they create me as user and assign that compartment) inside that click on create compartment
+* **Step 3 :** Click create Compartment.
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/c3e57b88-a247-4cea-bfaa-2c4d4371bfb8" />
 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/c72343a6-261a-4e6d-a965-250a670e97d7" />
+* **Step 4 :** Select the parent compartment inside which you want to create Application compartment.
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/b246175a-561d-4b05-9088-04f975ce93b8" />
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/35a194e8-19d3-4fab-87bf-d7edca28e03c" />
 
-* Step 5- To Create compartment, we have to provide the following details:
-  * Name: Enter a unique name for the new compartment. This name must be unique within its parent compartment and can contain letters, numbers, periods, hyphens, and underscores.
-  * Description: Enter a friendly description for the compartment.
-  * Parent Compartment: Choose where this compartment will reside (often the root compartment for new applications).
-  * Click Create Compartment to finalize the creation.
-
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/77418d3f-f4a8-4636-8cf0-9b061d8f344a" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/3bec73de-eec2-4dc3-bde1-9e53d6c4ef09" />
-
-* Step 6- When creating a service compartment, first navigate into the application compartment(parent compartment). From there, click Create Compartment. On the create compartment page, provide the name and description for the service(child)compartment, ensuring that the parent compartment is set to your application compartment.
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/3bec73de-eec2-4dc3-bde1-9e53d6c4ef09" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/4b23c319-037c-4228-8ccd-7e176aaa186b" />
-
+* **Step 5 :** To create a Service Compartment, select the **Application Compartment** as the **Parent Compartment**. This makes the Service Compartment a child of the Application Compartment, establishing the proper hierarchy for your resources.
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/c6a8e98f-ce40-47a7-ad8b-ab2b61c4adb6" />
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/b88a2474-64e2-4d55-8560-07b7545f976c" />
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/3e8015ca-1e18-4e90-95ca-68ff75440814" />
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/ed69cbae-1602-45f5-b3d4-112c480b7594" />
 
