@@ -124,6 +124,32 @@ i.flipkart compartment itself
 ii.hub_compute_and_storage_flipkart (child)
 iii.hub_network_flipkart (child)
 ```
+```
+Where is the policy created (attached)?
+                    │
+                    ▼
+         Is the target the SAME compartment?
+                    │
+            ┌───────┴───────┐
+            YES             NO
+            │               │
+            ▼               ▼
+    Use just name    Is target a DIRECT CHILD?
+                    │               │
+            ┌───────┴───────┐       │
+            YES             NO      │
+            │               │       │
+            ▼               ▼       │
+    Use just name    Use FULL PATH  │
+                    (from tenancy)  │
+                                    │
+                          For same compartment?
+                                    │
+                                    ▼
+                            Already covered above
+
+example: Allow group X to manage instances in compartment cloudskill(root tenancy):St_practise1:flipkart:hub_compute_and_storage_flipkart
+```
 
 
 ### Limitations
