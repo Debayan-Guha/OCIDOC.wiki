@@ -42,26 +42,25 @@ Verbs define the level of access. They are cumulative (each higher level include
 
 ### what is Resource in the Policy
 Resource-types are fixed by Oracle. You cannot create custom resource-types.(Inbuilt / Pre-defined)
-* ***Individual Resource-Types***
 
-| Service | Resource-Types |
-| :--- | :--- |
-| Networking | vcns, subnets, route-tables, security-lists, internet-gateways, nat-gateways, load-balancers, network-security-groups, drgs |
-| Compute | instances, instance-images, console-histories, volume-attachments |
-| Storage | volumes, volume-backups, buckets, objects |
-| Database | db-systems, autonomous-databases, backups |
-| Identity | users, groups, compartments, policies, dynamic-groups |
-
-* ***Family Resource-Types (Bundles)***
-
-| Family Name | Includes |
-| :--- | :--- |
-| virtual-network-family | All networking resources (VCNs, subnets, gateways, etc.) |
-| instance-family | All compute instance resources |
-| volume-family | All block storage resources |
-| object-family | All object storage resources |
-| database-family | All database resources |
-| all-resources | Every OCI resource type |
+| Service Category | Family Resource-Type (`-family`) | Examples of Individual Resource-Types |
+|------------------|----------------------------------|----------------------------------------|
+| **Core (Compute)** | `instance-family` | `instances`, `instance-images`, `volume-attachments`, `instance-pools` |
+| **Core (Network)** | `virtual-network-family` | `vcns`, `subnets`, `route-tables`, `security-lists`, `load-balancers`, `drgs`, `ipsec-connections` |
+| **Core (Storage)** | `volume-family` | `volumes`, `volume-backups`, `boot-volumes`, `volume-groups` |
+| | `object-family` | `buckets`, `objects` |
+| | `file-family` | `file-systems`, `mount-targets` |
+| **Database** | `database-family` | `db-systems`, `autonomous-databases`, `backups` |
+| **Containers** | `cluster-family` | `clusters`, `node-pools` |
+| **Serverless** | `fn-family` | `functions`, `applications` |
+| **API Gateway** | `apigateway-family` | `api-gateways`, `deployments` |
+| **Security** | `vaults-family` | `vaults`, `keys`, `secrets` |
+| **Observability** | `monitoring-family` | `alarms`, `metrics` |
+| **Notifications** | `ons-family` | `ons-topics`, `ons-subscriptions` |
+| **Identity (IAM)** | *No Family* | `users`, `groups`, `compartments`, `policies`, `dynamic-groups` |
+| **DNS** | `dns` | `zones`, `records` |
+| **Cache (Redis)** | `redis-family` | `redis-clusters`, `oci-cache-users` |
+| **Special** | `all-resources` | Every OCI resource type |
 
 
 
