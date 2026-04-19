@@ -26,41 +26,39 @@ A Group is a collection of users who share the same access requirements.` In OCI
 
 # How to create users and groups
 * Step 1- Select burger menu 
-<img width="1909" height="826" alt="image" src="https://github.com/user-attachments/assets/1127d19a-d7af-4146-be7d-84303e351bee" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/cf0128c0-09b3-40f6-9363-0baec57cbff9" />
 
 * Step 2- Navigate to Identity & Security and select the option Domain. 
-<img width="1899" height="830" alt="image" src="https://github.com/user-attachments/assets/da493fe0-5a24-4ba9-88ca-2aec694c901c" />
-
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/70415dc1-44c7-4d7b-827e-1af9e82e9695" />
 
 * Step 3- Switch to root compartment, once we switch to root compartment we'll get the option Default Domain 
-<img width="1895" height="577" alt="image" src="https://github.com/user-attachments/assets/ea05318a-eb94-428b-bd4a-15c9be687f95" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/1b4739ed-6f78-4fdc-826c-7ecd30838521" />
 
 
 * Step 4- Click on Default Domain under that go to User management, there we'll get the option to create user 
-<img width="1891" height="806" alt="image" src="https://github.com/user-attachments/assets/1ac2f21f-01c8-45c5-ab49-caae4f9f7d41" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/07c980ab-6cb7-43f2-afa4-11fbe4ba4f81" />
 
 
 * Step 5- To create user provide the following details:
   * Name: A unique identifier for the user (cannot be changed later).
   * Description: Optional, can be updated later.
   * Email: Optional, used for notifications and password resets. After that click on create
-<img width="1895" height="879" alt="image" src="https://github.com/user-attachments/assets/3e319643-95dc-4fc7-8004-278ae03aaa5e" /> 
-<img width="1906" height="877" alt="image" src="https://github.com/user-attachments/assets/badfaab0-f155-4bfd-9429-2d43caaeb9e7" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/8449409c-41a5-40c6-8cb6-26cd0ce16c3c" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f78d19de-1c68-4e7d-97a6-26f533668a37" />
 
 
 * Step 6- Scroll down under User management we'll get an option to create group 
-<img width="1909" height="883" alt="image" src="https://github.com/user-attachments/assets/4e2a3f82-b221-4ed4-b752-57d559275eea" />
-
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/172ab852-8758-425d-9607-ce93b2963666" />
 
 * Step 7- To create group fill in the required details:
   * Name: A unique identifier (cannot be changed later).
   * Description: A short explanation of the group’s purpose (e.g., Group of developers managing compute and storage resources).
   * Below that we can also select the list of users we want to add in a newly created group.
-<img width="1915" height="886" alt="image" src="https://github.com/user-attachments/assets/06c97700-12ee-42a7-a3a2-dc1e297eda72" /> 
-<img width="1550" height="540" alt="image" src="https://github.com/user-attachments/assets/176207bb-dc00-419a-ac1f-df439a7b9997" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/e9ef7b99-5bd8-473a-9e69-93bf4a4bf82f" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/2b7f2ebc-58cf-4a22-a7fa-77001ad4e743" />
 
 * Step 8- If we have a existing group, then we have to go to the User management and inside that go to user and click on option group, there we can get a option Assign user to group 
-<img width="1898" height="885" alt="image" src="https://github.com/user-attachments/assets/1ccca380-13f2-4b69-b72d-f6a280fd8e46" />
- <img width="1899" height="772" alt="image" src="https://github.com/user-attachments/assets/737c7a23-e864-4bfe-a5e1-b025e80a4335" /> 
-<img width="1895" height="884" alt="image" src="https://github.com/user-attachments/assets/91ffd786-3df0-4992-af93-259523ff2f24" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/4e19f8c6-ac69-41a2-a528-03f631f3f7ea" />
+ <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/8c1fbe84-94c7-4af3-a5bf-6e6dca788fa8" /> 
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/5170a9ce-77b3-4f61-8a67-65bd1d3462b2" />
 
