@@ -150,7 +150,7 @@ Where is the policy created (attached)?
 
 example: Allow group X to manage instances in compartment cloudskill(root tenancy):St_practise1:flipkart:hub_compute_and_storage_flipkart
 ```
-***Note :*** ** In OCI, if your policy is located in a different compartment than the one it is targeting, you must provide the full hierarchical path so the policy engine can find it.**
+***Note :*** **In OCI, if your policy is located in a different compartment than the one it is targeting, you must provide the full hierarchical path so the policy engine can find it.**
 
 ### Limitations
 OCI limits IAM policy statements to 500 per compartment hierarchy path (root to leaf), not per compartment. Root policies count against all paths, so place policies at leaf compartments and use TBAC(Tag-Based Access Control) for scale.
