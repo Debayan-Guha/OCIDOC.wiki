@@ -24,6 +24,6 @@ A compartment is a logical container used to organized and isolate cloud resourc
 
 * Step 6- When creating a service compartment, first navigate into the application compartment(parent compartment). From there, click Create Compartment. On the create compartment page, provide the name and description for the service(child)compartment, ensuring that the parent compartment is set to your application compartment.
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/3bec73de-eec2-4dc3-bde1-9e53d6c4ef09" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/33df713d-4874-44a2-a2ac-4e64880f7e20" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/4b23c319-037c-4228-8ccd-7e176aaa186b" />
 
 
