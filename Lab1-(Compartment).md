@@ -1,6 +1,25 @@
 # Compartment
 A compartment is a logical container used to organized and isolate cloud resources. It is the primary way to achieve the segregation of services and resources in OCI.
 
+## OCI Compartment Hierarchy
+
+| Level | Name | Purpose |
+| :--- | :--- | :--- |
+| **Root** | Tenancy (Root) | The top-level container for all OCI resources. |
+| **Parent** | Application Compartment | Isolates a specific project or business app (e.g., `App_Finance`). |
+| **Child** | Service Compartment | Segregates specific services within that app (e.g., `Database`, `Network`, `Compute`). |
+
+```
+OCI Compartment Structure Example
+
+Root (Tenancy)
+└── App_Commerce (Application Compartment)
+    ├── Networking_Svc (Service Compartment)
+    ├── Database_Svc (Service Compartment)
+    └── Frontend_Svc (Service Compartment)
+```
+
+
 ***Note :-*** We can create only 6 nested compartments inside a compartment (excluding the root)
 
 ## How to create Comapartment
