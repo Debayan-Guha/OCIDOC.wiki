@@ -25,40 +25,62 @@ A Group is a collection of users who share the same access requirements.` In OCI
 | **Assignment** | Belongs to one or more groups | Contains one or more users |
 
 # How to create users and groups
-* Step 1- Select burger menu 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/cf0128c0-09b3-40f6-9363-0baec57cbff9" />
 
-* Step 2- Navigate to Identity & Security and select the option Domain. 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/70415dc1-44c7-4d7b-827e-1af9e82e9695" />
+* **Step 1:** Click the Navigation Menu (hamburger icon) > Identity & Security > Domains.
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/2aefeaf1-61cb-4f9c-928c-921487e1ee50" />
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/1d3804f4-3900-4618-bb0f-deadd102f26e" />
 
-* Step 3- Switch to root compartment, once we switch to root compartment we'll get the option Default Domain 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/1b4739ed-6f78-4fdc-826c-7ecd30838521" />
+* **Step 2:** Select Your Domain: Choose the identity domain where you want to add the user (e.g., the Default domain). Switch to root compartment, we'll get the option Default Domain
+```
+1. Domain (The Security Container)
+An Identity Domain is like a virtual "office building" where your users live.
+- Purpose: It manages Identity and Authentication.
+- Controls: Defines how people log in (Passwords, MFA, Single Sign-On).
+- Default: Most users are created in the Default Domain.
 
+2. Group (The Role)
+A Group is a collection of users within a domain who share the same job function.
+- Purpose: It manages Organization and Assignment.
+- Logic: You don't give permissions to a person; you give them to a Group.
+- Examples: `Admin-Group`, `Developer-Group`, `Finance-Group`.
+```
+🔑 Quick Comparison: How vs. What
 
-* Step 4- Click on Default Domain under that go to User management, there we'll get the option to create user 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/07c980ab-6cb7-43f2-afa4-11fbe4ba4f81" />
+| Level | Component | Key Function | Logical Question |
+| :--- | :--- | :--- | :--- |
+| **Level 1** | **Domain** | **Authentication** | "How do you prove who you are?" |
+| **Level 2** | **Group** | **Association** | "Which team do you belong to?" |
+| **Level 3** | **Policy** | **Authorization** | "What actions are you allowed to take?" |
 
+```
+🚀 The Implementation Workflow
+To get a new person working in OCI, follow these steps in order:
 
-* Step 5- To create user provide the following details:
-  * Name: A unique identifier for the user (cannot be changed later).
-  * Description: Optional, can be updated later.
-  * Email: Optional, used for notifications and password resets. After that click on create
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/8449409c-41a5-40c6-8cb6-26cd0ce16c3c" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f78d19de-1c68-4e7d-97a6-26f533668a37" />
+1.  Enter the Domain: Choose where the user will live (usually "Default").
+2.  Create the User: Add the individual's name and email.
+3.  Create the Group: Create a team if it doesn't already exist.
+4.  Add User to Group: Place the user inside the specific team.
+5.  Apply Policy: Write the rule that tells the Group which resources
+```
 
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/48f25a74-bf07-4274-ad6d-afbc47c209b2" />
 
-* Step 6- Scroll down under User management we'll get an option to create group 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/172ab852-8758-425d-9607-ce93b2963666" />
+* **Step 3:** Click on Default Domain under that go to User management, there we'll get the option to create user
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/52b7246b-ac3e-47f9-88b7-b22f72133ada" />
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/1e15cb04-ffa6-4ee0-bf45-60797f609e22" />
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/6ff10c12-7e5d-45f0-88c1-da7122d99bed" />
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/28943320-c991-4571-8371-f5e1f48f97e7" />
 
-* Step 7- To create group fill in the required details:
-  * Name: A unique identifier (cannot be changed later).
-  * Description: A short explanation of the group’s purpose (e.g., Group of developers managing compute and storage resources).
-  * Below that we can also select the list of users we want to add in a newly created group.
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/e9ef7b99-5bd8-473a-9e69-93bf4a4bf82f" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/2b7f2ebc-58cf-4a22-a7fa-77001ad4e743" />
+* **Step 4:** Scroll down under User management we'll get an option to create group
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/1ae2f4b8-da4e-4f7b-b15c-1326b72ea33d" />
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/f8ce064a-6b4d-4884-88bd-4fc14299264f" />
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/dc889e08-1f9f-47ae-9fd4-11a4d4cfd643" />
 
-* Step 8- If we have a existing group, then we have to go to the User management and inside that go to user and click on option group, there we can get a option Assign user to group 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/4e19f8c6-ac69-41a2-a528-03f631f3f7ea" />
- <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/8c1fbe84-94c7-4af3-a5bf-6e6dca788fa8" /> 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/5170a9ce-77b3-4f61-8a67-65bd1d3462b2" />
+* **Step 5:** select the specific group, and click Assign users to groups
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/cc9742f1-02d5-41f8-bd0a-3de2ef19cc32" />
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/a1982831-c65b-4ddc-89c0-009e1ad19562" />
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/51cc5bb0-e77d-473e-9967-ac628da061ad" />
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/73a20dbf-5774-4a7f-bbe8-6e8683b8eafc" />
+<img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/f8336582-807b-44eb-aecd-6ae124ff936e" />
+
 
