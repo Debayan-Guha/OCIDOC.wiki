@@ -11,7 +11,6 @@
 
 - **Step 3:** Change the Compartment to Hub_Network_compartment and we'll create network inside that.
 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/204b9396-0cc8-4f58-918b-c28e4d5f3dbf" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/ba7f98f9-b07a-416e-8033-b533fb4440f8" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/40d9fa5f-d265-43ef-9565-40a9f2fce2fb" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/1c3ee39d-bac2-4cb3-91e9-80bb5f45c978" />
