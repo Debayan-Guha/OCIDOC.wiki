@@ -129,10 +129,11 @@ Leaf policies only affect ONE path.
 ### How to create Policy
 * Step 1- Click on burger menu
 * Step 2- Navigate to Identity & Security and select the option Policies
-<img width="1888" height="807" alt="image" src="https://github.com/user-attachments/assets/b03c8c67-f1ea-4ad5-b875-9ec9dbb1a458" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/46683c31-9e18-4ec9-91d5-0e78188e291b" />
 
 * Step 3- Select the compartment inside which we want to create policy, after that click on create policy
-<img width="1914" height="759" alt="image" src="https://github.com/user-attachments/assets/b5a512da-3dd3-4ad7-b743-085dadc70690" />
-<img width="1894" height="881" alt="image" src="https://github.com/user-attachments/assets/1472ea90-2717-4640-bafd-7a73124d87df" />
-<img width="1909" height="727" alt="image" src="https://github.com/user-attachments/assets/f8dee98a-81b4-40b8-b414-a4660c91b699" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/abde8aba-159a-4682-9cb2-1855ceb87bf8" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/75121fef-8ba0-4299-8350-2998af9f31e1" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/13f8e53d-b106-4839-8981-3cc1acb6aad7" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/ca872db4-6fb1-4d21-b6cf-6a5f4bcdfe8b" />
 
