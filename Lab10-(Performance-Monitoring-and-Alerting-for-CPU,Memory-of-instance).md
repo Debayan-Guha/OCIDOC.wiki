@@ -37,6 +37,6 @@
       - Status: Running
 
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/d137f60d-1a45-40d0-a097-c90c2a64b6b7" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/74a54a08-834f-4045-af72-5e643f29f1f0" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/1f7b1843-a968-4636-bbe8-2e81e818ba7c" />
 
 
