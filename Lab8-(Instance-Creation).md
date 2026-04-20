@@ -29,7 +29,7 @@ So when you try to start again:
 
 ***Note :*** **You cannot select multiple ADs for a single instance because one server cannot be in 2 places. To distribute a workload across multiple ADs or FDs, you need to use Instance pools (with multiple placement config blocks) or OKE clusters.** 
 
-# What is Vector Lock-in?
+# What is Vendor Lock-in?
 It is when a customer becomes dependent on a single cloud providers products or services and cannot easily switch to another provider without significant cost, effort or technical disruption. Using native services(a service that build specifically and exclusively by that cloud provider (like oracle, AWS) to run on their own hardware) gives you better performance, features and integation by makes leaving harder).
 
 # What is T-shirt sizing?
