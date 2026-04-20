@@ -17,7 +17,7 @@ When you create a Topic, you can add subscribers that receive messages:
 
 ---
 
-# Alarm vs Event in OCI
+## Alarm vs Event in OCI
 
 | Feature        | Alarm (Based on Numbers)                                                                 | Event (Based on Actions)                                                                 |
 |---------------|------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|
