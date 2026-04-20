@@ -31,6 +31,7 @@ So when you try to start again:
 
 # What is Vector Lock-in?
 It is when a customer becomes dependent on a single cloud providers products or services and cannot easily switch to another provider without significant cost, effort or technical disruption. Using native services(a service that build specifically and exclusively by that cloud provider (like oracle, AWS) to run on their own hardware) gives you better performance, features and integation by makes leaving harder).
+
 # What is T-shirt sizing?
 A simple way cloud providers group Shapes into categories so you can choose the right power level without overthinking the technical specs. 
 Instead of looking at raw numbers (like "2.4GHz 4-core 16GB RAM"), you look at sizes like Small, Medium, or Large.
@@ -51,8 +52,38 @@ Instead of looking at raw numbers (like "2.4GHz 4-core 16GB RAM"), you look at s
 | **Location** | Can run anywhere (On-premise, AWS, Azure, OCI). | Runs exclusively on Oracle Cloud Infrastructure (OCI). |
 | **Automation** | Basic tools available for you to use. | Includes self-tuning and automatic fault detection using ML. |
 
+---
 # What is Shape?
-It is a templates that determine the number of cpus, amount of memory and other resources allocate to  newly created instance.
+
+It is a template that determines the number of CPUs, amount of memory, and other resources allocated to a newly created instance.
+
+* **Compute Shapes in OCI**
+
+  * **Flex Shapes (The Modern Standard)**
+
+    - **Upgradable / Scalable**  
+      You can change the number of OCPUs or the amount of Memory (RAM) independently without deleting the instance.
+
+    - **Precision**  
+      If your app needs exactly 3 OCPUs and 22 GB of RAM, you can configure it exactly that way.  
+      You only pay for what you use.
+
+    - **Example**  
+      `VM.Standard.E4.Flex`
+
+  * **Non-Flex Shapes (Legacy / Fixed)**
+
+    - **Fixed Ratio**  
+      These come in predefined sizes (like Small, Medium, Large).  
+      If you need more RAM, you are forced to increase CPUs as well.
+
+    - **Non-Upgradable (Rigid)**  
+      To upgrade, you typically need to switch to a larger fixed shape, which may give more resources than required.
+
+    - **Example**  
+      `VM.Standard2.1` (Always 1 OCPU and 15 GB RAM)
+---
+
 # Difference between VM vs Bare Metal Machine
 | Virtual Machine | Bare Metal Machine |
 | :--- | :--- |
@@ -60,22 +91,84 @@ It is a templates that determine the number of cpus, amount of memory and other 
 
 # Vcpu (Virtual cpu) vs Ocpu (Oracle cpu)
 ```
-- 1 Ocpu = 2 Vcpus (for x86 architectures like Intel/AMD).
-- 1 OCPU = 1 vCPU (for ARM architectures like Ampere, which don't use hyper-threading).
+- 1 Ocpu = 2 Vcpus (2 threads) (for x86 architectures like Intel/AMD).
+- 1 OCPU = 1 vCPU (1 thread) (for ARM architectures like Ampere, which don't use hyper-threading).
 ```
 Modern processors (like Intel and AMD) use hyper-threading to run two threads per core. The reliability of Ocpu is High because it gives Dedicated core where for Vcpu is a variable because it is shared threads.
 
-# How to create instance?
-Navigate to Instances: Open the navigation menu, select Compute, and then click Instances.
-Initiate Creation: Select the correct Compartment and click Create instance.
-Basic Details: Enter a Name for the instance (e.g., App-Server-01).
-Placement: Choose an Availability Domain (AD) where the instance will run.
-Image and Shape:
-Image: Choose an operating system (e.g., Oracle Linux, Ubuntu, or Windows).
-Shape: Select the CPU and memory configuration (e.g., a flexible shape like VM.Standard.E4.Flex).
-Networking:
-Select your VCN and Subnet.
-(Optional) Check Assign a public IPv4 address if you need to access it from the internet.
-Add SSH Keys (Linux): Upload your public key, paste it, or select Generate a key pair for me to download new keys immediately.
-Boot Volume: (Optional) Customize the storage size or use the default.
-Create: Click Create. The instance will show a "Provisioning" status for several minutes before turning green ("Running").
+# How to create instance
+
+* **Step 1:** Open the navigation menu, select Compute, and then click Instances.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/15913110-3b52-4714-81dc-0cd8abb67f72" />
+
+* **Step 2:** Select the correct Compartment and click Create instance.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/edc21793-9ade-47fb-9a23-331270cc1e13" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/fb438592-7ad4-49e9-98e3-065c0ccdc6f6" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/bcfdf100-a512-4104-84c7-e92ae9b73b2a" />
+
+* **Step 3:** For now leave the FD , Let Oracle choose the best FD by default
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/92605a83-ebcb-434f-9741-c77836725cd2" />
+
+* **Step 4:** Select the image
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/c3d0c3c9-31a2-48a4-a9d4-1816e7166845" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/6fa2e4cc-6106-4ee4-b359-7b959b5fdb8a" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/020b5f51-ea9a-42da-9bcc-6332e2e821be" />
+
+* **Step 5:** Select the Shape.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/ed997424-f893-4f98-8a2d-7cd49987f8ad" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/2d22b4d0-7ec3-437f-a433-6c0cc042411f" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/8662ec33-0b5b-4700-9297-bbc7e935bfd2" />
+
+* **Step 6:** Nothing to do in the security
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/99fcbc14-36ee-447c-bdee-5a45ae86048d" />
+
+* **Step 7:** Select your VCN and Subnet. Check Assign a public IPv4 address if you need to access it from the internet.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/04104753-cada-4bb2-b2b0-cd2c295458a9" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/e7b9f223-83e0-42a5-bf38-cde7857f420c" />
+
+* **Step 8:** Add SSH Keys (Linux): Upload your public key, paste it, or select Generate a key pair for me to download new keys immediately.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/b8e25f28-75fe-460e-ab3b-91a2733ee9dc" />
+
+* **Step 9: Customize Storage**
+
+  - Set the **Boot Volume Size** to **100 GB**  
+    This is the recommended size provided by Oracle.
+
+  * **Understanding VPU (Volume Performance Units)**
+
+    - In OCI, **VPU** is a setting that controls the **speed (IOPS and throughput)** of your disk without changing its size.
+
+    - **Think of it like this:**
+
+      - **Size (GB)**  
+        This is the capacity of your storage.  
+        Example: 100 GB means you have enough space to store data.
+
+      - **VPU (Performance)**  
+        This is the "speed" or "power" of the disk.  
+        It determines how fast your instance can read and write data.
+
+    - **Your Configuration**
+
+      - **10 VPU selected**  
+        This is the standard for a boot volume.
+
+      - Provides approximately **6,000 IOPS**, which is sufficient for:
+        - Fast OS boot
+        - Smooth running of services (like your VM applications)
+
+    - **Key Idea**
+
+      - **Size (100 GB)** → How much data you can store  
+      - **VPU (10)** → How fast data moves between disk and CPU
+
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/821573be-5fff-4a6d-9cb8-bb32a009286a" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/8d277667-23bd-4cac-bb8f-1f03506ef3c0" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f69f4461-2afe-4562-ba10-7fa69de77c04" />
+
+* **Step 10:** Click Create. The instance will show a "Provisioning" status for several minutes before turning green ("Running").
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/8b5452f1-1bcd-4bee-b280-9413f1230926" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/c3305118-6827-449d-a364-b7764ee2bcad" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/7fac69e2-a553-4269-ae66-cd2bd1d1c079" />
+
