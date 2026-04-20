@@ -172,3 +172,21 @@ Modern processors (like Intel and AMD) use hyper-threading to run two threads pe
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/c3305118-6827-449d-a364-b7764ee2bcad" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/7fac69e2-a553-4269-ae66-cd2bd1d1c079" />
 
+---
+
+# How to connect instance from laptop terminal
+
+* **Step 1:** **Secure the Key Downloaded Private Key.** Set restrictive permissions (only needs to be done once per key):
+```
+chmod 400 full-path-of-private-key/your-key-name.key
+
+```
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/cd6aa898-c8d7-4764-8d08-d9c414dff80b" />
+
+* **Step 2:** **Initiate Connection.** Use the SSH command with the -i (identity) flag:
+```
+ssh -i full-path-of-private-key/your-key-name.key username@ip-address
+```
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/a4a645f2-a3ba-4cf0-98f4-e7596e0d9c79" />
+
+
