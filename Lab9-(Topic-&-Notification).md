@@ -7,6 +7,20 @@ In reallife , 3 Types of Notification Topic can be possible (Assumption) :
 - **application-team :** receive application level alerts.
 
 ---
+# Topic Hierarchy in OCI
+
+* **Topic :** The central Hub. It collects everything and sends it out.
+
+* **The 2 Sources :**
+
+  - **Monitoring :** Gives you an Alarm (based on a threshold/number).
+  - **Event :** Gives you an Alert (based on an action/change).
+
+* **Key Idea**
+
+  - Both "flows" feed into the Topic so you get notified in one place.
+
+---
 
 ## Supported Subscriber Types in OCI
 When you create a Topic, you can add subscribers that receive messages:
