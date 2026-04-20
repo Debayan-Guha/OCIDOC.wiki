@@ -103,7 +103,7 @@ Modern processors (like Intel and AMD) use hyper-threading to run two threads pe
 
 * **Step 2:** Select the correct Compartment and click Create instance.
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/edc21793-9ade-47fb-9a23-331270cc1e13" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/fb438592-7ad4-49e9-98e3-065c0ccdc6f6" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/2b80f7d0-18ca-4ad0-ab5c-f9331b128588" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/bcfdf100-a512-4104-84c7-e92ae9b73b2a" />
 
 * **Step 3:** For now leave the FD , Let Oracle choose the best FD by default
@@ -111,7 +111,7 @@ Modern processors (like Intel and AMD) use hyper-threading to run two threads pe
 
 * **Step 4:** Select the image
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/c3d0c3c9-31a2-48a4-a9d4-1816e7166845" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/6fa2e4cc-6106-4ee4-b359-7b959b5fdb8a" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/90a5668b-58ca-414b-ae71-6ba40299ffee" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/020b5f51-ea9a-42da-9bcc-6332e2e821be" />
 
 * **Step 5:** Select the Shape.
@@ -123,7 +123,7 @@ Modern processors (like Intel and AMD) use hyper-threading to run two threads pe
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/99fcbc14-36ee-447c-bdee-5a45ae86048d" />
 
 * **Step 7:** Select your VCN and Subnet. Check Assign a public IPv4 address if you need to access it from the internet.
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/04104753-cada-4bb2-b2b0-cd2c295458a9" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/0f370ac7-71f1-4352-adc8-011cad7c14f9" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/e7b9f223-83e0-42a5-bf38-cde7857f420c" />
 
 * **Step 8:** Add SSH Keys (Linux): Upload your public key, paste it, or select Generate a key pair for me to download new keys immediately.
@@ -165,12 +165,12 @@ Modern processors (like Intel and AMD) use hyper-threading to run two threads pe
 
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/821573be-5fff-4a6d-9cb8-bb32a009286a" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/8d277667-23bd-4cac-bb8f-1f03506ef3c0" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f69f4461-2afe-4562-ba10-7fa69de77c04" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/c963badf-d5c4-47a4-8bc3-fec07ae6e8f6" />
 
 * **Step 10:** Click Create. The instance will show a "Provisioning" status for several minutes before turning green ("Running").
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/8b5452f1-1bcd-4bee-b280-9413f1230926" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/c3305118-6827-449d-a364-b7764ee2bcad" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/7fac69e2-a553-4269-ae66-cd2bd1d1c079" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/8411d359-bafd-406c-8cae-ca9437d944ff" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f4c04454-662b-40ca-8c63-a1b9fb387b34" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/ceb2bfd8-ca69-419b-ada9-8f8f70303793" />
 
 ---
 
@@ -181,12 +181,12 @@ Modern processors (like Intel and AMD) use hyper-threading to run two threads pe
 chmod 400 full-path-of-private-key/your-key-name.key
 
 ```
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/cd6aa898-c8d7-4764-8d08-d9c414dff80b" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/a4c0df6f-df47-4160-9343-cda8b91a86c2" />
 
 * **Step 2:** **Initiate Connection.** Use the SSH command with the -i (identity) flag:
 ```
 ssh -i full-path-of-private-key/your-key-name.key username@ip-address
 ```
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/a4a645f2-a3ba-4cf0-98f4-e7596e0d9c79" />
+<img width="1186" height="281" alt="image" src="https://github.com/user-attachments/assets/0b5a1e66-4864-4f51-9108-9652feb0f99e" />
 
 
