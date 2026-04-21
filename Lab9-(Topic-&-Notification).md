@@ -36,7 +36,16 @@ When you create a Topic, you can add subscribers that receive messages:
 
 ---
 
+## **Topic Scope Rules (OCI)**
 
+  * **A child-level topic CANNOT receive alarms or events from:**
+
+    - ❌ The parent compartment  
+    - ❌ Other sibling child compartments  
+
+  * **A child-level topic can ONLY receive from:**
+
+    - ✅ The same compartment where the topic resides
 
 ---
 
@@ -78,17 +87,18 @@ By placing topics at the Root or Parent level, you create a "Single Source of Tr
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/19e2ed20-f749-45f4-955e-22f1b2921acf" />
 
 * **Step 3:** We have selected Compartment as Root level (As this is SHA account we are assuming this compartment as root )  so that we can get Notifications of all the Application level.
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/84aa1716-def8-4d68-a340-1a4338ce6e0f" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/421ae166-474f-44b1-aad3-18478f3a0ea8" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/8a716fb7-7672-4bb3-9dd7-c9c30a8d3125" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/53f618a9-4921-421a-be20-0e428419f9cc" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/83c4aaa1-c62a-47ed-8504-da87702f15e8" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/3af2b848-f63c-407a-99e0-9571f23cd368" />
 
 * **Step 4:** Click your new Topic name.
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/a7fa4a1b-e832-4393-928a-e7ed477e8c5c" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/fafd8804-fba6-4ce0-b414-6c7dc5af977d" />
 
 * **Step 5:** Click Create Subscription. Then you have to confirm the subscription (An email we send to that email-Id) .
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/09feaccb-7cf4-4bc9-a13e-167c88bebf58" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/4348c617-62e0-45e9-8712-bcaf6ac7ba8c" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/04eef198-5cef-4b01-991d-5fed872b9db0" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/4f289772-1e08-4e4a-91e2-c09783a4dcb1" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/7d1a4f88-cef1-46be-add7-97609a47240b" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/e2d68c40-b304-4bd4-be79-6b1fc2745457" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/e259091d-c78f-44c8-aee2-9a5b07031551" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/39c13ba7-3d31-45d2-8b88-b99a73a3908c" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/66d4df47-dec6-4d58-8fc0-718d8d9c00f1" />
 
 
