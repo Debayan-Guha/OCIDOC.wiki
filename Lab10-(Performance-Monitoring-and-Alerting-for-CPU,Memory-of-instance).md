@@ -1,3 +1,30 @@
+# **OCI VM Monitoring: Agentless vs. Agent-Based**
+
+To monitor a Compute instance, Oracle Cloud Infrastructure (OCI) uses two distinct approaches. The "best" choice depends on whether you need to see inside the Operating System (OS) or just monitor the infrastructure.
+
+* **1. Agentless Monitoring (Infrastructure Level)**
+
+  * **How it works:** Data is collected directly by the Hypervisor (the physical host) from outside the VM.
+  * **Namespace:** oci_vmi_resource_utilization or oci_compute
+  * **Metrics:** Primarily CPU Utilization, Disk I/O, and Network throughput.
+  * **Key Advantage:** It works even if the OS is frozen, the VM is booting, or no agent software is installed.
+  * **Limitation:** It cannot accurately see internal Memory (RAM) usage.
+
+* **2. Agent-Based Monitoring (OS Level)**
+
+  * **How it works:** Requires the Oracle Cloud Agent software to be "Enabled" and "Running" inside the VM (Linux or Windows).
+  * **Namespace:** oci_compute_agent
+  * **Metrics:** Memory (RAM) Utilization, internal Disk Space, and detailed process metrics.
+  * **Key Advantage:** Provides the most accurate data for Performance Tuning and capacity planning.
+  * **Limitation:** If the agent service stops or the OS crashes, the metrics will stop reporting ("Stale data").
+
+* **Best Practice for Alarms**
+
+  * **For CPU:** Use Agentless (oci_vmi) for maximum reliability (it alerts even if the OS fails).
+  * **For RAM:** Use Agent-Based (oci_compute_agent) because it is the only way to get true memory visibility.
+  * **Setup:** Always create separate alarms for each metric to set specific thresholds (e.g., 80% for CPU, 90% for RAM).
+---
+
 # Monitoring(Alarm) vs Event in OCI
 
 | Feature        | Alarm (Based on Numbers)                                                                 | Event (Based on Actions)                                                                 |
@@ -10,8 +37,35 @@
 ***Summary:*** **Use an Alarm to monitor health (is it working well?). Use an Event to monitor activity (what did someone do?).**
 
 ---
+# **Ways to Create Alarms**
 
-# How to create alarm (Monitoring)
+Creating alarms in OCI can be done from two different starting points. Both methods result in the same outcome, but they offer different levels of convenience.
+
+* **Method 1: From the "Alarm Definitions" Page (Manual)**
+
+  * **Description:** This is what you showed in your screenshot. You go to Observability & Management > Monitoring > Alarm Definitions.
+  * **How it works:** You start with a blank template and must manually select the Compartment, the Namespace (like oci_vmi), and the Metric Name.
+  * **The Resource ID:** You have to manually find and paste the OCID of your VM into the resourceId dimension field.
+  * **Best for:** Creating complex alarms or alarms that monitor multiple VMs at once (by leaving the resourceId blank).
+
+* **Method 2: From the "VM Metrics" Chart (Shortcut)**
+
+  * **Description:** You go to your Compute Instance Details, scroll down to Metrics, and click "Create Alarm on this Query" directly from a graph.
+  * **How it works:** OCI "pre-fills" the form for you by automatically inserting the correct Namespace, Metric Name, and the resourceId of that specific VM.
+  * **The Result:** It opens the exact same "Alarm Definition" page you saw before, but with the IDs already filled in.
+  * **Best for:** Quickly creating an alarm for a single specific instance without copy-pasting long ID strings.
+
+* **Key Summary Points**
+
+  * **No Duplicate Sync:** If you create an alarm using Method 2, it becomes a new, separate alarm and will not show your previous alarms.
+  * **One Source of Truth:** Regardless of how you create them, all active alarms live in the Alarm Definitions list.
+  * **Functionality:** Both methods will work for your VM CPU as long as the resourceId matches.
+  * **Testing Tip:** For lab purposes, always check your Interval. If it's set to 15 minutes, your alarm will be very slow to respond. Change it to 1 minute for instant results.
+
+
+---
+
+# How to create alarm (Monitoring) (Cpu Performance Monitoring)
 
 * **step 1:** Click burger menu. Go to Observability & Management > Monitoring > Alarm Definitions.
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/888a7e29-685f-44f9-ae18-002f187980af" />
@@ -107,4 +161,16 @@
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/fd41c226-d7fd-47c2-9282-8fbf0884f9c8" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/1db0d013-0a9c-4114-b44b-905c0ec77695" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/22be55e9-c09b-40c2-af9a-29136adb5634" />
+
+---
+
+# Creating alarm (Performance Monitoring for **memory of instance**)
+ 
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/bc7b6433-e795-4d57-8f64-cda156c9b05e" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/2b92d64f-ced1-45eb-b0f2-71c7b05b8219" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/dd7500ef-0f56-46a3-a5a0-1c8b26905377" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/9b73ead5-2e08-4fe1-aa6f-4503e96de4ea" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/d5271ca5-2009-453c-8967-037850135d78" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/2e0bdd72-1d05-4f77-8f41-b5dac8359cba" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/91d104ed-5a36-4cfc-bd71-9d1d4cf20aed" />
 
