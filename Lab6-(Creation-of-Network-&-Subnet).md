@@ -52,7 +52,7 @@
 - **Step 1:** Click the Navigation Menu , go to Networking, and select Virtual Cloud Networks.
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/84709b63-9a7d-4912-9569-8dbc97a4ecff" />
 
-- **Step 2:** Click the Start VCN Wizard button.
+- **Step 2:** Click Action > Start VCN Wizard button.
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/dafa69ed-9457-4afd-8045-b45ff74a72ba" />
 
 - **Step 3:** Select Create VCN with Internet Connectivity and click Start VCN Wizard. (This is the best option because it sets up your internet access and firewalls automatically).
