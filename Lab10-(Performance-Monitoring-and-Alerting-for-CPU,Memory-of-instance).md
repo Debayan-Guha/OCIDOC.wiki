@@ -104,7 +104,7 @@
   * **Compartment :** The location where the notification topic exists.
   * **Topic :** The specific notification channel that will receive the alert.
   * **Notification subject (Optional) :** Custom subject line for the alert message.
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/0fd3bacf-8456-44fe-a0bd-7c8a6c1b2344" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/fd41c226-d7fd-47c2-9282-8fbf0884f9c8" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/1db0d013-0a9c-4114-b44b-905c0ec77695" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/eb990b90-1b9d-415c-8032-2a9f666041cf" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/22be55e9-c09b-40c2-af9a-29136adb5634" />
 
