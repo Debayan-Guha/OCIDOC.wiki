@@ -1,4 +1,4 @@
-# Howo to create Event 
+# How to create Event 
 
 * **step 1:** Open the OCI menu and go to Observability & Management -> Events Service -> Rules
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/1528a599-30cf-4ebc-ad4a-2b859d8ff476" />
