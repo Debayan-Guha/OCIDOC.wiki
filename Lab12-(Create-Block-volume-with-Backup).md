@@ -274,35 +274,68 @@ USER SEES:
 # How to Configure a Block Volume on a VM
 
 * **step 1:** Log in to your instance via SSH and execute the copied iSCSI Attach Commands to register the volume with the operating system. After that verify the new device using the `lsblk` command.
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/0a4e424b-225f-4853-9c7c-59dbc99e443a" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/45a3b149-2c0b-4203-8fa1-c3d9401feb8c" />
+
 
 * **step 2:** Create a new partition (it is not mandatory to create partition for LVM) and format the disk with a file system using commands.
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/923a8531-d429-4d15-8584-8492125798eb" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/09385a7b-0ea2-44d5-b1c6-cd4251d77fb3" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/9f062e9d-4a28-40a6-ad2f-c66b4045d6ba" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/e434bf59-9f7e-467e-8ca6-b07a1c118493" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/9f4f92e6-f817-4e0f-b5e6-16d257c5b3aa" />
-<img width="739" height="480" alt="image" src="https://github.com/user-attachments/assets/718d51bb-874e-4355-a710-541a91dd5d95" />
+
+   * `df -h` : command in Linux reports the amount of available and consumed storage space on your file systems.
+     * `df (Disk Free)`: Summarises the disk space usage of all mounted file systems. 
+     * `-h (Human-Readable)`: Converts the output sizes from 1K blocks (the default) into a more readable format like Megabytes (M) and Gigabytes (G). 
+
+<img width="742" height="285" alt="image" src="https://github.com/user-attachments/assets/974a2272-285e-4389-ab14-8e506ace8d3b" />
+
+   * `fdisk /dev/sdb` : (fixed disk) is a command-line utility used to create, delete, and modify partitions on a hard drive.
+
+<img width="749" height="230" alt="image" src="https://github.com/user-attachments/assets/8f0e2b23-7b46-4f46-912d-2bcbccae9ee3" />
+<img width="718" height="506" alt="image" src="https://github.com/user-attachments/assets/4425613f-a7bf-49d2-a2d8-c4679a701dc9" />
+
+   * `pvcreate /dev/sdb1` : Format raw disks as Physical Volumes. Then we are verifying using `pvs` or `pvdisplay`.
+     * `pvs` : Gives summary.
+     * `pvdisplay` : Gives detailed view.
+
+<img width="712" height="584" alt="image" src="https://github.com/user-attachments/assets/101949bc-b43e-4fc7-9b35-b8c9a5cd7a8c" />
+
+   * `vgcreate vg_u01 /dev/sdb1` : Volume Group (Combine PV into one group)
+
+<img width="434" height="573" alt="image" src="https://github.com/user-attachments/assets/997a976f-833e-4961-a4ac-13b80f7d517f" />
+
+   * `lvcreate -l 12799 -n lv_u01 vg_u01` : Logical Volume (Create LV from the VG)
+     * `lvcreate -l 100%FREE -n my_lv my_group` : The _-l 100%FREE_ part is a relative value. It tells LVM to look at the Volume Group (my_group), see how much unallocated space is left, and use every last bit of it.
+       * Best for: When you don't want to do any math and just want the partition to be as large as possible.
+     * `lvcreate -l 12799 -n lv_u01 vg_u01` : The _-l 12799_ part is an absolute value based on Physical Extents (PE). LVM divides disks into small chunks (usually 4MB each) called Extents. By typing _12799_ , you are saying _"Use exactly 12,799 chunks."_ The Math: _If your Extent size is 4MB, then 12799 * 4MB = roughly 50GB._
+       * Best for: When you want a very specific size or want to leave exactly a certain amount of space left over for later.
+
+<img width="742" height="134" alt="image" src="https://github.com/user-attachments/assets/93876d17-0a26-4010-a16c-7acb0c57178a" />
+<img width="742" height="239" alt="image" src="https://github.com/user-attachments/assets/af8af7ba-2548-4c89-b097-db314c5c4eea" />
 
 
+   * `ls -l /dev/mapper/vg_u01-lv_u01` :  checking if a "virtual drive" you created is actually plugged in and ready to use.
+
+<img width="769" height="85" alt="image" src="https://github.com/user-attachments/assets/c8d3ffc7-faf3-4065-a419-9d260c0de1aa" />
+
+   * `mkfs.ext4 /dev/mapper/vg_u01-lv_u01` : Format (Create filesystem on LV)
+
+<img width="903" height="346" alt="image" src="https://github.com/user-attachments/assets/c89d13a1-a827-4cb8-b6ba-8b593e4ee5cf" />
 
 
+* **step 3:** Create a mount point directory and mount the logical volume .
+
+   * `mkdir /u01` + `mount -t ext4 /dev/mapper/vg_u01-lv_u01 /u01`
+
+<img width="915" height="610" alt="image" src="https://github.com/user-attachments/assets/052d4fa2-5112-46d2-87cb-f8485be08fca" />
 
 
+* **step 4:** Update the /etc/fstab file with the correct device and mount options (like _netdev,nofail) to ensure the volume mounts automatically after a reboot.
 
+   * `vi /etc/fstab` + `/dev/mapper/vg_u01-lv_u01  /u01  ext4  defaults,_netdev,nofail 0 2` : Mount this volume permanently in _/etc/fstab_ or else after server reboot this volume will be removed.
 
+<img width="397" height="52" alt="image" src="https://github.com/user-attachments/assets/f05e31f0-ffae-4474-ba96-21000c2ac109" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/e82b2a55-9b2e-4afa-be57-32836dd4c5ee" />
 
+   * `mount -a` : "mount all" file systems listed in your /etc/fstab file.
 
-* **step 3:** Create a mount point directory (e.g., sudo mkdir /mnt/data) and mount the volume using sudo mount /dev/sdb /mnt/data.
-step 6: Update the /etc/fstab file with the correct device and mount options (like _netdev,nofail) to ensure the volume mounts automatically after a reboot.
-step 7: For Windows, open Server Manager -> Tools -> iSCSI Initiator, add the target IP from the OCI console, and then use Disk Management to initialize, partition, and format the new drive.
-
-
-
-
-
-
-
+<img width="792" height="335" alt="image" src="https://github.com/user-attachments/assets/ae09f61c-ebf8-46b6-8f88-cc721ad0b000" />
 
 
 
