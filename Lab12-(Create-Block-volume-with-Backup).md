@@ -223,3 +223,73 @@ USER SEES:
 │ Reality: Two 1GB disks combined via LVM                                 │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
+
+---
+
+# How to Create and Attach a Block Volume to a VM
+
+* **step 1:** Open the OCI menu and go to Storage -> Block Storage -> Block Volumes.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/da0949b6-7f85-4f95-ba38-171d9fdeec7e" />
+
+* **step 2:** Click Create Block Volume.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/466c0971-1caf-4f55-88fa-bda28ca56759" />
+
+* **step 3:** Provide a Name, select your Availability Domain, and specify the Size and Performance tier.
+  * Availability Domain will be same as the instance's Availability Domain.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/41401248-4f11-4881-b233-27c9e1445ab4" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/d55dca4a-aaeb-4d03-a596-86b19bb247be" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/eb409b9e-5f79-4676-a7a1-dc2d15c54ac8" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/04f7160a-a7ae-4900-84d7-0068c74f877b" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/d714a76c-58a6-42eb-82fc-b511a35f30e1" />
+
+* **step 4:** Click Create Block Volume at the bottom of the form.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/1374c6e2-92db-4fbf-bbf6-870790a411b3" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/70eeb5f7-775f-4371-b104-174fb0712c22" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/6b19315a-9e5c-4f40-bfb9-a35a1451029d" />
+
+* **step 5:** Once the volume is "Available," go to Compute -> Instances and select your target instance.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f8daaeaf-6c4b-444e-96e7-2af4c43de105" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/167222e0-d922-4fd5-834d-b2965bb68e15" />
+
+* **step 6:** Under Resources, click Attached Block Volumes and then click Attach Block Volume.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f1d4c78d-420e-407c-8550-0c993984b215" />
+
+* **step 7:** Choose your Attachment Type (iSCSI or Paravirtualized), select the volume, and click Attach.
+  * ***iSCSI :*** This is a standard protocol that provides better performance, making it suitable for most production workloads. After attaching the volume via the OCI console, you must log into the instance and run a few standard commands (using tools like iscsiadm) to connect to the volume. `They support bare metal + VM`.
+  * ***Paravirtualized :*** This simplifies the process by making the volume available to the OS immediately upon attachment, requiring no manual command-line configuration from within the instance. However, it has slightly lower maximum IOPS performance compared to iSCSI due to virtualization overhead. `It is exclusively to VMs and do not work on bare metal`.
+
+
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/daf0bb1f-cffc-4e06-9504-2c40c46c6323" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/09ae29e4-9494-4f30-916f-9be248931ebf" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/a3d168db-37ec-4209-9dd9-58659f7c5846" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f9cd889c-561e-4654-9a8b-2eb8a07692f3" />
+
+* **step 8:** If using iSCSI, click the three dots next to the volume, select iSCSI Commands & Information, and copy the commands to run on your instance OS.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/e51acae6-282a-4c83-8dcf-ac32de8a3b47" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/b59c4d2f-0628-43cb-82a6-63e4d5f54262" />
+
+---
+
+# How to Configure a Block Volume on a VM
+
+* **step 1:** Log in to your instance via SSH and execute the copied iSCSI Attach Commands to register the volume with the operating system. After that verify the new device using the `lsblk` command.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/0a4e424b-225f-4853-9c7c-59dbc99e443a" />
+
+* **step 2:** Create a new partition and format the disk with a file system using commands.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
