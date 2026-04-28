@@ -276,11 +276,26 @@ USER SEES:
 * **step 1:** Log in to your instance via SSH and execute the copied iSCSI Attach Commands to register the volume with the operating system. After that verify the new device using the `lsblk` command.
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/0a4e424b-225f-4853-9c7c-59dbc99e443a" />
 
-* **step 2:** Create a new partition and format the disk with a file system using commands.
+* **step 2:** Create a new partition (it is not mandatory to create partition for LVM) and format the disk with a file system using commands.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/923a8531-d429-4d15-8584-8492125798eb" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/09385a7b-0ea2-44d5-b1c6-cd4251d77fb3" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/9f062e9d-4a28-40a6-ad2f-c66b4045d6ba" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/e434bf59-9f7e-467e-8ca6-b07a1c118493" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/9f4f92e6-f817-4e0f-b5e6-16d257c5b3aa" />
+<img width="739" height="480" alt="image" src="https://github.com/user-attachments/assets/718d51bb-874e-4355-a710-541a91dd5d95" />
 
 
 
 
+
+
+
+
+
+
+* **step 3:** Create a mount point directory (e.g., sudo mkdir /mnt/data) and mount the volume using sudo mount /dev/sdb /mnt/data.
+step 6: Update the /etc/fstab file with the correct device and mount options (like _netdev,nofail) to ensure the volume mounts automatically after a reboot.
+step 7: For Windows, open Server Manager -> Tools -> iSCSI Initiator, add the target IP from the OCI console, and then use Disk Management to initialize, partition, and format the new drive.
 
 
 
