@@ -188,4 +188,4 @@ Creating alarms in OCI can be done from two different starting points. Both meth
   * Find Repeat notification.
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/777c583c-28c9-4048-b0b3-f39e9efa32dc" />
 
-[repeat.pdf](https://github.com/user-attachments/files/27208775/repeat.pdf)
+[Gmail - Alarm_ REPEAT _ CRITICAL _ This notification is for High Cpu Utilization. _ 2026-04-29T15_51_00Z.pdf](https://github.com/user-attachments/files/27208889/Gmail.-.Alarm_.REPEAT._.CRITICAL._.This.notification.is.for.High.Cpu.Utilization._.2026-04-29T15_51_00Z.pdf)
