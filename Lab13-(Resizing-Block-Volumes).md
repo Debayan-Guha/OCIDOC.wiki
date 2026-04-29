@@ -28,7 +28,7 @@ echo "1" | sudo tee /sys/class/block/sdb/device/rescan
 <img width="636" height="248" alt="image" src="https://github.com/user-attachments/assets/b682bbe1-a426-4880-ae95-f0c3ee3b3d2b" />
 
 * **step 3 :** Increase the partition to new size.<br>
-  * `sudo growpart /dev/sdb 1` : Grow the partition.
+`sudo growpart /dev/sdb 1`
 
 <img width="1018" height="535" alt="image" src="https://github.com/user-attachments/assets/361c1a61-ce91-416b-95ba-8a19a2ab3e8c" />
 
