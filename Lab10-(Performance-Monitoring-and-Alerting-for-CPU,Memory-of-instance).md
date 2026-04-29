@@ -174,3 +174,8 @@ Creating alarms in OCI can be done from two different starting points. Both meth
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/2e0bdd72-1d05-4f77-8f41-b5dac8359cba" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/91d104ed-5a36-4cfc-bd71-9d1d4cf20aed" />
 
+
+---
+
+# Alarm Demo
+[Gmail - Alarm_ OK_TO_FIRING _ CRITICAL _ This notification is for High Cpu Utilization. _ 2026-04-29T15_34_00Z.pdf](https://github.com/user-attachments/files/27208450/Gmail.-.Alarm_.OK_TO_FIRING._.CRITICAL._.This.notification.is.for.High.Cpu.Utilization._.2026-04-29T15_34_00Z.pdf)
