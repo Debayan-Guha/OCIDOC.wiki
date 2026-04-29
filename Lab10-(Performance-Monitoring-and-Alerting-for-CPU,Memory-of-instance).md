@@ -177,5 +177,15 @@ Creating alarms in OCI can be done from two different starting points. Both meth
 
 ---
 
-# Alarm Demo
+# Alarm Demo Email
 [Gmail - Alarm_ OK_TO_FIRING _ CRITICAL _ This notification is for High Cpu Utilization. _ 2026-04-29T15_34_00Z.pdf](https://github.com/user-attachments/files/27208450/Gmail.-.Alarm_.OK_TO_FIRING._.CRITICAL._.This.notification.is.for.High.Cpu.Utilization._.2026-04-29T15_34_00Z.pdf)
+
+* By default, OCI Alarms follow a "State Change" rule. They notify you when the alarm moves from OK → Firing. Once it is already "Firing," OCI assumes you know about the problem and stops emailing you to avoid spamming your inbox.
+
+* If you want to receive notifications at regular intervals while the CPU is still high, you need to edit the alarm:
+  * Click Edit Alarm.
+  *Go to the Notifications section.
+  * Find Repeat notification.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/777c583c-28c9-4048-b0b3-f39e9efa32dc" />
+
+[repeat.pdf](https://github.com/user-attachments/files/27208775/repeat.pdf)
