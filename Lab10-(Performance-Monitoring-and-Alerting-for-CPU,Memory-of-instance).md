@@ -184,7 +184,7 @@ Creating alarms in OCI can be done from two different starting points. Both meth
 
 * If you want to receive notifications at regular intervals while the CPU is still high, you need to edit the alarm:
   * Click Edit Alarm.
-  *Go to the Notifications section.
+  * Go to the Notifications section.
   * Find Repeat notification.
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/777c583c-28c9-4048-b0b3-f39e9efa32dc" />
 
