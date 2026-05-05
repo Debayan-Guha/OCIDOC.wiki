@@ -87,7 +87,7 @@ OCI STORAGE SERVICES:
   * **Object Name :** It should be exactly same as the object uploaded.
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/64fb89e1-9d29-4e96-b954-9da2a88b1a54" />
 
-* **step 4:** After clicking on Create Pre-Authenticated Request, a tab will appear on the screen containing a Pre-Authenticated Request URL address. You need to copy and save that URL because it will not be shown again.
+* **step 4:** After clicking on Create Pre-Authenticated Request, Copy the URL immediately from the dialog box, as it will not be shown again after you close it.
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/673f99fe-7cf8-44fc-976d-8f6c1d18f6cd" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/a51365a0-b0d8-4278-99d2-bfebfef86856" />
 
