@@ -25,22 +25,38 @@ python3 -m pip install oci-cli --upgrade
 <img width="1366" height="736" alt="image" src="https://github.com/user-attachments/assets/6fb21623-b974-406c-89fe-0f9edf1fa411" />
 
 
-* **step 3:** Upload your .tar file to the specific bucket using the object put command.
+* **step 3:** Configure the OCI CLI by running the setup command and providing your tenancy, user, and region details.
 ```
-/usr/local/bin/oci os object put -bn Test-bucket --file scripts20260506.tar
+/usr/local/bin/oci setup config
+
+```
+or
+```
+/usr/local/bin/oci os object put -bn <bucket-name> --file scripts20260506.tar
+```
+
+Verify the CLI configuration is working by retrieving your Object Storage namespace.
+```
+/usr/local/bin/oci os ns get
 ```
 
 <img width="935" height="610" alt="image" src="https://github.com/user-attachments/assets/663d2b52-d451-4a28-9906-1128375656d4" />
 <img width="1084" height="489" alt="image" src="https://github.com/user-attachments/assets/6b791c36-02b7-4db5-ae8a-23bec8203bb7" />
 <img width="1216" height="532" alt="image" src="https://github.com/user-attachments/assets/ee771689-a91a-48e2-9d3b-d3b0e301fe7a" />
+
+
+* **step 4:** Generate an API signing key and upload the public key to your user profile in the OCI Console.
 <img width="916" height="509" alt="Untitled design" src="https://github.com/user-attachments/assets/e6904d06-10f4-486c-8f53-91257499769b" />
-
-
-* **step 4:** Setting Up API Key for OCI User
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/a3288ea8-03a1-4762-ab0f-fa106c6b8841" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/3fc8aa2d-14f4-4fa6-b552-f29a7300cfab" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/28f46039-4a73-4554-8ba7-5c593888b6b9" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/a9951734-318f-4604-a214-c7c6cbd9ac56" />
+
+
+* **step 5:** Upload your .tar file to the specific bucket using the object put command.
+```
+/usr/local/bin/oci os object put -bn <bucket-name> --file scripts20260506.tar
+```
 <img width="933" height="511" alt="image" src="https://github.com/user-attachments/assets/e9fa4ee5-f248-483c-8f53-95e89bba943a" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/1728a298-437d-4717-8cd7-5ce709b36994" />
 
