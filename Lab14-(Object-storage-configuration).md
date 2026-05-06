@@ -99,6 +99,13 @@ OCI STORAGE SERVICES:
 
 # How to create Lifecycle policy rules
 
+```
+Lifecycle Policy Rules are used to automatically manage objects over time—for example, deleting old data or moving it to lower‑cost storage without manual intervention.
+- Move to archive (for long-term, cheaper storage)
+- Delete (to free up space)
+- Move to infrequent access (if you don’t use the file often)
+```
+
 * **step 1:** Open the OCI menu and go to Storage -> Object Storage & Archive Storage -> Buckets and select your bucket.
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/45bf3f9c-a439-426e-b16d-ab15f2b660da" />
 
@@ -114,6 +121,15 @@ OCI STORAGE SERVICES:
 ---
 
 # How to create Retention rules
+
+```
+A retention rule in an OCI bucket is like putting a “do not delete or modify” sticker on your files for a specified period of time.
+During this period, no one can delete or modify the files — not even administrators.
+You can choose between:
+- Time‑bound rules (for example, retain files for 90 days)
+- Indefinite rules (retain files permanently until the rule is removed)
+If you lock the retention rule, it becomes permanent — even Oracle Support cannot undo it. Because of this, retention rules are very powerful and must be used with great care.
+```
 
 * **step 1:** Open the OCI menu and go to Storage -> Object Storage & Archive Storage -> Buckets and select your bucket.
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/45bf3f9c-a439-426e-b16d-ab15f2b660da" />
