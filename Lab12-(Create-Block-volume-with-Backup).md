@@ -338,6 +338,39 @@ USER SEES:
 <img width="792" height="335" alt="image" src="https://github.com/user-attachments/assets/ae09f61c-ebf8-46b6-8f88-cc721ad0b000" />
 
 
+---
+
+# How to detach a Block Volume on a VM
+
+* **step 1:** Unmount the directory in Linux (umount /u01).
+<img width="769" height="402" alt="image" src="https://github.com/user-attachments/assets/6d847559-c05d-4066-ad13-03c962d9d99a" />
+<img width="778" height="337" alt="image" src="https://github.com/user-attachments/assets/9e1a0260-c2c2-45f4-bfbd-fc6bcf97c91b" />
+
+* **step 2:** Run the iSCSI Disconnect commands in the terminal to tell the OS the disk is leaving.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/0de8ef2f-2b61-4045-8167-f091324974e5" />
+<img width="1304" height="117" alt="image" src="https://github.com/user-attachments/assets/edc9b94c-3afb-4ffb-b2b2-fca6410f7e72" />
+
+* **step 3:** Remove the entry from /etc/fstab so the server doesn't crash on reboot.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/5c86de92-34a6-459a-bdfb-d083f81b7abe" />
+<img width="901" height="768" alt="image" src="https://github.com/user-attachments/assets/5000cb82-b92d-4957-9cb2-d6ea32f9de16" />
+
+
+* **step 4:** Finally, click Detach in the OCI Console.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/70fad533-26ed-45a4-b844-cac25dcfb0ca" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/6f212c26-1e8a-4843-8e55-f81acdb767af" />
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
