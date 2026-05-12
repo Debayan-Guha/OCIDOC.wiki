@@ -147,7 +147,7 @@ It inspects traffic using:
    - Protocol (**TCP/UDP**)
    - Connection state
 
-### Example
+Example
 
 ```text
 Rule:
@@ -182,25 +182,12 @@ Response Packet → Automatically allowed
 
 ---
 
-# Common Allowed Ports
-
-| Port | Protocol | Purpose |
-|-------|----------|----------|
-| 22 | SSH | Remote server access |
-| 80 | HTTP | Website traffic |
-| 443 | HTTPS | Secure website traffic |
-| 3306 | MySQL | Database access |
-| 5432 | PostgreSQL | Database access |
-| 8080 | HTTP Alternate | Application server |
-
----
-
 # Route
 
 A **Route** defines **where network traffic should go** based on its destination. In cloud and enterprise networks, routes are managed using a **Route Table**, which contains rules for directing traffic to the correct gateway or destination.
 
 
-* **Route Table Components**
+***Route Table Components***
 
 | Component | Description |
 |------------|-------------|
@@ -208,7 +195,7 @@ A **Route** defines **where network traffic should go** based on its destination
 | Target | Gateway/device used to forward traffic |
 
 
-* **Example Route Table**
+***Example Route Table***
 
 | Destination CIDR | Target |
 |------------------|--------|
@@ -253,7 +240,7 @@ A **Gateway** is a **networking component** that connects one network to another
 
 In **OCI (Oracle Cloud Infrastructure)**, gateways enable communication between a **VCN (Virtual Cloud Network)** and external or internal networks such as the **internet, OCI services, or on-premises environments**.
 
-## Types of Gateways in OCI
+***Types of Gateways in OCI***
 
 * **1. Internet Gateway (IGW)**
 
@@ -310,6 +297,10 @@ It is mainly used for hybrid cloud or enterprise connectivity.
 
 ***DRG is used when private communication between networks is required.***
 
+---
+
+# Protocols
+A protocol is a defined set of rules and standards that governs how devices communicate with each other over a network. Protocols ensure that data is sent, received, and understood correctly between systems.
 
 
 
