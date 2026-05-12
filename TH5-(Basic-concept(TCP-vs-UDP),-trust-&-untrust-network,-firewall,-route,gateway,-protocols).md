@@ -303,10 +303,237 @@ It is mainly used for hybrid cloud or enterprise connectivity.
 A protocol is a defined set of rules and standards that governs how devices communicate with each other over a network. Protocols ensure that data is sent, received, and understood correctly between systems.
 
 
+---
 
 
+# OCI Basic Networking Layout
+
+The **OCI Basic Networking Layout** shows how traffic flows inside an **OCI (Oracle Cloud Infrastructure) VCN**.
+
+It explains how a request moves from the **internet** to resources like **web servers** and **database servers** through networking components such as **gateways, route tables, and security rules**.
 
 
+## Complete OCI Network Flow
+
+```text
+User Request
+      │
+      ▼
+Internet
+      │
+      ▼
+Internet Gateway
+      │
+      ▼
+Route Table
+      │
+      ▼
+Security List / NSG
+      │
+┌─────┴────────┐
+│              │
+▼              ▼
+Public Subnet  Private Subnet
+│              │
+▼              ▼
+Web Server     Database Server
+```
 
 
+***Flow Explanation***
 
+1. ***User Request***
+
+A user sends a request from a browser or client.
+
+Example:
+
+```text
+https://mywebsite.com
+```
+
+The request travels through the internet.
+
+
+2. ***Internet***
+
+The request moves through the **public internet** toward OCI.
+
+Traffic from the internet is considered **untrusted traffic**.
+
+
+3. ***Internet Gateway (IGW)***
+
+The **Internet Gateway** acts as the entry point into OCI.
+
+It allows communication between the **internet and public resources inside the VCN**.
+
+* **Purpose**
+
+   - Receive internet traffic
+   - Send outbound internet traffic
+   - Allow public-facing applications
+
+***Example***
+
+```text
+Internet
+    ↓
+Internet Gateway
+```
+
+***Without an Internet Gateway, public internet access is not possible.***
+
+
+4. ***Route Table***
+
+The **Route Table** decides **where traffic should go**.
+
+It contains rules that forward traffic to the correct destination.
+
+***Example Route***
+
+| Destination CIDR | Target |
+|------------------|--------|
+| 0.0.0.0/0 | Internet Gateway |
+
+***Meaning***
+
+```text
+0.0.0.0/0
+```
+
+Represents **all IPv4 addresses (internet traffic)**.
+
+---
+
+5. ***Security List / NSG***
+
+Before traffic reaches servers, OCI checks **Security Lists or Network Security Groups (NSGs)**.
+
+They act like a **firewall**.
+
+* **Checks**
+
+   - Allowed ports
+   - Protocol (**TCP/UDP**)
+   - Source/Destination IP
+   - Inbound and outbound rules
+
+***Example Rules***
+
+```text
+Allow:
+TCP Port 80 (HTTP)
+TCP Port 443 (HTTPS)
+
+Block:
+Port 22 (SSH from public internet)
+```
+
+***Only allowed traffic can enter the subnet.***
+
+
+6. ***Public Subnet***
+
+A **Public Subnet** contains resources that can be accessed from the internet.
+
+Example:
+
+- Web Server
+- Public API
+- Load Balancer
+
+* **Characteristics**
+
+   - Has Public IP
+   - Route to Internet Gateway exists
+   - Internet accessible
+
+***Example Flow***
+
+```text
+Internet
+    ↓
+Internet Gateway
+    ↓
+Public Subnet
+    ↓
+Web Server
+```
+
+---
+
+7. ***Private Subnet***
+
+A **Private Subnet** contains internal resources that should **not be directly accessible from the internet**.
+
+Example:
+
+- Database Server
+- Backend Services
+- Internal APIs
+
+* **Characteristics**
+
+   - No Public IP
+   - No direct Internet Gateway route
+   - Internal access only
+   - More secure
+
+***Example Flow***
+
+```text
+Web Server
+      ↓
+Private Subnet
+      ↓
+Database Server
+```
+
+***Database servers should usually remain private for security reasons.***
+
+---
+
+# Public vs Private Subnet
+
+```text
+OCI VCN
+┌──────────────────────────────┐
+│ Public Subnet               │
+│  Web Server                 │
+│  Public IP Available        │
+│        │                    │
+│  Internet Access            │
+│-----------------------------│
+│ Private Subnet              │
+│  Database Server            │
+│  No Public IP               │
+│  No Internet Access         │
+└──────────────────────────────┘
+```
+
+
+***Public Subnet***
+
+A subnet is called **public** if:
+
+```text
+Route Table → Internet Gateway
+```
+
+and resources have a **public IP**.
+
+These resources can be accessed from the internet.
+
+***Private Subnet***
+
+A subnet is called **private** if:
+
+```text
+No Internet Gateway Route
+```
+
+or there is **no public IP**.
+
+These resources are accessible **internally only**.
