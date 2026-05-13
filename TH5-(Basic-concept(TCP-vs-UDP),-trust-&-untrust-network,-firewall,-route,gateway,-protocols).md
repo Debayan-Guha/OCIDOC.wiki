@@ -180,9 +180,7 @@ Response Packet → Automatically allowed
 
 ***Modern cloud firewalls are mostly stateful.***
 
----
-
-# Ingress vs Egress
+## Firewall Rules (Ingress vs Egress)
 
 | Term     | Direction      | Real OCI Example                                           |
 |----------|----------------|------------------------------------------------------------|
