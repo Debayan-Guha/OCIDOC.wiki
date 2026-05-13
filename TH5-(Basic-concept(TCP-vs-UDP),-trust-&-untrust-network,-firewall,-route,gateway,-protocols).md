@@ -182,6 +182,19 @@ Response Packet → Automatically allowed
 
 ---
 
+# Ingress vs Egress
+
+| Term     | Direction      | Real OCI Example                                           |
+|----------|----------------|------------------------------------------------------------|
+| Ingress  | → INTO OCI      | • You login to OCI website                                 |
+|          |                | • User visits your website hosted on OCI                   |
+|          |                | • Data uploaded to OCI storage                             |
+| Egress   | ← OUT OF OCI    | • You send email from OCI                                  |
+|          |                | • Your app sends data to external API                      |
+|          |                | • You download file from OCI to your laptop                |
+
+---
+
 # Route
 
 A **Route** defines **where network traffic should go** based on its destination. In cloud and enterprise networks, routes are managed using a **Route Table**, which contains rules for directing traffic to the correct gateway or destination.
