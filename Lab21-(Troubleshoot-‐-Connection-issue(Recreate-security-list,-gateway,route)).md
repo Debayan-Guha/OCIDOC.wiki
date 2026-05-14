@@ -71,7 +71,7 @@
 
 ---
 
-## Phase 2: Attach to the Subnet
+# Phase 2: Attach to the Subnet
 
 * **step 4:** Swap the Route Table on your Subnet
 
@@ -111,7 +111,7 @@
 
 ---
 
-## Phase 3: Validate Connectivity
+# Phase 3: Validate Connectivity
 
 1. Connect to an instance in the subnet
 2. Test outbound internet:
