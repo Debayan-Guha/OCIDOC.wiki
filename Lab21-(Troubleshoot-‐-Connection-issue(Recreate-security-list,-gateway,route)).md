@@ -47,12 +47,12 @@
   1. Click **Create Security List**
 
   2. **Add Ingress Rules** (Incoming Traffic)
-   - ***Source Type:*** It defines the mechanism or method the firewall uses to identify where incoming traffic originates.  
-     - **CIDR (Classless Inter-Domain Routing):** Tells the system you will input a standard IP address or a block of IP addresses (e.g., 0.0.0.0/0 for the whole internet or 192.168.1.1/32 for a single device).
-     - **Service:** Used exclusively to allow secure traffic originating from official [Oracle Services](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm) (like OCI Object Storage) via a Service Gateway, completely bypassing the public internet.
-   - ***Source CIDR:*** 0.0.0.0/0 <- means from any address (or your specific admin IP)
+     - ***Source Type:*** It defines the mechanism or method the firewall uses to identify where incoming traffic originates.  
+       - **CIDR (Classless Inter-Domain Routing):** Tells the system you will input a standard IP address or a block of IP addresses (e.g., 0.0.0.0/0 for the whole internet or 192.168.1.1/32 for a single device).
+       - **Service:** Used exclusively to allow secure traffic originating from official [Oracle Services](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm) (like OCI Object Storage) via a Service Gateway, completely bypassing the public internet.
+     - ***Source CIDR:*** 0.0.0.0/0 <- means from any address (or your specific admin IP)
 
-    - ***Destination Port Range:*** It specifies the exact port application traffic must hit on your cloud instance to be allowed through (eg.22 (for Linux SSH) or 3389 (for Windows RDP))
+     - ***Destination Port Range:*** It specifies the exact port application traffic must hit on your cloud instance to be allowed through (eg.22 (for Linux SSH) or 3389 (for Windows RDP))
 > **Note :** ⚠️ You must add ICMP in Ingress rules. Allowing ICMP (Internet Control Message Protocol) via the "All Protocols" selection is important for your server's network health and stability for Error Reporting, Network Diagnostics, Delivery Failures, Network Assistants.
 
 3. **Add Egress Rules** (Outgoing Traffic)
