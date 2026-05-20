@@ -58,7 +58,7 @@ This helps improve **security**, **access control**, and **compliance** by avoid
 
     - **Software-Protected Keys (Cheaper Option)**
 
-   Think of this like **keeping your locker key in a locked digital safe instead of a physical bank vault**.
+       Think of this like **keeping your locker key in a locked digital safe instead of a physical bank vault**.
 
    - The key is still **encrypted for safety**.
    - But it is stored on a **secure server**, not directly inside **HSM hardware**.
