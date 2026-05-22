@@ -1,3 +1,110 @@
+# Key Rotation and Historic Key Versions in OCI
+
+1. Crucial Security Note
+
+   You must **never delete old key versions** after key rotation.
+
+   Reason:
+
+   OCI needs historical key versions to decrypt data that was encrypted before the rotation.
+
+   If old key versions are deleted:
+
+   - Previously encrypted data becomes unreadable
+   - Block volumes may stop working
+   - Boot volumes may fail to boot
+   - Data corruption or permanent data loss can occur
+
+---
+
+2. How Key Rotation Works Behind the Scenes
+
+   When a key is rotated, OCI creates a **new key version**.
+
+   However:
+
+   OCI does **not automatically re-encrypt old data immediately**.
+
+   Instead, different portions of data remain encrypted with different key versions.
+
+---
+
+3. Old Data
+
+   a. What happens to previously stored data?
+
+   Old data remains encrypted using the **older key version**.
+
+   OCI does not rewrite the entire block or boot volume after rotation.
+
+   Reason:
+
+   Re-encrypting huge storage volumes instantly would cause:
+
+   - Massive performance drops
+   - High system overhead
+   - Downtime risks
+
+   Easy takeaway:
+
+   **Old data keeps using old keys.**
+
+---
+
+4. New Data
+
+   a. What happens after rotation?
+
+   Any new data written after rotation uses the **new key version**.
+
+   Example:
+
+   ```text
+   Day 1 → Key Version 1 active
+   Data A written → Encrypted using Version 1
+
+   Day 30 → Key rotated
+   Key Version 2 active
+
+   Data B written → Encrypted using Version 2
+   ```
+
+   Easy takeaway:
+
+   **New data uses new keys.**
+
+---
+
+5. Decryption Process
+
+   a. How OCI reads encrypted data
+
+   When OCI reads data:
+
+   It automatically checks:
+
+   - Which key version encrypted that block
+   - Then uses the matching historical key version
+
+   Example:
+
+   ```text
+   Old block → Decrypt using Version 1
+
+   New block → Decrypt using Version 2
+   ```
+
+   This process is:
+
+   - Automatic
+   - Seamless
+   - Invisible to users
+
+   Users do not need to manually choose keys.
+
+---
+
+# How to rotate key
 
 * **step 1:** Open the navigation menu, select Identity & Security, and click Vault.
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/430772ff-2d43-440d-abc9-3bd423bc9b4a" />
