@@ -1,118 +1,113 @@
-# Homogeneous vs Heterogeneous Key Pairs
-
 In cryptography and cloud architecture, **Homogeneous Key Pairs** and **Heterogeneous Key Pairs** describe how cryptographic keys are generated, structured, and used across systems.
 
 ---
 
-# 1. Homogeneous Key Pairs
+# Homogeneous Key Pairs
 
 **Meaning:**  
 Homogeneous means **"of the same kind."**
 
 A homogeneous key setup uses a **single, uniform cryptographic algorithm and structure** across the system.
 
-## Definition
+1. **Definition**
 
-Both the public and private keys follow the **same mathematical algorithm, key type, and structure**.
+   Both the public and private keys follow the **same mathematical algorithm, key type, and structure**.
 
-### Example
+   Example:
 
-```text
-RSA-2048 Public Key
-        +
-RSA-2048 Private Key
-```
+   ```text
+   RSA-2048 Public Key
+           +
+   RSA-2048 Private Key
+   ```
 
-Both keys use:
+   Both keys use:
 
-- Same algorithm → **RSA**
-- Same mathematical logic
-- Same key family
-
----
-
-## How It Works
-
-The public and private keys speak the **same cryptographic language**.
-
-Example:
-
-- Public key encrypts data
-- Private key decrypts data
-
-Both operate using the **same RSA mathematical rules**.
+   - Same algorithm → **RSA**
+   - Same mathematical logic
+   - Same key family
 
 ---
 
-## Cloud Infrastructure Example
+2. **How It Works**
 
-Suppose an organization uses:
+   The public and private keys speak the **same cryptographic language**.
 
-- **AES-256** for all data encryption
-- **RSA-4096** for all identity verification
+   Example:
 
-Every system follows the same encryption standards.
+   - Public key encrypts data
+   - Private key decrypts data
 
-This creates a **homogeneous cryptographic environment**.
-
-### Easy Example: SSH Login
-
-Imagine a **lock and key made by the same manufacturer using the same blueprint**.
-
-### Scenario
-
-You log into an OCI Linux VM using SSH.
-
-### Keys Used
-
-**Public Key**
-
-```text
-ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC...
-```
-
-**Private Key**
-
-```text
-Stored securely on your laptop
-```
-
-### How It Works
-
-Both keys use:
-
-- RSA algorithm
-- Same 4096-bit structure
-
-The system verifies identity using **only RSA logic**.
+   Both operate using the **same RSA mathematical rules**.
 
 ---
 
-## Advantages
+3. **Cloud Infrastructure Example**
 
-1. Simple to maintain
+   Suppose an organization uses:
 
-2. Easy to configure
+   - **AES-256** for all data encryption
+   - **RSA-4096** for all identity verification
 
-3. Predictable performance
+   Every system follows the same encryption standards.
 
-4. Broad compatibility with security tools
-
----
-
-## Disadvantages
-
-1. Single point of failure
-
-   If the algorithm becomes weak, the entire system becomes vulnerable.
-
-### Easy Example
-
-If **RSA-2048 gets broken**, every RSA-based system becomes insecure.
+   This creates a **homogeneous cryptographic environment**.
 
 ---
 
-# 2. Heterogeneous Key Pairs
+4. **Easy Example: SSH Login**
+
+   Imagine a **lock and key made by the same manufacturer using the same blueprint**.
+
+   **Scenario**
+
+   You log into an OCI Linux VM using SSH.
+
+   **Keys Used**
+
+   **Public Key**
+
+   ```text
+   ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC...
+   ```
+
+   **Private Key**
+
+   ```text
+   Stored securely on your laptop
+   ```
+
+   **How It Works**
+
+   Both keys use:
+
+   - RSA algorithm
+   - Same 4096-bit structure
+
+   The system verifies identity using **only RSA logic**.
+
+---
+
+5. **Advantages**
+
+   - Simple to maintain
+   - Easy to configure
+   - Predictable performance
+   - Broad compatibility with security tools
+
+---
+
+6. **Disadvantages**
+
+   - Single point of failure
+
+   Example:
+
+   If **RSA-2048 gets broken**, every RSA-based system becomes insecure.
+
+---
+
+# Heterogeneous Key Pairs
 
 **Meaning:**  
 Heterogeneous means **"different or diverse in nature."**
@@ -121,165 +116,154 @@ A heterogeneous setup combines **multiple cryptographic algorithms or key types*
 
 ---
 
-## Definition
+1. **Definition**
 
-Different cryptographic algorithms work together inside one security system.
+   Different cryptographic algorithms work together inside one security system.
 
-### Example
+   Example:
 
-```text
-ECC + AES
-RSA + AES
-RSA + Post-Quantum Algorithm
-```
-
----
-
-## How It Works
-
-Different algorithms handle different jobs.
-
-Example:
-
-- One algorithm handles authentication
-- Another handles fast data encryption
+   ```text
+   ECC + AES
+   RSA + AES
+   RSA + Post-Quantum Algorithm
+   ```
 
 ---
 
-## Cloud Infrastructure Example
+2. **How It Works**
 
-In OCI Vault:
+   Different algorithms handle different jobs.
 
-Different keys can be used for different purposes.
+   Example:
 
-### Example
-
-| Purpose | Algorithm |
-|----------|------------|
-| Block Volume Encryption | AES-256 |
-| Digital Signatures | RSA |
-| API Authentication | ECDSA |
-
-This is heterogeneous because **multiple key types coexist**.
+   - One algorithm handles authentication
+   - Another handles fast data encryption
 
 ---
 
-## Example 1: HTTPS Secure Website (Easy Example)
+3. **Cloud Infrastructure Example**
 
-Think of this like:
+   In OCI Vault:
 
-**A fingerprint scanner + physical key working together.**
+   Different keys can be used for different purposes.
 
-### Scenario
+   Example:
 
-You open a secure banking website:
+   | Purpose | Algorithm |
+   |----------|------------|
+   | Block Volume Encryption | AES-256 |
+   | Digital Signatures | RSA |
+   | API Authentication | ECDSA |
 
-```text
-https://bank.com
-```
-
-### Keys Used
-
-#### 1. Asymmetric Key (ECDSA)
-
-Used for:
-
-- Website identity verification
-- Secure handshake
-
-#### 2. Symmetric Key (AES-256)
-
-Used for:
-
-- Encrypting actual data
-- Faster communication
+   This is heterogeneous because **multiple key types coexist**.
 
 ---
 
-### How It Works
+4. **Example 1: HTTPS Secure Website (Easy Example)**
 
-Step 1:
+   Think of this like:
 
-ECDSA verifies the bank website.
+   **A fingerprint scanner + physical key working together.**
 
-Step 2:
+   **Scenario**
 
-A temporary AES key is created.
+   You open a secure banking website:
 
-Step 3:
+   ```text
+   https://bank.com
+   ```
 
-All banking data is encrypted using AES.
+   **Keys Used**
 
-### Why Heterogeneous?
+   **a. Asymmetric Key (ECDSA)**
 
-Because **two different algorithm families** work together:
+   Used for:
 
-```text
-ECDSA + AES
-```
+   - Website identity verification
+   - Secure handshake
 
----
+   **b. Symmetric Key (AES-256)**
 
-## Example 2: Post-Quantum Hybrid Security
+   Used for:
 
-Used in:
+   - Encrypting actual data
+   - Faster communication
 
-- Governments
-- Military systems
-- High-security cloud systems
+   **How It Works**
 
-### Scenario
+   Step 1:
 
-Protecting data against future **quantum computers**.
+   ECDSA verifies the bank website.
 
-### Keys Used
+   Step 2:
 
-#### Key A
+   A temporary AES key is created.
 
-Traditional:
+   Step 3:
 
-```text
-RSA-4096
-```
+   All banking data is encrypted using AES.
 
-#### Key B
+   **Why Heterogeneous?**
 
-Post-Quantum Key:
+   Because **two different algorithm families** work together:
 
-```text
-ML-KEM
-```
-
-(Lattice-based cryptography)
+   ```text
+   ECDSA + AES
+   ```
 
 ---
 
-### How It Works
+5. **Example 2: Post-Quantum Hybrid Security**
 
-The system combines:
+   Used in:
 
-```text
-RSA + ML-KEM
-```
+   - Governments
+   - Military systems
+   - High-security cloud systems
 
-To break the system, attackers must crack:
+   **Scenario**
 
-1. Traditional RSA mathematics  
-2. Quantum-safe ML-KEM mathematics
+   Protecting data against future **quantum computers**.
 
-If even one survives, the data stays secure.
+   **Keys Used**
+
+   **a. Key A (Traditional)**
+
+   ```text
+   RSA-4096
+   ```
+
+   **b. Key B (Post-Quantum Key)**
+
+   ```text
+   ML-KEM
+   ```
+
+   (Lattice-based cryptography)
+
+   **How It Works**
+
+   The system combines:
+
+   ```text
+   RSA + ML-KEM
+   ```
+
+   To break the system, attackers must crack:
+
+   1. Traditional RSA mathematics  
+   2. Quantum-safe ML-KEM mathematics
+
+   If even one survives, the data stays secure.
 
 ---
 
-## Advantages
+6. **Advantages**
 
-1. Higher security
-
-2. Better attack resistance
-
-3. Quantum resistance
-
-4. Better performance optimization
+   - Higher security
+   - Better attack resistance
+   - Quantum resistance
+   - Better performance optimization
 
    Example:
 
@@ -288,50 +272,8 @@ If even one survives, the data stays secure.
 
 ---
 
-## Disadvantages
+7. **Disadvantages**
 
-1. Complex to manage
-
-2. Higher computational overhead
-
-3. Compatibility problems with older systems
-
----
-
-# 3. Summary Comparison Table
-
-| Feature | Homogeneous Key Pairs | Heterogeneous Key Pairs |
-|----------|----------------------|--------------------------|
-| Algorithm Type | Single algorithm | Mixed algorithms |
-| Example | RSA only | RSA + AES |
-| Complexity | Low | High |
-| Performance | Predictable | Optimized |
-| Security | Vulnerable if one algorithm breaks | Stronger because multiple algorithms exist |
-| Use Case | Standard systems | High-security & hybrid systems |
-
----
-
-# 4. One-Line Difference
-
-### Homogeneous Key Pair
-
-**Uses one algorithm everywhere.**
-
-Easy Example:
-
-```text
-RSA → RSA
-```
-
----
-
-### Heterogeneous Key Pair
-
-**Uses multiple algorithms together for different tasks.**
-
-Easy Example:
-
-```text
-ECDSA → Identity
-AES → Data Encryption
-```
+   - Complex to manage
+   - Higher computational overhead
+   - Compatibility problems with older systems
