@@ -175,6 +175,7 @@ Then you, as a normal user, can only apply:
 
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/7e248db5-1a0a-4814-a6ca-41b21e296907" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/14e0de05-2f84-4e8c-8c44-e81f3da7e4bb" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/33e12818-0f26-41f9-b92d-b041075d7077" />
 
 
 
