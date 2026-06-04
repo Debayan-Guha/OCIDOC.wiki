@@ -8,5 +8,3 @@
 | **Use Case** | Basic connectivity testing | Service-specific connectivity testing |
 | **Test Works Result** | Ping works: Network path exists, VM is alive | Telnet works: Specific service (port) is listening |
 | **Test Fails Result** | Ping fails: Network down, firewall blocking ICMP, or VM dead | Telnet fails: Service not running, firewall blocking that port, or network issue |
-
-<img width="1447" height="763" alt="image" src="https://github.com/user-attachments/assets/57226ea8-ee36-4628-8684-777e433bd615" />
