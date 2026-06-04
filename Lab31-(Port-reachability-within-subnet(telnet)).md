@@ -122,9 +122,10 @@ sudo -i
 ```
 sudo yum install telnet -y
 ```
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/635a82cf-859b-46c1-a947-082025e86d8f" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/aeb739c5-6102-440d-99e5-91c80f689b03" />
-<img width="588" height="340" alt="image" src="https://github.com/user-attachments/assets/62c81857-c6a1-4e56-9818-6a1ab9774925" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/13feb721-dd38-4c53-ab6b-1dd6a2de2bbf" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/e4df9daa-8b30-4faf-a87f-b67f89a8959d" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/3568b53a-7de6-45a4-bf20-7c7fcfb40a2f" />
+
 
 
 * **step 6 :** Create and launch a Development (Dev) VM Instance in the existing Private Subnet.
