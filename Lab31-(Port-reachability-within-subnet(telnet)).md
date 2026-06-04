@@ -160,17 +160,19 @@ _OCI allows multiple Security Lists to be attached to the same subnet. When this
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/2df49dbd-0bcc-47de-8598-d40c0fd15770" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/864cd3f6-13db-4c62-9e35-0d66799c25d0" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/78f869c3-16b6-4e0e-8458-507ce9936740" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/0f909bd7-f4bb-4a16-800c-7f3360f314f8" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/25e3a34f-7037-475e-b6a6-410cadf57bdd" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/9bc7119a-2f95-4a7f-a079-2f9454b94d67" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/c274822d-8832-42ed-9d2d-86a0d859b12b" />
+
 
 **Development Server**
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/323e3371-ddc5-43f9-9152-40fc8d06cab5" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/c36c02f9-f7e0-4612-bd31-aaa4f4fe79c7" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/703237ab-c314-44d1-b305-c92877f905d1" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/6092d61a-2be5-48ac-8be8-ec89290b8816" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/151939f0-225d-4d57-a955-b351635f5022" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/3f9810eb-c467-402e-a48e-06b13e9038da" />
 
 
 * **step 10 :** From the Production VM, perform a Telnet connectivity test to the Development VM using the Development VM's private IP address.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/d5ed043e-acc5-4758-8d3e-f7c9fa675184" />
 
 
 
