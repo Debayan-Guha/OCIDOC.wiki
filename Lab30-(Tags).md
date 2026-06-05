@@ -181,6 +181,29 @@ Then you, as a normal user, can only apply:
 
 
 
+# How to delete Tags
+* **step 1:** Retire the Tag Definition 
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/a7b6d921-9e23-4dbe-8efd-bbd1d0b9cc9a" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/e8a3a830-5fde-4b52-b48d-ea178d5a53fd" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/4d56379d-56d2-4ee8-9ddd-28ce332ecbf8" />
+
+* **step 2:** Delete the Tag Definition
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f8a3a1ec-5281-46de-b8cb-4be465404afe" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/c4912d39-ff92-4f4a-9951-70fd17cf659f" />
+
+* **step 3:** Retire the Tag namespace 
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/321a1d74-71b5-4622-a896-b2bd418e2e0c" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/2a24cf3d-4749-4e2a-98f9-de1f3c00c76b" />
+
+
+* **step 4:** Delete the Tag namespace
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/8234f49a-a1a1-4ab5-889d-6907e65d482c" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/fc104cce-095a-4509-b35d-dbee346be8ca" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/0bd6ffc8-cd30-40e5-9ce4-3202ec4c161d" />
+
+
+
+
 
 
 
