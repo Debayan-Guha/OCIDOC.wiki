@@ -14,6 +14,9 @@ Despite successful ping connectivity and correctly configured OCI Security List 
 | **Network Security Group (NSG)** | VCN level | Affects specific instances (grouped) | OCI Console |
 | **OS Firewall** | Instance level | Affects only that single VM | Inside VM (iptables, firewalld) |
 
+## What happens if the firewall is disable
+When a firewall is completely turned off, it acts exactly like a house that has had its front door completely removed, stripping away every single security check and leaving every port entirely exposed to the network . Without this protective barrier, the operating system stops filtering, monitoring, or dropping incoming packets, meaning that any network traffic can travel straight into the core of your server without being questioned or blocked . While this sounds like it would make connecting easier, it actually triggers two major problems: first, it creates a massive security vulnerability because malicious bots and hackers can freely scan your system to exploit any exposed service or weak password, and second, it completely fails to fix your connectivity issue . This happens because disabling a firewall merely clears the path but does not automatically launch your web software; since your application remains turned off, the server's operating system still receives the incoming data packet, finds no active program waiting to process it, and immediately sends back the exact same `Connection refused` error .
+
 
 ## When to Use Which
 
