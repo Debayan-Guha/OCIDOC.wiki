@@ -18,6 +18,7 @@ Packet wants to go to: 8.8.8.8 (Google)
 ```
 ***Route table decides whether traffic stays inside the VCN or goes out through a specific gateway (IGW, NAT, LPG, etc.) based on the destination IP address.***
 
+***If you don't add a route table to a subnet, the subnet automatically uses the VCN's default route table, which only has the local route and no internet gateway rule, so instances cannot access the internet.***
 
 
 # Steps to create custom route table
