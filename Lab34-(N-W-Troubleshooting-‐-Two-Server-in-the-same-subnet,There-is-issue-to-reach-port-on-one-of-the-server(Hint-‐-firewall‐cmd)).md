@@ -128,7 +128,7 @@ Based on the terminal screenshot, the output confirms that the application traff
 sudo -i
 ```
 ```
-firewall-cmd --permanent --add-port=80/tcp
+firewall-cmd --permanent --zone=public --add-port=80/tcp
 ```
 ```
 firewall-cmd --reload
