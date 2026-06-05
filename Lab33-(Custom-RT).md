@@ -28,6 +28,9 @@ Packet wants to go to: 8.8.8.8 (Google)
 * **step 2:** Click Create Route Table to start the configuration and Click + Additional Route Rule to add a new network path.
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/dbdf8e9a-3518-4a61-a503-4864b580e338" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/9d86a035-e276-4eb9-be86-22f09eda646a" />
+
+***If gateway CIDR has a specific IP, only traffic destined to that exact IP address goes through the gateway. All other internet traffic is dropped because there is no default 0.0.0.0/0 route to catch them.***
+
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/882da1b7-553b-445e-94f2-c24d49c8da01" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/0655eb85-d5db-455d-9d43-1ebc54cf2f9d" />
 
