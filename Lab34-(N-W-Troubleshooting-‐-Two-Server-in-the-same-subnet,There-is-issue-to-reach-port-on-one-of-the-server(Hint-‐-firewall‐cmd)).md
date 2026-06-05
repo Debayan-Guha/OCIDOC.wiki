@@ -90,10 +90,21 @@ When a firewall is completely turned off, it acts exactly like a house that has 
 <img width="753" height="355" alt="image" src="https://github.com/user-attachments/assets/9b150a63-46e5-44e6-a769-1aded0adf5ea" />
 
 ```
-systemctl enable firewalld
+# Enable the firewall permanently (configures it to start automatically on reboot)
+sudo systemctl enable firewalld
 ```
 ```
+#  Disable the firewall permanently (prevents it from starting on reboot)
 systemctl disable firewalld
+```
+```
+# Start the firewall immediately (turns it on right now for your current session)
+sudo systemctl start firewalld
+```
+```
+# Stop the firewall immediately (turns it off for your current session)
+sudo systemctl stop firewalld
+
 ```
 ```
 systemctl status firewalld
