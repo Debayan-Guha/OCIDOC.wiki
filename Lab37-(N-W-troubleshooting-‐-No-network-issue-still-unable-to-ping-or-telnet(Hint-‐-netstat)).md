@@ -6,12 +6,21 @@ You have just launched two Compute Instances (Instance A and Instance B) in the 
 * ping <IP_of_Instance_B> -> Successful (Reply received), ***means server is UP***
 * telnet <IP_of_Instance_B> PORT -> Fails (Connection refused or timeout), ***means either in that particular port App is not running or OS is blocking the the port by firewall.***
 
-**Given that:**
-* There is "No network issue" (Layer 1-3 are functional).
-* The OCI Firewall (Security List) is open aswellas the OS firewall is disable.
-
 **Instance A**
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/df3c597f-1fc6-488c-bdde-41c9a4531c9d" />
+
+
+**Given that:**
+* There is "No network issue" 
+* The OCI Security Lists have explicit Ingress and Egress permissions allowing all traffic.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/86e9d75c-8123-4bf0-8fc4-43be4dcfcd5d" />
+<img width="1209" height="500" alt="image" src="https://github.com/user-attachments/assets/6cdf5802-1456-4a7c-8e30-ba9084ec1c0c" />
+
+* The local OS firewall on the server is active, but port 80 is explicitly enabled and allowed.
+<img width="741" height="473" alt="image" src="https://github.com/user-attachments/assets/e904a7be-8a58-4be4-926d-3646bd898e4f" />
+
+
+
 
 
 
