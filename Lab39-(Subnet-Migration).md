@@ -2,6 +2,31 @@
 
 Subnet migration in Oracle Cloud Infrastructure (OCI) is a process that usually involves moving from an Availability Domain (AD)-Specific subnet to a more flexible Regional subnet. This migration is key for improving high availability and simplifying disaster recovery across ADs within a region 
 
+
+
+# Common Migration Scenarios
+
+* **Scenario A:** AD-Specific → Regional Subnet
+  - This is the most common migration scenario and is typically performed to modernize existing environments.
+  - Regional subnets provide greater flexibility because resources are no longer tied to a specific Availability Domain.
+  - Common reasons for this migration include:
+    - Improving high availability across Availability Domains.
+    - Supporting Regional Load Balancers.
+    - Enabling Auto Scaling across multiple Availability Domains.
+    - Simplifying disaster recovery and workload placement.
+
+* **Scenario B:** Regional → AD-Specific Subnet
+  - This migration is uncommon and is generally required only for legacy applications or specialized workloads with specific Availability Domain requirements.
+  - Since AD-specific subnets restrict resources to a single Availability Domain, they offer less flexibility and are not recommended for most modern deployments.
+
+
+
+
+
+
+
+
+
 # Steps
 
 * **Step 1:** Pre-Migration Assessment & Planning
