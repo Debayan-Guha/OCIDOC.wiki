@@ -3,8 +3,21 @@
 **instances**
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/242b8b47-2a63-4a73-9c5a-6ee6a2f0307f" />
 
-* **step 2:** Checking ping from public to private instance.
+**subnets**
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/35f2da61-3ae6-4549-a001-daa77c7dc28d" />
+
+**public subnet security list**
+<img width="1225" height="533" alt="image" src="https://github.com/user-attachments/assets/4f682e17-6c5d-455d-b77f-850d6fcf46da" />
+
+**private subnet security list**
+<img width="1225" height="516" alt="image" src="https://github.com/user-attachments/assets/6563960d-d630-4a8e-a051-923b5ad63fd7" />
+
+
+* **step 2:** Checking ping and port from public to private instance.
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/a99b8092-94c7-408c-8426-59d15da7b215" />
+<img width="821" height="364" alt="image" src="https://github.com/user-attachments/assets/4fe312c8-ed57-45f0-ad63-4c9548934314" />
+
+
 
 * **step 3:** Copy the Private Instance Key to the public instance
 <img width="849" height="460" alt="image" src="https://github.com/user-attachments/assets/996c6c38-6ee3-467e-b3fb-b4a84c87e88d" />
