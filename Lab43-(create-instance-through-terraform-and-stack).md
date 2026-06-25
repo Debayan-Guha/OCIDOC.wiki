@@ -85,18 +85,6 @@ terraform plan
 
 
 * **step 7:** If the plan is hanging then enable the terraform log for debug.
-<img width="1360" height="577" alt="image" src="https://github.com/user-attachments/assets/1b0c2494-f11a-4af0-9730-a916b6f5b79b" />
-
-
-<img width="1360" height="577" alt="image" src="https://github.com/user-attachments/assets/57645c94-dc1a-428d-97b0-d7cab34671d8" />
-
-**It is saying that " Ignoring all user credentials for instanceprincipal authentication "**
-- **Meaning:**
-   - Terraform detected Instance Principal authentication and therefore ignored the API Key credentials (user_ocid, fingerprint, private_key_path).
-
-   - **Reason:**
-     - Only one OCI authentication method can be active at a time.
-     - If Instance Principal is selected through environment variables, Terraform ignores user-based API key authentication and uses the identity of the OCI instance/Cloud Shell instead.
 
 ```text
 If terraform plan hangs or authentication fails, enable Terraform debug
@@ -112,6 +100,20 @@ environment variables normally do not need to be unset.
 Only check and unset OCI_AUTH variables if Terraform is still attempting
 to use Instance Principal Authentication unexpectedly.
 ```
+
+<img width="1360" height="577" alt="image" src="https://github.com/user-attachments/assets/1b0c2494-f11a-4af0-9730-a916b6f5b79b" />
+
+
+<img width="1360" height="577" alt="image" src="https://github.com/user-attachments/assets/57645c94-dc1a-428d-97b0-d7cab34671d8" />
+
+**It is saying that " Ignoring all user credentials for instanceprincipal authentication "**
+- **Meaning:**
+   - Terraform detected Instance Principal authentication and therefore ignored the API Key credentials (user_ocid, fingerprint, private_key_path).
+
+   - **Reason:**
+     - Only one OCI authentication method can be active at a time.
+     - If Instance Principal is selected through environment variables, Terraform ignores user-based API key authentication and uses the identity of the OCI instance/Cloud Shell instead.
+
 
 ```text
 Read Provider Block
