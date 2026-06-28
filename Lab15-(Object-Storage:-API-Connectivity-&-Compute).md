@@ -26,21 +26,32 @@ python3 -m pip install oci-cli --upgrade
 
 
 * **step 3:** Configure the OCI CLI by running the setup command and providing your tenancy, user, and region details.
-```
-/usr/local/bin/oci setup config
-# or
+
+```bash
+# OPTION A: Use this if the 'oci' tool is registered globally (Most common)
 oci setup config
+
+# OPTION B: Use this ONLY if Option A gives a "command not found" error
+/usr/local/bin/oci setup config
 ```
 or
-```
-/usr/local/bin/oci os object put -bn <bucket-name> --file <file-name>
-# or
+```bash
+# OPTION A: Standard upload command. Replace placeholder values with your real data.
 oci os object put -bn <bucket-name> --file <file-name> --namespace YOUR_NAMESPACE_HERE
+
+# OPTION B: Use this absolute path upload ONLY if Option A failed with "command not found"
+/usr/local/bin/oci os object put -bn <bucket-name> --file <file-name> --namespace YOUR_NAMESPACE_HERE
 ```
 
 Verify the CLI configuration is working by retrieving your Object Storage namespace.
-```
+
+```bash
+# OPTION A: Run this to test your connection and find your account namespace
+oci os ns get
+
+# OPTION B: Use this absolute path ONLY if Option A failed with "command not found"
 /usr/local/bin/oci os ns get
+
 ```
 
 <img width="935" height="610" alt="image" src="https://github.com/user-attachments/assets/663d2b52-d451-4a28-9906-1128375656d4" />
