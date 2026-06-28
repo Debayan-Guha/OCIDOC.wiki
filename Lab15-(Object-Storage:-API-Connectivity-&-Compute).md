@@ -28,11 +28,14 @@ python3 -m pip install oci-cli --upgrade
 * **step 3:** Configure the OCI CLI by running the setup command and providing your tenancy, user, and region details.
 ```
 /usr/local/bin/oci setup config
-
+# or
+oci setup config
 ```
 or
 ```
-/usr/local/bin/oci os object put -bn <bucket-name> --file scripts20260506.tar
+/usr/local/bin/oci os object put -bn <bucket-name> --file <file-name>
+# or
+oci os object put -bn <bucket-name> --file <file-name> --namespace YOUR_NAMESPACE_HERE
 ```
 
 Verify the CLI configuration is working by retrieving your Object Storage namespace.
