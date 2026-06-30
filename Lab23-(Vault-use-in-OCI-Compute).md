@@ -36,8 +36,7 @@ This helps improve **security**, **access control**, and **compliance** by avoid
 * **step 4:** Under the Resources section on the left side of the page, select Master Encryption Keys and Click Create Key.
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/c1c49a8a-aa62-4493-972d-3b519178004f" />
 
-  * ***Protection Mode:***
-### Protection Mode
+ * ***Protection Mode:***
 
 Protection Mode determines **how and where OCI Vault stores and protects an encryption key**. 
 
@@ -47,7 +46,7 @@ Protection Mode determines **how and where OCI Vault stores and protects an encr
 | **Software-Protected Keys (Cheaper Option)** | Think of this like keeping your locker key in a locked digital safe instead of a physical bank vault.<br><br>• The key is still encrypted for safety.<br>• But it is stored on a secure server, not directly inside HSM hardware.<br>• HSM still protects the master key, but the actual key storage is software-based.<br><br>**Example:** A normal company website storing app secrets may use software-protected keys because:<br>• It is secure enough for most use cases.<br>• Costs less than HSM.<br>• Easier and cheaper to manage.<br><br>**Downside:** Slightly less secure than HSM-protected keys. |
 
 
-  * ***Key Shapes (Algorithms)***
+ * ***Key Shapes (Algorithms)***
 
 Key shapes define the **type of encryption algorithm** used by OCI Vault keys.
 
