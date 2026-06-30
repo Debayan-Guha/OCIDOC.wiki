@@ -198,8 +198,8 @@ Allow group X to manage instances in compartment St_practice1:flipkart:hub_compu
 
 - Same compartment → Use only the compartment name.
 - Different compartment → Use the full compartment path.
-- Parent permissions automatically apply to child compartments.
-- Sibling compartments never receive permissions automatically.
+- A policy written for a parent compartment automatically applies to all of its child compartments.
+- A policy written for one child compartment does not apply to its sibling compartments. Each sibling requires its own policy.
 
 
 
