@@ -1,4 +1,4 @@
-# Key Rotation and Historic Key Versions in OCI
+# Understanding Key Rotation and Key Versions in OCI
 
 
 | Question | Explanation |
