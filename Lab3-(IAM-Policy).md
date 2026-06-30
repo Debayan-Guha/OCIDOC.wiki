@@ -64,93 +64,150 @@ Resource-types are fixed by Oracle. You cannot create custom resource-types.(Inb
 
 
 
-### Examples
 
-1. Network Administrator
 
-Allows a group to manage all networking components in a specific compartment.
-```
+
+### Policy Scenarios and Behavior
+
+#### Policy Syntax Examples
+
+**1. Network Administrator**
+
+Allow the **NetworkAdmins** group to fully manage all networking resources inside the **Networking** compartment.
+
+```text
 Allow group NetworkAdmins to manage virtual-network-family in compartment Networking
 ```
+
+**2. Using Compartment OCID**
+
+Instead of the compartment name, you can also use its OCID.
+
+```text
+Allow group TestDebGroup to use virtual-network-family in compartment id <compartment_OCID>
 ```
-Allow group TestDebGroup to use network in compartment id <compartment_OCID>
+
+**3. Using Compartment Path**
+
+When referring to nested compartments, specify the complete path.
+
+```text
+Allow group TestDebGroup to use virtual-network-family in compartment St_practice:St_practice1:flipkart
 ```
-```
-Allow group TestDebGroup to use network in compartment St_practice:St_practice1:flipkart
-```
-2. Give permission to THE COMPARTMENT ITSELF
-```
+
+**4. Managing Compartments**
+
+This policy allows the group to manage compartments inside the specified compartment.
+
+```text
 Allow group TestDebGroup to manage compartments in compartment St_practice1:flipkart:network
 ```
-3. Writing policy of child compartment but at parent level(Here parent is flipkart)
-<img width="751" height="499" alt="image" src="https://github.com/user-attachments/assets/be09e75c-d1a8-4289-9124-5651f37586e6" />
-<img width="751" height="499" alt="image" src="https://github.com/user-attachments/assets/5b4cd7a6-555d-499a-8ea8-651228e81afa" />
 
-```
-Allow group groupName to manage instance-family in compartment St_practise1:flipkart:hub_compute_and_storage_flipkart
-This policy:
-i.Only applies to hub_compute_and_storage_flipkart
-ii.Does NOT automatically apply to other children like hub_network_flipkart
-iii.Must be explicitly written for each child compartment you want to manage
-```
-```
-Important: The dropdown does NOT mean:
-❌ The policy only applies to flipkart compartment
-❌ The policy automatically affects child compartments
-❌ You cannot target other compartments
+#### Policy Scope and Behavior
 
-How It Works:
-Dropdown Selection: flipkart (Policy Location)
-         │
-         │ You write policy statement:
-         │ "Allow group X to manage instance-family 
-         │  in compartment St_practise1:flipkart:hub_compute..."
-         │
-         ▼
-    Policy is stored here (flipkart)
-         │
-         │ But the policy RULE points to:
-         ▼
-    hub_compute_and_storage_flipkart (Target)
+A. **Scenario: Writing a Policy from a Parent Compartment**
 
-note:- The dropdown = where policy lives. The policy statement = what it actually does and where.
-```
-```
-What happens with this policy:
-"Allow group groupName to manage instance-family in compartment St_practise1:flipkart"
-When you create this policy at the flipkart level (dropdown = flipkart)
-It apply to:-
-i.flipkart compartment itself
-ii.hub_compute_and_storage_flipkart (child)
-iii.hub_network_flipkart (child)
-```
-```
-Where is the policy created (attached)?
-                    │
-                    ▼
-         Is the target the SAME compartment?
-                    │
-            ┌───────┴───────┐
-            YES             NO
-            │               │
-            ▼               ▼
-    Use just name    Is target a DIRECT CHILD?
-                    │               │
-            ┌───────┴───────┐       │
-            YES             NO      │
-            │               │       │
-            ▼               ▼       │
-    Use just name    Use FULL PATH  │
-                    (from tenancy)  │
-                                    │
-                          For same compartment?
-                                    │
-                                    ▼
-                            Already covered above
+Suppose the compartment hierarchy is:
 
-example: Allow group X to manage instances in compartment cloudskill(root tenancy):St_practise1:flipkart:hub_compute_and_storage_flipkart
+```text
+Tenancy
+└── St_practice1
+    └── flipkart           ← Policy is created here
+        ├── hub_network_flipkart
+        └── hub_compute_and_storage_flipkart
 ```
-***Note :*** **In OCI, if your policy is located in a different compartment than the one it is targeting, you must provide the full hierarchical path so the policy engine can find it.**
+
+Now create this policy inside the **flipkart** compartment.
+
+```text
+Allow group groupName to manage instance-family in compartment St_practice1:flipkart:hub_compute_and_storage_flipkart
+```
+
+1. **What does this policy affect?**
+
+✅ Only:
+
+```text
+hub_compute_and_storage_flipkart
+```
+
+❌ It does NOT affect:
+
+```text
+hub_network_flipkart
+```
+
+If you also want access to **hub_network_flipkart**, you must write another policy.
+
+2. **Why do we use the full path?**
+
+The policy is stored in **flipkart**, but it targets a different compartment.
+
+Therefore OCI must know exactly which compartment you mean.
+
+<img width="751" height="499" alt="image" src="https://github.com/user-attachments/assets/d5445b58-4d89-4d0a-bf0a-32f48fd19b8c" />
+<img width="751" height="499" alt="image" src="https://github.com/user-attachments/assets/18174a6f-2202-44ae-b306-c38ab01cc1a2" />
+
+
+**Remember**
+
+- **Dropdown** = Where the policy is stored.
+- **Policy statement** = Which compartment receives the permission.
+
+3. **What if the policy targets the same compartment?**
+
+Suppose the policy is created inside **flipkart** and the target is also **flipkart**.
+
+```text
+Allow group groupName to manage instance-family in compartment St_practice1:flipkart
+```
+
+Then the permission applies to:
+
+```text
+✓ flipkart
+✓ hub_compute_and_storage_flipkart
+✓ hub_network_flipkart
+```
+
+This happens because permissions automatically flow from a parent compartment to all of its child compartments.
+
+4. **Which compartment name should I write?**
+
+**Case 1 — Same Compartment**
+
+Policy location = Target compartment.
+
+```text
+Allow group X to manage instances in compartment flipkart
+```
+
+Only the compartment name is enough.
+
+**Case 2 — Different Compartment**
+
+Policy location ≠ Target compartment.
+
+Use the complete hierarchy.
+
+```text
+Allow group X to manage instances in compartment St_practice1:flipkart:hub_compute_and_storage_flipkart
+```
+
+**Rules to Remember**
+
+- Same compartment → Use only the compartment name.
+- Different compartment → Use the full compartment path.
+- Parent permissions automatically apply to child compartments.
+- Sibling compartments never receive permissions automatically.
+
+
+
+
+
+
+
+
 
 ### Limitations
 OCI limits IAM policy statements to 500 per compartment hierarchy path (root to leaf), not per compartment. Root policies count against all paths, so place policies at leaf compartments and use TBAC(Tag-Based Access Control) for scale.
