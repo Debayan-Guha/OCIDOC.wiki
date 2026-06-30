@@ -218,6 +218,16 @@ Root Compartment: 300 policy statements
 Comp A: 100 policy statements
 Comp D (leaf): 100 policy statements
 
+Root (300 Policies)
+│
+├── Compartment A (100 Policies)
+│   │
+│   └── Compartment D (100 Policies)
+│
+└── Compartment B (0 Policies)
+    │
+    └── Compartment E (0 Policies)
+
 Total on Path (Root → A → D) = 300 + 100 + 100 = 500 ✓ (AT LIMIT)
 Total on Path (Root → B → E) = 300 + 0 + 0 = 300 ✓ (OK)
 
@@ -229,6 +239,16 @@ You cannot add ANY policy to ANY compartment without checking ALL paths.
 Root Compartment: 10 policy statements
 Comp A: 10 policy statements
 Comp D (leaf): 100 policy statements
+
+Root (10 Policies)
+│
+├── Compartment A (10 Policies)
+│   │
+│   └── Compartment D (100 Policies)
+│
+└── Compartment B (0 Policies)
+    │
+    └── Compartment E (0 Policies)
 
 Total on Path (Root → A → D) = 10 + 10 + 100 = 120 ✓ (OK)
 Total on Path (Root → B → E) = 10 + 0 + 0 = 10 ✓ (OK)
