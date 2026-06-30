@@ -37,110 +37,26 @@ This helps improve **security**, **access control**, and **compliance** by avoid
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/c1c49a8a-aa62-4493-972d-3b519178004f" />
 
   * ***Protection Mode:***
+### Protection Mode
 
-    - **HSM-Protected Keys (Maximum Security)**
+Protection Mode determines **how and where OCI Vault stores and protects an encryption key**. 
 
-       Think of this like keeping your locker key inside a bank vault.
-
-      - The encryption key is created inside special secure hardware called an HSM (Hardware Security Module).
-      - The key never comes outside that hardware.
-      - Nobody can export or copy it.
-      - Very high security (FIPS 140-2 Level 3 certified).
-      - ***Example :*** Suppose a bank stores customer data.
-
-       The bank uses an HSM-protected key because:
-
-        - Even admins cannot download the key.
-        - Hackers cannot steal it easily.
-        - The key always stays inside secure hardware.
-
-        - Downside: More expensive 💰
-
-    - **Software-Protected Keys (Cheaper Option)**
-
-       Think of this like **keeping your locker key in a locked digital safe instead of a physical bank vault**.
-
-   - The key is still **encrypted for safety**.
-   - But it is stored on a **secure server**, not directly inside **HSM hardware**.
-   - HSM still protects the **master key**, but the actual key storage is **software-based**.
-
-   - ***Example :*** A normal company website storing app secrets may use **software-protected keys** because:
-
-      - It is **secure enough** for most use cases.
-      - Costs **less than HSM**.
-      - Easier and cheaper to manage.
-
-   - ***Downside :*** Slightly less secure than **HSM-protected keys**.
-
+| Option | Details |
+|--------|---------|
+| **HSM-Protected Keys (Maximum Security)** | Think of this like keeping your locker key inside a bank vault.<br><br>• The encryption key is created inside special secure hardware called an HSM (Hardware Security Module).<br>• The key never comes outside that hardware.<br>• Nobody can export or copy it.<br>• Very high security (FIPS 140-2 Level 3 certified).<br><br>**Example:** Suppose a bank stores customer data.<br><br>The bank uses an HSM-protected key because:<br>• Even admins cannot download the key.<br>• Hackers cannot steal it easily.<br>• The key always stays inside secure hardware.<br><br>**Downside:** More expensive 💰 |
+| **Software-Protected Keys (Cheaper Option)** | Think of this like keeping your locker key in a locked digital safe instead of a physical bank vault.<br><br>• The key is still encrypted for safety.<br>• But it is stored on a secure server, not directly inside HSM hardware.<br>• HSM still protects the master key, but the actual key storage is software-based.<br><br>**Example:** A normal company website storing app secrets may use software-protected keys because:<br>• It is secure enough for most use cases.<br>• Costs less than HSM.<br>• Easier and cheaper to manage.<br><br>**Downside:** Slightly less secure than HSM-protected keys. |
 
 
   * ***Key Shapes (Algorithms)***
 
 Key shapes define the **type of encryption algorithm** used by OCI Vault keys.
 
-There are mainly **two types of keys**:
 
-    * **Symmetric Keys (AES - Advanced Encryption Standard)**
+| Key Type | Details |
+|----------|---------|
+| **Symmetric Keys (AES - Advanced Encryption Standard)** | The same key encrypts the data.<br>The same key decrypts the data.<br><br>**Where it is used**<br>• Databases<br>• Block Volumes<br>• Object Storage<br>• Backups<br><br>**Why use Symmetric Keys?**<br>• Faster encryption ⚡<br>• Efficient for large amounts of data<br>• Best for stored data (**Data at Rest**) |
+| **Asymmetric Keys** | Asymmetric encryption uses two different keys.<br><br>• Public Key → Used to encrypt data<br>• Private Key → Used to decrypt data<br><br>OCI supports mainly two asymmetric algorithms:<br><br>**RSA (Rivest–Shamir–Adleman)**<br>**Where it is used**<br>• TLS/SSL certificates<br>• Secure communication<br>• Encryption & decryption<br>• Digital signatures<br><br>**ECDSA (Elliptic Curve Digital Signature Algorithm)**<br>**Where it is used**<br>• Digital signatures<br>• Authentication<br>• TLS/SSL security<br>• Verification systems<br><br>**Why use ECDSA?**<br>• Faster than RSA<br>• Uses smaller key sizes<br>• More efficient security<br>• Commonly used in modern secure websites and mobile applications |
 
-      - The **same key encrypts the data**.
-      - The **same key decrypts the data**.
-
-      * **Where it is used**
-
-Symmetric keys are mainly used for **Data at Rest** (stored data), such as:
-
-        - Databases  
-        - Block Volumes  
-        - Object Storage  
-        - Backups  
-
-      * **Why use Symmetric Keys?**
-
-        - Faster encryption ⚡
-        - Efficient for large amounts of data
-        - Best for stored data (**Data at Rest**)
-
-
-
-    * **Asymmetric Keys**
-
-Asymmetric encryption uses **two different keys**:
-
-      - **Public Key** → Used to encrypt data  
-      - **Private Key** → Used to decrypt data  
-
-Unlike symmetric encryption, the keys are different.
-
-OCI supports mainly **two asymmetric algorithms**:
-
-      * ***RSA (Rivest–Shamir–Adleman)***
-
-RSA is a widely used asymmetric encryption algorithm.
-
-        * **Where it is used**
-
-          - TLS/SSL certificates  
-          -  Secure communication  
-          - Encryption & decryption  
-          - Digital signatures  
-
-      * ***ECDSA (Elliptic Curve Digital Signature Algorithm)***
-
-ECDSA is another asymmetric algorithm based on **Elliptic Curve Cryptography (ECC)**.
-
-        * **Where it is used**
-
-          - Digital signatures  
-          - Authentication  
-          - TLS/SSL security  
-          - Verification systems  
-
-        * **Why use ECDSA?**
-
-          - Faster than **RSA**
-          - Uses **smaller key sizes**
-          - More efficient security
-          - Commonly used in **modern secure websites and mobile applications**
 
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/a3e21dfd-4b61-4c29-9488-d41a576465ae" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/605a4db0-b49b-4e91-9384-cabf1c85de48" />
