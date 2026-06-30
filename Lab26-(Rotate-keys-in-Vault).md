@@ -1,106 +1,21 @@
 # Key Rotation and Historic Key Versions in OCI
 
-1. Crucial Security Note
 
-   You must **never delete old key versions** after key rotation.
+| Question | Explanation |
+|----------|-------------|
+| 1. **Why must you never delete old key versions?** | You must **never delete old key versions** after key rotation.<br><br>**Reason:**<br><br>OCI needs historical key versions to decrypt data that was encrypted before the rotation.<br><br>If old key versions are deleted:<br><br>- Previously encrypted data becomes unreadable<br>- Block volumes may stop working<br>- Boot volumes may fail to boot<br>- Data corruption or permanent data loss can occur |
+| 2. **What happens when a key is rotated?** | When a key is rotated, OCI creates a **new key version**.<br><br>However:<br><br>OCI does **not automatically re-encrypt old data immediately**.<br><br>Instead, different portions of data remain encrypted with different key versions. |
+| 3. **What happens to previously stored data?** | Old data remains encrypted using the **older key version**.<br><br>OCI does not rewrite the entire block or boot volume after rotation.<br><br>**Reason:**<br><br>Re-encrypting huge storage volumes instantly would cause:<br><br>- Massive performance drops<br>- High system overhead<br>- Downtime risks<br><br>**Easy takeaway:**<br><br>**Old data keeps using old keys.** |
+| 4. **What happens to new data after rotation?** | Any new data written after rotation uses the **new key version**.<br><br>**Example:**<br><br>```text<br>Day 1 → Key Version 1 active<br>Data A written → Encrypted using Version 1<br><br>Day 30 → Key rotated<br>Key Version 2 active<br><br>Data B written → Encrypted using Version 2<br>```<br><br>**Easy takeaway:**<br><br>**New data uses new keys.** |
+| 5. **How does OCI decrypt encrypted data?** | When OCI reads data:<br><br>It automatically checks:<br><br>- Which key version encrypted that block<br>- Then uses the matching historical key version<br><br>**Example:**<br><br>```text<br>Old block → Decrypt using Version 1<br><br>New block → Decrypt using Version 2<br>```<br><br>This process is:<br><br>- Automatic<br>- Seamless<br>- Invisible to users<br><br>Users do not need to manually choose keys. |
 
-   Reason:
 
-   OCI needs historical key versions to decrypt data that was encrypted before the rotation.
 
-   If old key versions are deleted:
 
-   - Previously encrypted data becomes unreadable
-   - Block volumes may stop working
-   - Boot volumes may fail to boot
-   - Data corruption or permanent data loss can occur
 
----
 
-2. How Key Rotation Works Behind the Scenes
 
-   When a key is rotated, OCI creates a **new key version**.
 
-   However:
-
-   OCI does **not automatically re-encrypt old data immediately**.
-
-   Instead, different portions of data remain encrypted with different key versions.
-
----
-
-3. Old Data
-
-   a. What happens to previously stored data?
-
-   Old data remains encrypted using the **older key version**.
-
-   OCI does not rewrite the entire block or boot volume after rotation.
-
-   Reason:
-
-   Re-encrypting huge storage volumes instantly would cause:
-
-   - Massive performance drops
-   - High system overhead
-   - Downtime risks
-
-   Easy takeaway:
-
-   **Old data keeps using old keys.**
-
----
-
-4. New Data
-
-   a. What happens after rotation?
-
-   Any new data written after rotation uses the **new key version**.
-
-   Example:
-
-   ```text
-   Day 1 → Key Version 1 active
-   Data A written → Encrypted using Version 1
-
-   Day 30 → Key rotated
-   Key Version 2 active
-
-   Data B written → Encrypted using Version 2
-   ```
-
-   Easy takeaway:
-
-   **New data uses new keys.**
-
----
-
-5. Decryption Process
-
-   a. How OCI reads encrypted data
-
-   When OCI reads data:
-
-   It automatically checks:
-
-   - Which key version encrypted that block
-   - Then uses the matching historical key version
-
-   Example:
-
-   ```text
-   Old block → Decrypt using Version 1
-
-   New block → Decrypt using Version 2
-   ```
-
-   This process is:
-
-   - Automatic
-   - Seamless
-   - Invisible to users
-
-   Users do not need to manually choose keys.
 
 ---
 
