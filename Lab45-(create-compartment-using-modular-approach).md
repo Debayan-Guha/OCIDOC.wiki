@@ -253,7 +253,7 @@ terraform destroy
 
 `terraform destroy` **does not delete OCI compartments by default** because of a built-in safety feature. VMs get deleted because they're considered ephemeral resources.
 
-When you enable `enable_delete = true` and run `terraform destroy`, **EVERYTHING** inside that compartment gets deleted too. This action is PERMANENT and IRREVERSIBLE. Use it ONLY in non-production environments. ALWAYS review what will be destroyed first `terraform plan -destroy` .
+When you set `enable_delete = true` and run terraform destroy, Terraform requests OCI to delete the compartment. OCI will delete the compartment only if it is empty.
 
 - **🤔 Why VMs Are Deleted**
 
@@ -264,8 +264,6 @@ Resources like `oci_core_instance` (VMs) are treated differently:
 | **Nature** | Organizational containers | Ephemeral compute resources |
 | **Default behavior** | 🔒 Protected (not deleted) | 🗑️ Deleted on destroy |
 | **Safety flag** | `enable_delete` exists | No equivalent flag |
-| **Risk if deleted** | 💀 Critical - can delete many resources | ✅ Typically safe to rebuild |
-
 
 - **✅ How to Delete a Compartment with Terraform**
 
