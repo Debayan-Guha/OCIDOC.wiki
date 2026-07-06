@@ -1,582 +1,305 @@
-# 1. In Terraform, should a module automatically create and connect related resources internally, or should it expose resource outputs and let the calling module wire everything together?
+# 1. In Terraform, should a module automatically create and connect related resources internally, or should it expose resource outputs and let the calling module wire everything together? Why a Single `networking` Module Becomes Tightly Coupled
 
-This is one of the biggest design decisions in Terraform. Almost every experienced DevOps engineer eventually reaches this question.
 
-The answer depends on **how reusable you want your module to be.**
-
-There are two approaches.
-
-**Approach 1 — Internal Referencing (Tightly Coupled)**
-
-The module creates everything and automatically connects resources together.
+Current structure:
 
 ```text
-Networking Module
-
-├── VCN
-├── Internet Gateway
-├── NAT Gateway
-├── Route Tables
-├── Security Lists
-└── Subnets
-
-          │
-          │
-          ▼
-
-Subnet
-   │
-   ├── Automatically uses Public Route Table
-   ├── Automatically uses Security List
-   └── Automatically uses VCN
+modules/networking/
+├── gw_module.tf
+├── rt_module.tf
+├── sl_module.tf
+├── subnet_module.tf
+└── vcn_module.tf
 ```
 
-**Example**
+Although the files are separated, they all belong to **one Terraform module**.
 
-```terraform
-route_table_id = oci_core_route_table.public.id
+When Terraform sees:
 
-security_list_ids = [
-  oci_core_security_list.public.id
-]
-```
-
-The user only provides
-
-```terraform
-subnet_name
-cidr
-```
-
-Everything else is handled by the module.
-
-**Advantages**
-
-- Very easy to use.
-- Minimal configuration.
-- No need to wire resources manually.
-- Good for small projects.
-
-Example
-
-```terraform
+```hcl
 module "networking" {
-  vcn_name = "prod"
+  source = "../../../modules/networking"
 }
 ```
 
-Done.
+it loads **every `.tf` file** inside the `modules/networking` directory.
 
-**Disadvantages**
-
-Very inflexible.
-
-Suppose tomorrow the requirements become
+That means all of these resources are part of the same module:
 
 ```text
-2 Public Route Tables
-
-3 Private Route Tables
-
-10 Security Lists
-
-25 Subnets
-```
-
-Now Terraform has no idea which Route Table should be attached to which Subnet.
-
-Example
-
-```text
-Public Route Table 1 ?
-
-Public Route Table 2 ?
-
-Private Route Table ?
-```
-
-The same problem exists for Security Lists.
-
-```text
-Subnet A
-
-Should attach
-
-SL1
-SL2
-
-or
-
-SL3 ?
-```
-
-The module cannot guess the correct relationship.
-
-Internal referencing starts breaking as the infrastructure grows.
-
-**Approach 2 — External Wiring (Loose Coupling)**
-
-The module only creates resources.
-
-It never assumes relationships.
-
-```text
-Networking Module
-
-Creates
-
 VCN
-
-Public Route Table
-
-Private Route Table
-
-Security Lists
-
-Outputs
-
-vcn_id
-
-public_route_table_id
-
-private_route_table_id
-
-security_list_ids
+│
+├── Gateway
+├── Route Table
+├── Security List
+└── Subnet
 ```
 
-Another module (or the root module) decides how resources are connected.
+Every resource is packaged together.
 
-Example
 
-```terraform
+
+What is the problem?
+
+Suppose you only want to create a **Security List**.
+
+You might expect to write:
+
+```hcl
+module "security_list" {
+  source = "../../../modules/networking"
+}
+```
+
+However, Terraform will still load:
+
+```text
+vcn_module.tf
+gw_module.tf
+rt_module.tf
+sl_module.tf
+subnet_module.tf
+```
+
+Because they are all in the same module.
+
+As a result, Terraform expects variables for resources you don't even want to create.
+
+For example:
+
+```text
+vcn_cmp_id
+vcn_display_name
+igw_cmp_id
+nat_cmp_id
+rt_cmp_id
+subnet_cmp_id
+...
+```
+
+Even though your goal is only to create a Security List.
+
+This is called **tight coupling**.
+
+A module should ideally have a single responsibility.
+
+If a Security List module requires VCN, Gateway, Route Table, and Subnet variables just to work, the module is no longer independent.
+
+
+
+How a Loosely Coupled Design Looks
+
+Instead of combining everything into one module, split each resource into its own dedicated module.
+
+```text
+modules/
+├── vcn/
+├── gateway/
+├── route_table/
+├── security_list/
+└── subnet/
+```
+
+Now each module performs only one job.
+
+Example:
+
+```hcl
+module "vcn" {
+  source = "../../../modules/vcn"
+}
+```
+
+Creates only a VCN.
+
+```hcl
+module "gateway" {
+  source = "../../../modules/gateway"
+}
+```
+
+Creates only Gateways.
+
+```hcl
+module "route_table" {
+  source = "../../../modules/route_table"
+}
+```
+
+Creates only Route Tables.
+
+```hcl
+module "security_list" {
+  source = "../../../modules/security_list"
+}
+```
+
+Creates only Security Lists.
+
+```hcl
 module "subnet" {
-
-  route_table_id = module.networking.public_route_table_id
-
-  security_list_ids = [
-    module.networking.web_security_list_id
-  ]
-
+  source = "../../../modules/subnet"
 }
 ```
 
-Everything is explicit.
+Creates only Subnets.
 
-**Advantages**
+Each module is completely independent.
 
-- Maximum flexibility.
-- Easy to scale.
-- Easy to troubleshoot.
-- Easy to reuse.
-- Production-ready design.
 
-Suppose tomorrow the infrastructure becomes
 
-```text
-20 Route Tables
+How Modules Communicate
 
-50 Security Lists
+Instead of directly referencing resources inside another module, each module exposes outputs.
 
-100 Subnets
-```
-
-No problem.
-
-The caller explicitly chooses every relationship.
-
-Example
+Example:
 
 ```text
-Subnet A
-
-↓
-
-Public Route Table
-
-↓
-
-Security List 1
-
-↓
-
-Security List 2
-```
-
-Another subnet
-
-```text
-Subnet B
-
-↓
-
-Private Route Table
-
-↓
-
-Security List 5
-
-↓
-
-Security List 8
-```
-
-Everything is configurable.
-
-**Disadvantages**
-
-Requires slightly more configuration.
-
-Instead of
-
-```terraform
-module "networking"
-```
-
-you write
-
-```terraform
-module.networking.public_route_table_id
-
-module.networking.private_route_table_id
-
-module.networking.security_list_id
-```
-
-Although this is a little more work, it provides complete control.
-
-**Why Large Companies Prefer External Wiring**
-
-Imagine a real production environment.
-
-You create
-
-```text
-VPC / VCN
-```
-
-Then
-
-```text
-10 Route Tables
-```
-
-Then
-
-```text
-30 Security Groups / Security Lists
-```
-
-Then
-
-```text
-100 Subnets
-```
-
-Should Terraform automatically decide
-
-```text
-Subnet 15
-
-↓
-
-Route Table 3
-
-↓
-
-Security List 12
-```
-
-Impossible.
-
-Only the infrastructure engineer knows the architecture.
-
-Therefore, production Terraform never hides these relationships.
-
-**Real Industry Architecture**
-
-```text
-modules/
-
-networking/
-
-    Creates
-
-        VCN
-
-        Internet Gateway
-
-        NAT Gateway
-
-        Route Tables
-
-        Security Lists
-
-Outputs
-
+VCN
+ ↓
 vcn_id
-
-igw_id
-
-nat_id
-
-public_route_table_id
-
-private_route_table_id
-
-security_list_ids
 ```
 
-Then
+The Gateway module receives `vcn_id` as an input.
 
 ```text
-modules/
-
-compute/
-
-Uses
-
-vcn_id
-
-subnet_id
-
-security_list_ids
+Gateway
+ ↓
+gateway_id
 ```
 
-Then
+The Route Table module receives `gateway_id`.
 
 ```text
-modules/
-
-database/
-
-Uses
-
-private_subnet
-
-security_list_ids
+Route Table
+ ↓
+route_table_id
 ```
 
-Every module is independent.
-
-**Why Internal Referencing Eventually Becomes a Problem**
-
-Suppose your networking module creates
+The Subnet module receives `route_table_id`.
 
 ```text
-Public Route Table
-
-Private Route Table
+Subnet
 ```
 
-Your subnet resource contains
+No module knows how another module is implemented internally.
 
-```terraform
-route_table_id = (
-  var.subnet_type == "public"
-  ? oci_core_route_table.public.id
-  : oci_core_route_table.private.id
-)
-```
+Each module only knows the values (IDs) it receives.
 
-Initially this looks clean.
 
-Six months later someone asks for
+
+Dependency Injection
+
+Instead of writing:
 
 ```text
-Two Public Route Tables
+Subnet
+    ↓
+Looks inside Route Table module
 ```
 
-Now what?
-
-```text
-Public Route Table 1 ?
-
-Public Route Table 2 ?
-```
-
-Terraform cannot decide.
-
-Exactly the same issue occurs with Security Lists.
-
-Example
-
-```text
-Subnet A
-
-↓
-
-SL1
-
-Subnet B
-
-↓
-
-SL2
-
-Subnet C
-
-↓
-
-SL1 + SL3
-
-Subnet D
-
-↓
-
-SL4
-```
-
-There is no generic logic that can determine these relationships.
-
-**Golden Rule**
-
-A resource should only create itself.
-
-It should **not** decide who consumes it.
-
-Examples
-
-- VCN module → Creates a VCN.
-- Route Table module → Creates Route Tables.
-- Security List module → Creates Security Lists.
-- Subnet module → Creates Subnets.
-
-The **root module** decides how everything is connected.
-
-**OCI Example**
-
-Networking Module
-
-Outputs
-
-```text
-public_route_table_id
-
-private_route_table_id
-
-web_security_list_id
-
-db_security_list_id
-```
-
-Subnet configuration
-
-```terraform
-module "subnets" {
-
-  web = {
-
-    route_table_id = module.networking.public_route_table_id
-
-    security_list_ids = [
-      module.networking.web_security_list_id
-    ]
-
-  }
-
-  db = {
-
-    route_table_id = module.networking.private_route_table_id
-
-    security_list_ids = [
-      module.networking.db_security_list_id
-    ]
-
-  }
-
-}
-```
-
-The networking module never needs to know which subnet is a Web subnet or a Database subnet.
-
-It simply exposes resources.
-
-The caller decides how to use them.
-
-**Troubleshooting Perspective**
-
-Internal Referencing
+You write:
 
 ```text
 Subnet
 
-↓
-
-Why is it using this Route Table?
-
-↓
-
-Need to inspect module internals.
-
-↓
-
-Need to understand hidden logic.
-
-↓
-
-Harder to debug.
-```
-
-External Wiring
-
-```text
-Subnet
-
-↓
+Receives:
 
 route_table_id
-
-=
-
-module.networking.public_route_table_id
-
-↓
-
-Immediately visible.
-
-↓
-
-Easy to trace.
-
-↓
-
-Easy to change.
+security_list_ids
+vcn_id
 ```
 
-This is why production Terraform is generally much easier to troubleshoot when relationships are explicit.
+as input variables.
 
-**Industry Best Practice**
+The Subnet module doesn't care **where** those IDs came from.
 
-| Component | Module Creates It? | Relationship Decided By |
-|-----------|--------------------|-------------------------|
-| VCN | ✅ Yes | Root Module |
-| Internet Gateway | ✅ Yes | Root Module |
-| NAT Gateway | ✅ Yes | Root Module |
-| Route Table | ✅ Yes | Root Module |
-| Security List | ✅ Yes | Root Module |
-| Subnet | ✅ Yes | Root Module |
-| Compute Instance | ✅ Yes | Root Module |
-| Load Balancer | ✅ Yes | Root Module |
+They could come from:
 
-**Recommendation**
+- A Route Table created by Terraform
+- A Route Table created manually in OCI
+- A Route Table from another Terraform workspace
+- A Route Table from another team
 
-If your goal is to learn Terraform properly, improve troubleshooting skills, and write production-quality modules, prefer **External Wiring (Loose Coupling)**.
+As long as it receives the correct OCID, it works.
 
-Keep the Networking module responsible only for creating networking resources.
+This design is called **Dependency Injection**.
 
-Expose outputs such as
+The caller (environment) is responsible for wiring modules together.
 
-- `vcn_id`
-- `public_route_table_id`
-- `private_route_table_id`
-- `security_list_ids`
 
-Then let the root module decide which Route Table and Security List each Subnet should use.
 
-This approach is followed by most production Terraform code because it is:
+Benefits of Loose Coupling
 
-- Easier to understand
+- Every module has one clear responsibility.
+- Modules are easier to understand.
+- Modules are easier to test independently.
+- Modules can be reused in different projects.
+- Infrastructure becomes easier to maintain as it grows.
+- Existing OCI resources can easily be reused.
+- Modules are not tightly dependent on each other's implementation.
+
+
+
+Real Production Architecture
+
+A typical production Terraform repository looks like this:
+
+```text
+modules/
+├── compartment/
+├── vcn/
+├── gateway/
+├── route_table/
+├── security_list/
+├── subnet/
+├── compute/
+├── block_volume/
+├── load_balancer/
+├── bastion/
+├── dns/
+└── object_storage/
+```
+
+Each folder represents **one independent Terraform module**.
+
+The environment layer is responsible for connecting these modules together.
+
+
+
+Recommendation
+
+Avoid keeping everything inside a single:
+
+```text
+modules/networking/
+```
+
+module.
+
+Instead, flatten the structure into dedicated modules:
+
+```text
+modules/
+├── compartment/
+├── vcn/
+├── gateway/
+├── route_table/
+├── security_list/
+├── subnet/
+├── compute/
+├── block_volume/
+├── load_balancer/
+└── object_storage/
+```
+
+This architecture is commonly used in mature Terraform codebases because it is:
+
+- Loosely coupled
+- Highly reusable
 - Easier to troubleshoot
-- Easier to extend
-- Easier to reuse
-- Better suited for large-scale infrastructure
+- Easier to test
+- Easier to maintain
+- Easier to extend as infrastructure grows
+
+For long-term projects and production environments, this is the recommended approach.
