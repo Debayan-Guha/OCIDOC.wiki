@@ -1,4 +1,4 @@
-# 1. Should a module automatically connect resources internally, or should it expose outputs and let the caller wire everything together?
+# 1. In Terraform, should a module automatically create and connect related resources internally, or should it expose resource outputs and let the calling module wire everything together?
 
 This is one of the biggest design decisions in Terraform. Almost every experienced DevOps engineer eventually reaches this question.
 
