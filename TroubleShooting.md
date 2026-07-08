@@ -343,3 +343,376 @@ Benefits:
 Rule of thumb:
 - Use `for_each` when multiple resources have the same architecture and differ only in configuration values.
 - Use explicit module calls when each infrastructure topology is different.
+
+
+---
+
+# 3. Terraform Module Dependency - Block Volume & Volume Attachment
+
+***Scenario***
+
+Suppose we have a single Terraform module that performs both operations:
+
+1. Creates an OCI Block Volume.
+2. Attaches the Block Volume to an OCI Compute Instance.
+
+Example:
+
+```terraform
+resource "oci_core_volume" "generated_oci_core_volume" {
+  availability_domain = var.volume_availability_domain
+  compartment_id      = var.volume_cmp_id
+  display_name        = var.volume_display_name
+  size_in_gbs         = var.volume_size_in_gbs
+}
+
+resource "oci_core_volume_attachment" "generated_oci_core_volume_attachment" {
+  attachment_type = var.attachment_type
+  instance_id     = var.attachment_instance_id
+  volume_id       = oci_core_volume.generated_oci_core_volume.id
+}
+```
+
+---
+
+***The Common Mistake***
+
+Many beginners try to pass the Volume ID back into the same module.
+
+Example:
+
+```terraform
+module "block_volume" {
+  source = "../../../modules/block_volume"
+
+  attachment_volume_id = module.block_volume.volume_id
+}
+```
+
+This is **incorrect**.
+
+---
+
+***Why is it Wrong?***
+
+Terraform builds a **Dependency Graph (DAG)** before creating any resources.
+
+The execution order is:
+
+```text
+Read Module Inputs
+        │
+        ▼
+Create Resources
+        │
+        ▼
+Generate Outputs
+```
+
+Terraform must know **all module input variables first**.
+
+Now consider the following:
+
+```terraform
+attachment_volume_id = module.block_volume.volume_id
+```
+
+Terraform tries to evaluate:
+
+```text
+Need module.block_volume.volume_id
+                │
+                ▼
+But the module has not been created yet
+                │
+                ▼
+Cannot create the module because
+its inputs are still unknown.
+```
+
+This creates a **Circular Dependency**.
+
+Graphically:
+
+```text
+Need Module Output
+        ▲
+        │
+        │
+Module Not Created Yet
+        ▲
+        │
+Needs Input Variables
+        ▲
+        │
+attachment_volume_id = module.block_volume.volume_id
+```
+
+Terraform cannot resolve this cycle.
+
+---
+
+***Understanding the Dependency***
+
+Inside the same module:
+
+```terraform
+resource "oci_core_volume" "generated_oci_core_volume" {
+    ...
+}
+
+resource "oci_core_volume_attachment" "generated_oci_core_volume_attachment" {
+    volume_id = oci_core_volume.generated_oci_core_volume.id
+}
+```
+
+Terraform automatically understands:
+
+```text
+Create Volume
+      │
+      ▼
+Volume ID Available
+      │
+      ▼
+Create Volume Attachment
+```
+
+No manual dependency is required.
+
+Terraform automatically creates the dependency because one resource references another.
+
+---
+
+***Correct Module Design***
+
+## Variables
+
+The module should receive only values that come from outside the module.
+
+```terraform
+variable "volume_availability_domain" {
+  type = string
+}
+
+variable "volume_cmp_id" {
+  type = string
+}
+
+variable "volume_display_name" {
+  type = string
+}
+
+variable "volume_size_in_gbs" {
+  type = number
+}
+
+variable "attachment_type" {
+  type = string
+}
+
+variable "attachment_instance_id" {
+  type = string
+}
+```
+
+Notice that there is **NO** variable called:
+
+```terraform
+variable "attachment_volume_id" {}
+```
+
+because the module itself creates the volume.
+
+---
+
+***Correct Resource Configuration***
+
+```terraform
+resource "oci_core_volume" "generated_oci_core_volume" {
+
+  availability_domain = var.volume_availability_domain
+  compartment_id      = var.volume_cmp_id
+  display_name        = var.volume_display_name
+  size_in_gbs         = var.volume_size_in_gbs
+}
+
+resource "oci_core_volume_attachment" "generated_oci_core_volume_attachment" {
+
+  attachment_type = var.attachment_type
+  instance_id     = var.attachment_instance_id
+
+  volume_id = oci_core_volume.generated_oci_core_volume.id
+}
+```
+
+Notice:
+
+```terraform
+volume_id = oci_core_volume.generated_oci_core_volume.id
+```
+
+This is **not** an input variable.
+
+It is a reference to another resource created inside the same module.
+
+---
+
+# Correct Module Call
+
+```terraform
+module "block_volume" {
+
+  source = "../../../modules/block_volume"
+
+  for_each = var.block_volumes
+
+  volume_availability_domain = each.value.availability_domain
+  volume_cmp_id              = each.value.cmp_id
+  volume_display_name        = each.value.display_name
+  volume_size_in_gbs         = each.value.size_in_gbs
+
+  attachment_type        = each.value.attachment_type
+  attachment_instance_id = data.oci_core_instance.public_instances[each.value.instance_key].id
+}
+```
+
+Notice that there is **NO** line like:
+
+```terraform
+attachment_volume_id = module.block_volume.volume_id
+```
+
+because the module already knows the volume it created.
+
+---
+
+***When Should Volume ID Be Passed as a Variable?***
+
+Only when the Volume and the Attachment are managed by **different modules**.
+
+Example project structure:
+
+```text
+modules/
+├── block_volume/
+│   ├── Creates OCI Block Volume
+│   └── Outputs volume_id
+│
+└── volume_attachment/
+    └── Attaches an existing Block Volume
+```
+
+Then the configuration becomes:
+
+```terraform
+module "block_volume" {
+  source = "../../../modules/block_volume"
+}
+
+module "volume_attachment" {
+  source = "../../../modules/volume_attachment"
+
+  volume_id   = module.block_volume.volume_id
+  instance_id = module.compute.instance_id
+}
+```
+
+This works because:
+
+```text
+Create Block Volume
+        │
+        ▼
+Output volume_id
+        │
+        ▼
+Pass volume_id to Volume Attachment Module
+        │
+        ▼
+Create Volume Attachment
+```
+
+There is **no circular dependency** because the modules have different responsibilities.
+
+---
+
+***Rule of Thumb***
+
+Pass a value as a variable only if it comes from outside the module.
+
+Examples:
+
+- Compartment ID
+- Availability Domain
+- Display Name
+- Size
+- Instance ID
+
+These are external values.
+
+---
+
+***Do NOT pass a value as a variable if it is created inside the same module.***
+
+Example:
+
+```terraform
+volume_id = oci_core_volume.generated_oci_core_volume.id
+```
+
+This value already exists inside the module.
+
+Passing it again creates unnecessary complexity and can lead to circular dependencies.
+
+---
+
+***Best Practice***
+
+A Block Volume module that both **creates** and **attaches** a volume should:
+
+✅ Receive as input:
+
+- Availability Domain
+- Compartment ID
+- Display Name
+- Size
+- Attachment Type
+- Instance ID
+
+❌ Do NOT receive:
+
+- Volume ID
+
+Instead, reference it directly:
+
+```terraform
+volume_id = oci_core_volume.generated_oci_core_volume.id
+```
+
+---
+
+***Key Takeaways***
+
+- Terraform builds a Dependency Graph (DAG) before creating resources.
+- Module inputs must be known **before** the module is created.
+- A module cannot use its own output as one of its inputs.
+- Resources inside the same module should reference each other directly.
+- Only pass values that originate outside the module.
+- Pass `volume_id` as a variable **only when another module created the volume**.
+- If the same module creates the volume and the attachment, always use:
+
+```terraform
+volume_id = oci_core_volume.generated_oci_core_volume.id
+```
+
+This is the standard Terraform design pattern and is the approach used in production-quality Terraform modules.
+
+
+
+
+
+
+
+
+
