@@ -486,7 +486,7 @@ Terraform automatically creates the dependency because one resource references a
 
 ***Correct Module Design***
 
-## Variables
+- **Variables**
 
 The module should receive only values that come from outside the module.
 
