@@ -303,3 +303,43 @@ This architecture is commonly used in mature Terraform codebases because it is:
 - Easier to extend as infrastructure grows
 
 For long-term projects and production environments, this is the recommended approach.
+
+---
+
+# 2. Why didn't I use for_each to create all VCNs dynamically?
+
+Using `for_each` is a good choice only when all resources have a similar structure.
+
+In this project, each VCN can have a completely different network design.
+
+Example:
+
+VCN 1
+- Internet Gateway
+- 2 Public Subnets
+- 1 Private Subnet
+- 2 Route Tables
+- 3 Security Lists
+
+VCN 2
+- NAT Gateway
+- Service Gateway
+- 1 Private Subnet
+- No Public Subnet
+- Different Route Tables
+- Different Security Lists
+
+Since each VCN has different requirements, using a single `for_each` would require many optional variables, conditional expressions, and null checks. This makes the code difficult to understand, maintain, and troubleshoot.
+
+Instead, I use reusable Terraform modules (VCN, IGW, NAT Gateway, Route Table, Security List, Subnet, etc.) and explicitly compose each VCN by calling the required modules.
+
+Benefits:
+- Easier to read.
+- Easier to troubleshoot.
+- Dependencies are clear (module.vcn.vcn_id, module.igw.igw_id, etc.).
+- Each VCN can have a completely different architecture without adding complex logic.
+- Modules remain reusable while the infrastructure definition stays explicit.
+
+Rule of thumb:
+- Use `for_each` when multiple resources have the same architecture and differ only in configuration values.
+- Use explicit module calls when each infrastructure topology is different.
