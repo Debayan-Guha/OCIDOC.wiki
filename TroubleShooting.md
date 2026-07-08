@@ -558,7 +558,7 @@ It is a reference to another resource created inside the same module.
 
 ---
 
-# Correct Module Call
+***Correct Module Call***
 
 ```terraform
 module "block_volume" {
