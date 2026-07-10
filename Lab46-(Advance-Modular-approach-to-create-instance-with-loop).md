@@ -53,13 +53,13 @@ flipkart
 │   └── networking
 │       ├── gateway
 │       │   ├── igw
-│       │   │   ├── igw_module.tf
-│       │   │   ├── outputs.tf
-│       │   │   └── variables.tf
-│       │   └── ngw
-│       │       ├── ngw_module.tf
+│       │       ├── igw_module.tf
 │       │       ├── outputs.tf
 │       │       └── variables.tf
+│       │   
+│       │       
+│       │       
+│       │       
 │       ├── route_table
 │       │   ├── outputs.tf
 │       │   ├── rt_module.tf
