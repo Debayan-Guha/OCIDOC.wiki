@@ -135,7 +135,7 @@ variable "flipkart_dev_sub_cmps" {
 }
 ```
 
-c. ***outputs.tf***
+c. ***terraform.tfvars***
 
 ```tf
 cmp_name        = "flipkart_dev_cmp"
