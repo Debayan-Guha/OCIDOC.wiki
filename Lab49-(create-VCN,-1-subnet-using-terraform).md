@@ -260,11 +260,21 @@ sub_cmps = {
 ```
 
 
-g. `init``plan``apply``fmt`
+4. `init``plan``apply``fmt`
+
+***fmt***
 <img width="816" height="197" alt="image" src="https://github.com/user-attachments/assets/2631bf97-799b-4713-b025-2cebf1bf4e19" />
+
+***init***
 <img width="1003" height="501" alt="image" src="https://github.com/user-attachments/assets/065885fc-545d-4194-8b3f-c10feaa05f18" />
+
+***plan***
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/478281a5-ca3f-42c1-80d0-9a16ab9ab736" />
+
+***apply***
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/3c25b137-b553-4725-81d2-58a7b3c319ed" />
+
+***console***
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/5b399f59-13aa-4d58-b2d2-9bf90ceb7301" />
 
 
@@ -947,7 +957,7 @@ sls = {
 i. ***security_rules.auto.tfvars***
 
 
-g. ***route_tables.auto.tfvars***
+j. ***route_tables.auto.tfvars***
 ```tf
 rts = {
   "flipkart_vcn1_public_subnet_rt_key" = {
@@ -958,9 +968,9 @@ rts = {
 }
 ```
 
-h. ***route_rules.auto.tfvars***
+k. ***route_rules.auto.tfvars***
 
-i. ***gateways.auto.tfvars***
+l. ***gateways.auto.tfvars***
 ```tf
 igws = {
   "flipkart_vcn1_igw1_key" = {
@@ -970,4 +980,32 @@ igws = {
   }
 }
 ```
+
+
+7. `init``plan``apply``fmt`
+
+***fmt***
+<img width="766" height="239" alt="image" src="https://github.com/user-attachments/assets/32b660b5-8a78-44c8-a797-32e6de196d51" />
+
+***init***
+<img width="997" height="511" alt="image" src="https://github.com/user-attachments/assets/ca701bb6-6e09-445a-837c-6b71f8172ec0" />
+
+***plan***
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f2952327-e436-41fc-ac46-0b7974e14d71" />
+
+***apply***
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/ec02d7b5-e90f-4405-94cc-9cc87479293e" />
+
+***console***
+<img width="1359" height="398" alt="image" src="https://github.com/user-attachments/assets/6608e06a-c8d3-4f18-b492-87e23d4a68cf" />
+<img width="1358" height="459" alt="image" src="https://github.com/user-attachments/assets/9f85bacd-36d9-47e6-bfe6-bab8479457c3" />
+<img width="1366" height="316" alt="image" src="https://github.com/user-attachments/assets/c5eac6e9-911c-4b90-bb3f-fd0720901d3e" />
+<img width="1366" height="507" alt="image" src="https://github.com/user-attachments/assets/f4ca3b5f-9793-4afb-9631-5b91ad09406e" />
+<img width="1366" height="507" alt="image" src="https://github.com/user-attachments/assets/af176f7a-c1e3-4476-b13e-3904ee87f9a5" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/e7a32141-7c22-4ac2-81c8-717feb15ded6" />
+
+
+
+
+
 
