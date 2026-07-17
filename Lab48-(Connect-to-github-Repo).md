@@ -8,7 +8,15 @@
 <img width="695" height="704" alt="image" src="https://github.com/user-attachments/assets/e3f66186-5851-497e-8467-454f1b25ac84" />
 <img width="695" height="704" alt="image" src="https://github.com/user-attachments/assets/7c84f427-e49f-4877-95bb-0abb70c2357f" />
 
-a. ***.gitignore***
+a. ***.gitkeep***
+```bash
+```bash
+touch /home/debayanguh/flipkart/provider/.gitkeep /home/debayanguh/flipkart/secrets/.gitkeep
+```
+A .gitkeep file is a convention (not a Git feature) used to preserve empty directories in a Git repository. Git doesn't track empty directories, so developers use .gitkeep as a placeholder file to ensure the directory structure is maintained.
+
+
+b. ***.gitignore***
  ```bash
 # ========================================
 # TERRAFORM FILES
