@@ -260,6 +260,19 @@ sub_cmps = {
 ```
 
 
+g. `init``plan``apply``fmt`
+<img width="816" height="197" alt="image" src="https://github.com/user-attachments/assets/2631bf97-799b-4713-b025-2cebf1bf4e19" />
+<img width="1003" height="501" alt="image" src="https://github.com/user-attachments/assets/065885fc-545d-4194-8b3f-c10feaa05f18" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/478281a5-ca3f-42c1-80d0-9a16ab9ab736" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/3c25b137-b553-4725-81d2-58a7b3c319ed" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/5b399f59-13aa-4d58-b2d2-9bf90ceb7301" />
+
+
+
+
+
+
+
 
 
 ---
