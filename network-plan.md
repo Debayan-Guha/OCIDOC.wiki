@@ -36,17 +36,7 @@ Your task is to design the IP addressing for **one Spoke VCN** while ensuring **
 
 # OCI Spoke VCN Planning Approach
 
-**Objective**
-
-Design a new **Spoke VCN** in Oracle Cloud Infrastructure (OCI) while ensuring:
-
-- No CIDR overlap with the existing Hub VCN.
-- Efficient IP address utilization.
-- Sufficient room for future expansion.
-- Networking resources are planned before implementation.
-
-
-**Step 1:** Understand the Requirements
+- **Step 1:** Understand the Requirements
 
 First, list all the given information.
 
@@ -60,9 +50,10 @@ First, list all the given information.
 | Future Subnet 1 | 30 IP addresses |
 | Future Subnet 2 | 20 IP addresses |
 | Route Tables | Create only (no route rules) |
+| Security List | Create only (no rules) |
 
 
-**Step 2:** Analyze the Reserved CIDR
+- **Step 2:** Analyze the Reserved CIDR
 
 The network team has reserved **10.0.0.0/16** for the entire OCI environment.
 
@@ -89,7 +80,7 @@ The first planning decision is:
 
 
 
-**Step 3:** Determine the Spoke VCN CIDR
+- **Step 3:** Determine the Spoke VCN CIDR
 
 The requirement states that the Spoke VCN should support approximately **256 IP addresses**.
 
@@ -123,7 +114,7 @@ This satisfies:
 
 
 
-**Step 4:** Plan the Subnets Using VLSM (Variable Length Subnet Masking)
+- **Step 4:** Plan the Subnets Using Variable Length Subnet Masking **(VLSM)**
 
 Now design the subnets inside the Spoke VCN.
 
@@ -203,6 +194,9 @@ Selected subnet:
 ```text
 10.0.1.96/27
 ```
+<img width="829" height="404" alt="image" src="https://github.com/user-attachments/assets/b253e7af-2dbe-4bbb-8d35-7479727f0f61" />
+
+
 
 ---
 
@@ -242,7 +236,7 @@ As a result, both future subnets are allocated using a **`/27`** CIDR block, eve
 ---
 
 
-**Step 5:** Verify Remaining Address Space
+- **Step 5:** Verify Remaining Address Space
 
 After allocating the required subnets:
 
@@ -257,8 +251,7 @@ After allocating the required subnets:
 ```
 
 
-
-# Step 6: Plan Route Tables , Security List
+- **Step 6:** Plan Route Tables , Security List
 
 The requirement specifies:
 
