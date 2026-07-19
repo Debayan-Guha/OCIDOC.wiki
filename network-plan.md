@@ -10,7 +10,7 @@ The **Hub VCN** already exists and uses the CIDR block:
 
 Your task is to design the IP addressing for **one Spoke VCN** while ensuring **no CIDR overlap** with the Hub VCN or any future Spoke VCNs.
 
-## Requirements
+**Requirements**
 
 1. Create a **Spoke VCN** with enough IP address space to support approximately **256 IP addresses**.
 2. Within the Spoke VCN, create:
