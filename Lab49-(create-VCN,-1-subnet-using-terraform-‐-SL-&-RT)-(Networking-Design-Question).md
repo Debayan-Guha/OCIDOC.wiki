@@ -4,7 +4,7 @@ You are designing the networking for a **new Spoke VCN** in Oracle Cloud Infrast
 
 The Network Team has allocated **10.0.0.0/16** exclusively for all OCI networking. This is the **maximum address space (hard limit)** available for OCI, and **not all of it should be consumed by a single Spoke VCN**, as additional Spoke VCNs will need to be created in the future.
 
-The **Hub VCN** already exists and uses the CIDR block:
+CIDR reserved for **Hub VCN**
 
 - **Hub VCN:** `10.0.0.0/24`
 
@@ -43,7 +43,7 @@ First, list all the given information.
 | Item | Value |
 |------|------|
 | Reserved OCI CIDR | `10.0.0.0/16` |
-| Existing Hub VCN | `10.0.0.0/24` |
+| CIDR reserved for Hub VCN | `10.0.0.0/24` |
 | New Spoke VCN Required | Yes |
 | Spoke Capacity | Approximately 256 IP addresses |
 | Application Private Subnet | 60 instances |
@@ -86,7 +86,7 @@ The requirement states that the Spoke VCN should support approximately **256 IP 
 
 A `/24` network provides **256 total IP addresses**, making it an appropriate choice.
 
-Existing Hub VCN:
+CIDR reserved for Hub VCN:
 
 ```text
 10.0.0.0/24
