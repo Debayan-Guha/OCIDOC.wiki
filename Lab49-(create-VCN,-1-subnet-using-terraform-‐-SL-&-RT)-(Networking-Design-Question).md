@@ -18,7 +18,8 @@ Your task is to design the IP addressing for **one Spoke VCN** while ensuring **
    - **Future Subnet 1:** Reserve IP address space for a future subnet capable of supporting **30 IP addresses**. The CIDR block should be planned and allocated now to avoid future IP conflicts and network redesign.
    - **Future Subnet 2:** Reserve IP address space for a future subnet capable of supporting **20 IP addresses**. The CIDR block should be planned and allocated now to ensure scalability and prevent CIDR overlap in future deployments.
 3. Create the required **Route Tables**, but **do not add any route rules** at this stage.
-4. Ensure:
+4. Create the required **Security Lists**. Add only the ICMP rules required for basic network connectivity testing.
+5. Ensure:
    - The Spoke VCN CIDR **does not overlap** with the existing Hub VCN (`10.0.0.0/24`).
    - The design leaves sufficient address space within the reserved `10.0.0.0/16` range for additional Spoke VCNs in the future.
    - No CIDR overlap occurs anywhere in the design.
@@ -50,7 +51,7 @@ First, list all the given information.
 | Future Subnet 1 | 30 IP addresses |
 | Future Subnet 2 | 20 IP addresses |
 | Route Tables | Create only (no route rules) |
-| Security List | Create only (no rules) |
+| Security List | Create only (ICMP rules for basic connectivity testing only) |
 
 
 - **Step 2:** Analyze the Reserved CIDR
@@ -255,11 +256,10 @@ After allocating the required subnets:
 
 The requirement specifies:
 
-- Create Route Tables but Do not add Route Rules
-- create security list
+- Create the required Route Tables, but do not add any Route Rules at this stage.
+- Create the required Security List and configure only the ICMP rules required for basic network connectivity testing.
 
-Route rules and Security list can be configured later as the networking architecture evolves.
-
+Additional route rules and security rules can be configured later as the networking architecture and application requirements evolve.
 
 ---
 
@@ -274,12 +274,23 @@ Route rules and Security list can be configured later as the networking architec
 | Future Subnet 1 | `10.0.1.64/27` |
 | Future Subnet 2 | `10.0.1.96/27` |
 | Route Tables | Create only (No Route Rules) |
-| Security List | Create only (No Rules) |
+| Security List | Create only (ICMP rules for basic connectivity testing only) |
 
+***VCN***
 
 <img width="573" height="341" alt="image" src="https://github.com/user-attachments/assets/57425fe5-868d-4ca1-b9f8-14bfb3b1a6b6" />
-<img width="717" height="318" alt="image" src="https://github.com/user-attachments/assets/64da5731-746f-4585-9e22-559cd7673235" />
+
+***SL***
+
+<img width="790" height="240" alt="image" src="https://github.com/user-attachments/assets/9b20dd79-9796-4a20-ad53-352734debdc6" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/b8c2b840-703f-4db6-9a86-e0e963751c75" />
+
+***RT***
+
 <img width="717" height="318" alt="image" src="https://github.com/user-attachments/assets/cecf4788-6304-4795-b6b2-95330f0d51c8" />
+
+***SUBNET***
+
 <img width="869" height="325" alt="image" src="https://github.com/user-attachments/assets/374dfdfa-2cf4-4e82-ac1e-7f97defc3824" />
 
 
