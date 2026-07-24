@@ -282,7 +282,7 @@ Additional route rules and security rules can be configured later as the network
 
 ***SL***
 
-<img width="781" height="202" alt="image" src="https://github.com/user-attachments/assets/5ebe687b-10a2-4364-bd34-083514cf31f5" />
+<img width="781" height="202" alt="image" src="https://github.com/user-attachments/assets/450dc16a-2d1f-45bb-83e9-93ab414421b6" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f8856b56-f84f-4c03-9748-eefa63ad2250" />
 
 ***RT***
