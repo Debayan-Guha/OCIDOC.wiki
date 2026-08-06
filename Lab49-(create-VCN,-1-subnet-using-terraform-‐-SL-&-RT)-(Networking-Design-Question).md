@@ -37,7 +37,7 @@ Your task is to design the IP addressing for **one Spoke VCN** while ensuring **
 
 # OCI Spoke VCN Planning Approach
 
-- **Step 1:** Understand the Requirements
+## **Step 1:** Understand the Requirements
 
 First, list all the given information.
 
@@ -54,7 +54,7 @@ First, list all the given information.
 | Security List | Create only (ICMP rules for basic connectivity testing only) |
 
 
-- **Step 2:** Analyze the Reserved CIDR
+## **Step 2:** Analyze the Reserved CIDR
 
 The network team has reserved **10.0.0.0/16** for the entire OCI environment.
 
@@ -81,7 +81,7 @@ The first planning decision is:
 
 
 
-- **Step 3:** Determine the Spoke VCN CIDR
+## **Step 3:** Determine the Spoke VCN CIDR
 
 The requirement states that the Spoke VCN should support approximately **256 IP addresses**.
 
@@ -115,7 +115,24 @@ This satisfies:
 
 
 
-- **Step 4:** Plan the Subnets Using Variable Length Subnet Masking **(VLSM)**
+
+## **Step 4:** Resource Naming
+
+
+| Resource Type | Variable map key | Display name |
+| :--- | :--- | :--- |
+| VCN | flipkart_dev_spoke1_vcn1_key | flipkart_dev_spoke1_vcn1 |
+| Subnet | flipkart_dev_spoke1_vcn1_app_private_subnet1_key | flipkart_dev_spoke1_vcn1_app_private_subnet1 |
+| Route Table | flipkart_dev_spoke1_vcn1_private_subnet_rt_key | flipkart_dev_spoke1_vcn1_private_subnet_rt |
+| Security List | flipkart_dev_spoke1_vcn1_app_private_subnet1_sl_key | flipkart_dev_spoke1_vcn1_app_private_subnet1_sl |
+| Security List egress rules key | flipkart_dev_spoke1_vcn1_app_private_subnet1_sl_egress_rules_key | (n/a — used as key) |
+| Security List ingress rules key | flipkart_dev_spoke1_vcn1_app_private_subnet1_sl_ingress_rules_key | (n/a — used as key) |
+
+
+
+
+
+## **Step 5:** Plan the Subnets Using Variable Length Subnet Masking **(VLSM)**
 
 Now design the subnets inside the Spoke VCN.
 
@@ -237,7 +254,7 @@ As a result, both future subnets are allocated using a **`/27`** CIDR block, eve
 ---
 
 
-- **Step 5:** Verify Remaining Address Space
+## **Step 6:** Verify Remaining Address Space
 
 After allocating the required subnets:
 
@@ -252,7 +269,7 @@ After allocating the required subnets:
 ```
 
 
-- **Step 6:** Plan Route Tables , Security List
+## **Step 7:** Plan Route Tables , Security List
 
 The requirement specifies:
 
@@ -275,6 +292,16 @@ Additional route rules and security rules can be configured later as the network
 | Future Subnet 2 | `10.0.1.96/27` |
 | Route Tables | Create only (No Route Rules) |
 | Security List | Create only (ICMP rules for basic connectivity testing only) |
+
+| Resource Type | Variable map key | Display name |
+| :--- | :--- | :--- |
+| VCN | flipkart_dev_spoke1_vcn1_key | flipkart_dev_spoke1_vcn1 |
+| Subnet | flipkart_dev_spoke1_vcn1_app_private_subnet1_key | flipkart_dev_spoke1_vcn1_app_private_subnet1 |
+| Route Table | flipkart_dev_spoke1_vcn1_private_subnet_rt_key | flipkart_dev_spoke1_vcn1_private_subnet_rt |
+| Security List | flipkart_dev_spoke1_vcn1_app_private_subnet1_sl_key | flipkart_dev_spoke1_vcn1_app_private_subnet1_sl |
+| Security List egress rules key | flipkart_dev_spoke1_vcn1_app_private_subnet1_sl_egress_rules_key | (n/a — used as key) |
+| Security List ingress rules key | flipkart_dev_spoke1_vcn1_app_private_subnet1_sl_ingress_rules_key | (n/a — used as key) |
+
 
 ***VCN***
 
@@ -304,10 +331,11 @@ Before implementing any cloud network, follow this planning sequence:
 1. Understand all requirements and constraints.
 2. Identify the available address space.
 3. Select a non-overlapping VCN CIDR.
-4. Calculate subnet sizes using VLSM based on host requirements.
-5. Allocate subnet CIDRs while preserving space for future growth.
-6. Plan networking components (Route Tables, Security Lists/NSGs, Gateways).
-7. Validate the entire design to ensure:
+4. Resource naming
+5. Calculate subnet sizes using VLSM based on host requirements.
+6. Allocate subnet CIDRs while preserving space for future growth.
+7. Plan networking components (Route Tables, Security Lists/NSGs, Gateways).
+8. Validate the entire design to ensure:
    - No CIDR overlap
    - Efficient IP utilization
    - Scalability
