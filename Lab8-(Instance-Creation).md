@@ -5,7 +5,7 @@ In cloud:
 * Storage (disk) = charged always, even if stopped
 
 # Capacity Types
-* **On-Demand Capacity :** Pay-as-you-go model. When we start the server, the meter starts ticking. When we stop the server, thebilling will stop. **(How much we use, we have to pay.). When instance is STOPPED, You do NOT pay for CPU or RAM. You ONLY pay for storage (boot volume / block volume).**
+* **On-Demand Capacity :** Pay-as-you-go model. When we start the server, the meter starts ticking. When we stop the server, the billing will stop. **(How much we use, we have to pay.). When instance is STOPPED, You do NOT pay for CPU or RAM. You ONLY pay for storage (boot volume / block volume).**
 >**Problem :** It offers maximum flexibility(no long term commitment) but doesnot guarantee that capacity will be available when you launch large workloads. If a specific AD is out of capacity for a shape, your instance wouldnot start.
 
 ```
