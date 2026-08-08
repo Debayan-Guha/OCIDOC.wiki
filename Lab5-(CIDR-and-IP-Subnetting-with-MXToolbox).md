@@ -47,8 +47,11 @@ An IPv4 address is composed of four octets (e.g., `192.168.1.50`). These are **n
 The first octet tells routers:  
 *"How big is this network and how should I handle it?"*
 
+
 # Subnet Mask / Masking
-Masking is a 32 bit numerical value that determines the local boundary of a network by splitting an ip address into 2 parts: The Network Id and The Host Id.
+
+A subnet mask is a 32-bit numerical value used to break down a large network into smaller, customized subnetworks by splitting an IP address into two parts: the Network ID and the Host ID. By setting this boundary, masking ensures that networks are assigned only as many IP addresses as they actually need, preventing large-scale IP address wastage.
+
 The division between **network** and **host** portions is determined by the **Subnet Mask**.
 
 It decides **how many bits (or octets)** belong to:
