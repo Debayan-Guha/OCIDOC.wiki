@@ -1,108 +1,156 @@
 # How route table works
 
 ***Part 1: Incoming Traffic (Laptop to VM)***
-```
-[ Your Laptop ] 
+
+```text
+[ Your Laptop ]
      │
      │ (You SSH to 130.61.173.220)
+     │ (Laptop Public IP = 203.0.113.50)
      ▼
-[ Internet ] 
+[ Internet ]
      │
      │ (Traffic arrives at OCI)
      ▼
 [ Internet Gateway (IGW) ] ----------- This is the "Front Door" to your VCN.
      │
-     │ (IGW looks up the Destination: 130.61.173.220). The IGW's only job is Destination NAT (DNAT) . It looks up the public IP in a hidden               
-     |  table and instantly rewrites the packet's destination from the public IP to the private IP before forwarding it to the Route Table.
+     │ (OCI identifies that 130.61.173.220 is the public IP
+     │  associated with your VM's private IP 10.0.1.39)
      ▼
-[ Route Table (hub_vcn_rt) ] The Route Table does not see the public IP (130.61.173.220). It only sees the private IP (10.0.1.39).
+[ VM VNIC ]
      │
-     │ (Rule found: 10.0.1.0/24 → Local)
-     │ (This rule is for INSIDE the VCN)
-     ▼
-[ Subnet (10.0.1.0/24) ] 
-     │
-     │ (Traffic delivered to your instance)
+     │ (Traffic is delivered to the specific VNIC
+     │  associated with 10.0.1.39)
      ▼
 [ hub_vm (10.0.1.39) ] ✅ SSH Successful.
-     
+
 ```
 
-**Step 1: The Internet Gateway Translates the Address.**
+**Step 1: The Internet Gateway Receives the Traffic.**
 
-When your laptop sends an SSH packet to 130.61.173.220, it arrives at the OCI Internet Gateway (IGW) .
+When your laptop sends an SSH packet to `130.61.173.220`, it travels through the Internet and reaches OCI through the Internet Gateway (IGW).
 
-The IGW's only job is Destination NAT (DNAT) . It looks up the public IP in a hidden table and instantly rewrites the packet's destination from the public IP to the private IP before forwarding it to the Route Table.
+The packet contains:
 
-- Packet BEFORE the IGW: Destination = 130.61.173.220
-- Packet AFTER the IGW: Destination = 10.0.1.39
+- Source = `203.0.113.50` (Laptop's public IP)
+- Destination = `130.61.173.220` (VM's public IP)
+- Protocol = TCP
+- Port = `22`
 
-**Step 2: The Route Table Only Sees the Private IP**
+OCI identifies that `130.61.173.220` is associated with the VM's private IP `10.0.1.39`.
 
-The Route Table is located inside your VCN, after the IGW. It receives the packet that has already been translated.
+```text
+130.61.173.220  →  10.0.1.39
+```
 
-- The Route Table looks at the Destination: 10.0.1.39.
-- It checks its rules.
-- It finds the rule: 10.0.1.0/24 → Local.
-- It delivers the packet directly to your instance.
+**Step 2: Traffic Is Delivered to the Specific VM.**
+
+The traffic is delivered to the VNIC associated with `10.0.1.39`.
+
+- Destination = `10.0.1.39`
+- VNIC Private IP = `10.0.1.39`
+- Instance = `hub_vm`
+
+The subnet Route Table is **not the routing hop for this inbound Internet-to-VM traffic**.
+
+**Important:**
+
+The Route Table is used to determine the next hop for traffic **originating from resources inside the VCN when that traffic needs to leave the current subnet/network and reach another network or destination**.
+
+For incoming Internet traffic, the Route Table is **not used to decide which VM should receive the packet**.
 
 ---
 
 ***Part 2: Outgoing Traffic (VM to Internet)***
-```
-[ hub_vm (10.0.1.39) ] 
+
+```text
+[ hub_vm (10.0.1.39) ]
      │
-     │ (Tries to reach 130.61.2.144:443)
+     │ (Tries to reach 203.0.113.50:443)
+     │ (Laptop's public IP)
+     │
      │ (Instance says: "I need to leave the subnet")
      ▼
 [ Route Table (hub_vcn_rt) ] <-------- *** THIS IS THE RULE YOU MUST CHECK ***
      │
-     │ ┌─────────────────────────────────────────────────────────┐
-     │ │ Does a rule exist for 0.0.0.0/0 (any internet traffic)? │
-     │ └─────────────────────────────────────────────────────────┘
+     │ ┌───────────────────────────────────────────────────────────────┐
+     │ │ Does a route rule match the destination IP?                  │
+     │ │                                                               │
+     │ │ Specific destination: 203.0.113.50/32                        │
+     │ │ OR                                                            │
+     │ │ Network range:       203.0.113.0/24                          │
+     │ │ OR                                                            │
+     │ │ Universal range:     0.0.0.0/0  (any IPv4 destination)       │
+     │ └───────────────────────────────────────────────────────────────┘
      │
-     ├─── **YES (Rule Found)** ───► [ Internet Gateway (IGW) ] ───► [ Internet ] ───► [ Oracle Auth Server ] ✅ SUCCESS
+     ├─── **YES (Matching Rule Found)**
+     │          │
+     │          └──► [ Internet Gateway (IGW) ] ───► [ Internet ] ───► [ Your Laptop ] ✅
      │
-     └─── **NO (Rule Missing)** ───► [ Traffic is DROPPED ] ❌ TIMEOUT ERROR (This is your problem)
+     └─── **NO (No Matching Rule)**
+                │
+                └──► [ Traffic is DROPPED ] ❌ TIMEOUT ERROR
 ```
-
 
 **Step 1: The Route Table Checks the Destination IP.**
 
-When your VM sends a packet to 130.61.2.144:443 (Oracle Auth Server), the packet first hits the Route Table.
+When your VM sends a packet to `203.0.113.50:443` (your laptop), the packet is routed according to the subnet's Route Table.
 
-The Route Table looks at the Destination IP: 130.61.2.144.
+The Route Table looks at the Destination IP: `203.0.113.50`.
 
-- Is this IP inside my VCN? 130.61.2.144 is NOT in 10.0.0.0/16 (your VCN's range).
-- Therefore, this is internet-bound traffic.
+The Route Table checks whether there is a matching route rule.
 
-The Route Table then asks: "Do I have a rule for internet traffic?"
+A route can match:
 
-- It looks for a rule with Destination 0.0.0.0/0 (which means "any IP address on the internet").
-- If found: The packet is forwarded to the Internet Gateway.
-- If NOT found: The packet is DROPPED immediately, and you get i/o timeout.
+- **A specific IP:** `203.0.113.50/32`
+- **A specific network range:** `203.0.113.0/24`
+- **A universal range:** `0.0.0.0/0` (any IPv4 destination)
 
-**Step 2: The Internet Gateway Translates the Source IP.**
+For example:
 
-Once the packet reaches the Internet Gateway (IGW), the IGW performs Source NAT (SNAT) .
+```text
+203.0.113.50/32  → Internet Gateway
+203.0.113.0/24   → Internet Gateway
+0.0.0.0/0        → Internet Gateway
+```
 
-The IGW rewrites the packet's SOURCE IP from the private IP to the public IP. This is required because the internet does not know how to route back to a private IP (10.0.1.39).
+The Route Table uses the **most specific matching route**.
 
-- Packet BEFORE the IGW: Source = 10.0.1.39 (private), Destination = 130.61.2.144
-- Packet AFTER the IGW: Source = 130.61.173.220 (public), Destination = 130.61.2.144
+```text
+203.0.113.50
+      │
+      ├── 203.0.113.50/32  ← Most specific
+      │
+      ├── 203.0.113.0/24
+      │
+      └── 0.0.0.0/0        ← Least specific / catch-all
+```
+
+Therefore, `0.0.0.0/0` means:
+
+> If no more specific route matches, use this route for any IPv4 destination.
+
+If a matching rule is found, the packet is sent to the specified next hop.
+
+If no matching rule is found, the packet cannot be routed and the connection times out.
+
+**Step 2: The Internet Gateway Handles the Public/Private IP Translation.**
+
+Once the packet reaches the Internet Gateway (IGW), OCI handles the public/private IP mapping required for Internet communication.
+
+- Packet inside the VCN: Source = `10.0.1.39`, Destination = `203.0.113.50`
+- Packet on the Internet: Source = `130.61.173.220`, Destination = `203.0.113.50`
 
 **Step 3: The Response Comes Back.**
 
-The Oracle Auth Server sends its response back to the public IP (130.61.173.220).
+Your laptop sends its response back to the VM's public IP.
 
-When the response reaches the IGW, the IGW reverses the NAT:
+When the response reaches OCI, the public destination is associated with the VM's private IP:
 
-- Packet BEFORE the IGW: Source = 130.61.2.144, Destination = 130.61.173.220
-- Packet AFTER the IGW: Source = 130.61.2.144, Destination = 10.0.1.39
+- Packet from Internet: Source = `203.0.113.50`, Destination = `130.61.173.220`
+- Packet delivered to VM: Source = `203.0.113.50`, Destination = `10.0.1.39`
 
-The Route Table then delivers the response to your VM.
-
-
+The response is delivered to `hub_vm`.
 
 
 
@@ -114,6 +162,12 @@ The Route Table then delivers the response to your VM.
 
 
 
+
+
+
+
+
+---
 
 
 
