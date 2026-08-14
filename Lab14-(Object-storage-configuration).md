@@ -23,6 +23,12 @@ OCI STORAGE SERVICES:
 └─────────────────────────┘     └─────────────────────────┘
 ```
 
+| Storage Type | Description |
+|---|---|
+| **Block Volume** | Block Volume is **persistent block-level storage** that can be attached to OCI Compute instances and used like a **disk**. It is commonly used for **OS, application, and database storage**. |
+| **Object Storage** | Object Storage is **scalable object-based storage** where data is stored as **objects inside buckets** and accessed through APIs. It is commonly used for **backups, images, logs, and other unstructured data**. |
+
+
 ---
 
 # How to create Bucket and upload 
