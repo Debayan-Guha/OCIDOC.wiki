@@ -23,10 +23,22 @@ OCI STORAGE SERVICES:
 └─────────────────────────┘     └─────────────────────────┘
 ```
 
-| Storage Type | Description |
-|---|---|
-| **Block Volume** | Block Volume is **persistent block-level storage** that can be attached to OCI Compute instances and used like a **disk**. It is commonly used for **OS, application, and database storage**. |
-| **Object Storage** | Object Storage is **scalable object-based storage** where data is stored as **objects inside buckets** and accessed through APIs. It is commonly used for **backups, images, logs, and other unstructured data**. |
+# Block Volume vs Object Storage
+
+| Feature | Block Volume | Object Storage |
+|---|---|---|
+| **Storage Type** | **Block-level storage** | **Object-based storage** |
+| **What it provides** | Provides a **virtual disk** to a Compute instance | Provides **object storage** through buckets |
+| **Attachment** | Can be **attached to OCI Compute instances** | Not attached as a normal disk |
+| **Access Method** | Accessed by the **operating system as a disk/filesystem** | Accessed through **OCI Console, CLI, API, or SDKs** |
+| **Data Organization** | Data is stored in **blocks** and managed through a filesystem | Data is stored as **objects inside buckets** |
+| **Persistence** | Persistent storage independent of the Compute instance | Persistent storage independent of Compute instances |
+| **Performance** | Designed for **low-latency and high I/O workloads** | Designed for **large-scale object storage and retrieval** |
+| **Scalability** | Volume size can be increased as required | Designed to scale to **very large amounts of data** |
+| **Sharing** | Primarily used as storage for Compute instances; attachment options depend on the volume type | Multiple applications/services can access objects through APIs and permissions |
+| **Typical Use Cases** | **OS disks, application data, databases, filesystem storage** | **Backups, images, videos, logs, archives, static files** |
+| **Example** | Attach a **100 GB Block Volume** to a Compute instance and mount it as `/data` | Upload `backup.sql`, `image.png`, or `app.log` to an Object Storage bucket |
+| **Simple Analogy** | **Hard disk / SSD** attached to a server | **Cloud file/object repository** |
 
 
 ---
