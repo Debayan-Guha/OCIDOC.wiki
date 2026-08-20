@@ -1,3 +1,19 @@
+# How does OCI resolve conflicting routes?
+
+OCI uses the Longest Prefix Match technique to resolve conflicting routes. When multiple route rules match the same destination, OCI selects the most specific route, meaning the route with the longest prefix.
+
+For example, in our Route Table:
+```
+10.0.0.0/25 → hub_drg
+0.0.0.0/0   → nat_gw
+```
+If the destination is 10.0.0.10, both routes technically match. However, 10.0.0.0/25 is more specific than 0.0.0.0/0, so OCI sends the traffic through the DRG.
+
+For Internet traffic such as 8.8.8.8, the specific 10.0.0.0/25 route does not match, so OCI uses the default route:
+```
+8.8.8.8 → 0.0.0.0/0 → NAT Gateway
+```
+
 
 # spoke
 
