@@ -187,4 +187,27 @@ NETWORK-AWARE
 
 **step 2:-**
 <img width="1361" height="579" alt="image" src="https://github.com/user-attachments/assets/88d3b674-137c-45a0-a601-c42322d927fe" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/77537140-d824-4803-b06d-282582980dd6" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/45cba86c-faf3-4fa5-b9e2-75d4f25c2fad" />
+
+**step 3:-**
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/05ee1343-c654-44d9-86c5-e2b8868edddf" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/4174e708-d30c-4cf2-92b6-3fb085cbec20" />
+
+When a **single service/application** needs to handle more traffic or provide **high availability**, we run **multiple replicas of that service on different Compute Instances**. The **Backend Set** groups these backend instances together.
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/5e4622f1-0a0a-4cda-a37a-18c7045f8fd3" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/abc3cd48-5fc7-4100-9a27-b38bc8f7f70e" />
+
+
+
+
+
+
+
+
+
+
+
+
 
