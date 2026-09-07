@@ -12,185 +12,64 @@
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/a888a89d-f474-43e7-b023-51ccc3ab611a" />
 
 
-**1. OCI Load Balancer (LB)**
+**OCI Load Balancer (LB) vs OCI Network Load Balancer (NLB)**
 
-OCI Load Balancer works at:
-
-- **Layer 7 (Application Layer)**
-- **Layer 4 (Transport Layer)**
-
-It is mainly used for **web applications, APIs, and HTTP/HTTPS traffic**.
-
-**Features**
-
-- Supports **HTTP and HTTPS**
-- Supports **SSL/TLS termination**
-- Can perform **URL-based routing**
-- Can perform **host-based routing**
-- Supports **session persistence (sticky sessions)**
-- Supports advanced traffic distribution
-- Supports health checks for backend servers
-- Can distribute traffic across multiple backend servers
-- Best for **web applications and APIs**
-
-```text
-OCI LOAD BALANCER
-=================
-
-SMART
-WEB APPLICATION
-HTTP/HTTPS
-APPLICATION-AWARE
-URL ROUTING
-HOST ROUTING
-SSL/TLS
-SESSION PERSISTENCE
-HEALTH CHECKS
-API TRAFFIC
-```
-
-**Use Cases**
-
-```text
-1. Websites
-   └── Load balance traffic between multiple web servers
-
-2. Web Applications
-   └── Distribute HTTP/HTTPS requests across application servers
-
-3. REST APIs
-   └── Distribute API requests across multiple backend servers
-
-4. HTTPS Applications
-   └── Handle SSL/TLS termination
-
-5. URL-Based Routing
-   └── /api    → API Servers
-   └── /app    → Application Servers
-   └── /admin  → Admin Servers
-
-6. Host-Based Routing
-   └── api.example.com → API Servers
-   └── app.example.com → Application Servers
-
-7. High Availability
-   └── Send traffic only to healthy backend servers
-
-8. Session-Based Applications
-   └── Maintain user sessions using session persistence
-
-9. E-Commerce Websites
-   └── Distribute shopping and checkout traffic
-
-10. Enterprise Portals
-    └── Balance traffic across multiple application servers
-
-11. Public-Facing Applications
-    └── Provide a single public entry point for users
-
-12. API Gateways / Backend APIs
-    └── Distribute large numbers of HTTP/HTTPS API requests
-
-13. Multi-Tier Applications
-    └── Distribute web/application tier traffic
-
-14. SSL/TLS Offloading
-    └── Handle HTTPS encryption at the Load Balancer
-
-15. Application Health Monitoring
-    └── Remove unhealthy backend servers from traffic
-
-16. Scalable Web Applications
-    └── Add or remove backend servers without changing the client endpoint
-```
-
-**2. OCI Network Load Balancer (NLB)**
-
-OCI Network Load Balancer works at:
-
-- **Layer 3 (Network Layer)**
-- **Layer 4 (Transport Layer)**
-
-It is designed for **high-performance and low-latency network traffic**.
-
-It is mainly useful for applications that require fast forwarding of network connections.
+| **Category** | **OCI Load Balancer (LB)** | **OCI Network Load Balancer (NLB)** |
+|---|---|---|
+| **Works at** | **Layer 7 (Application Layer)**<br>**Layer 4 (Transport Layer)** | **Layer 3 (Network Layer)**<br>**Layer 4 (Transport Layer)** |
+| **Mainly used for** | **Web applications, APIs, and HTTP/HTTPS traffic** | **High-performance and low-latency network traffic** |
+| **Mainly useful for** | **Web applications and APIs** | Applications that require fast forwarding of network connections |
+| **HTTP/HTTPS** | Supports **HTTP and HTTPS** | Does not provide application-level HTTP routing |
+| **TCP** | Supported | Supports **TCP** |
+| **UDP** | Not the primary use case | Supports **UDP** |
+| **SSL/TLS termination** | Supports **SSL/TLS termination** | Not provided |
+| **URL-based routing** | Can perform **URL-based routing** | No URL-based routing |
+| **Host-based routing** | Can perform **host-based routing** | No host-based routing |
+| **Session persistence** | Supports **session persistence (sticky sessions)** | Not provided |
+| **Advanced traffic distribution** | Supports advanced traffic distribution | Designed for high-performance traffic |
+| **Health checks** | Supports health checks for backend servers | Supports backend health checks |
+| **Client source IP** | Does not focus on source IP preservation | Preserves the **client source IP address** |
+| **Layer 7 routing** | Application-aware | Does not provide advanced Layer 7 routing |
+| **Latency** | Optimized for web/application traffic | Provides very low latency |
+| **Performance** | Best for web applications and APIs | Designed for high-performance traffic |
+| **Application-aware** | Yes | No |
+| **Network-aware** | Yes | Yes |
+| **Best for** | **Web applications, APIs, HTTP/HTTPS traffic** | **TCP/UDP, high-throughput, low-latency network traffic** |
 
 **Features**
 
-- Supports **TCP**
-- Supports **UDP**
-- Designed for high-performance traffic
-- Provides very low latency
-- Preserves the **client source IP address**
-- Does not provide advanced Layer 7 routing
-- No URL-based routing
-- No host-based routing
-- Does not provide application-level HTTP routing
-
-```text
-OCI NETWORK LOAD BALANCER
-=========================
-
-FAST
-NETWORK TRAFFIC
-TCP/UDP
-LOW LATENCY
-HIGH PERFORMANCE
-SOURCE IP PRESERVATION
-NETWORK-AWARE
-```
+| **OCI Load Balancer (LB)** | **OCI Network Load Balancer (NLB)** |
+|---|---|
+| Supports **HTTP and HTTPS** | Supports **TCP** |
+| Supports **SSL/TLS termination** | Supports **UDP** |
+| Can perform **URL-based routing** | Designed for high-performance traffic |
+| Can perform **host-based routing** | Provides very low latency |
+| Supports **session persistence (sticky sessions)** | Preserves the **client source IP address** |
+| Supports advanced traffic distribution | Does not provide advanced Layer 7 routing |
+| Supports health checks for backend servers | No URL-based routing |
+| Can distribute traffic across multiple backend servers | No host-based routing |
+| Best for **web applications and APIs** | Does not provide application-level HTTP routing |
 
 **Use Cases**
 
-```text
-1. TCP Applications
-   └── Distribute TCP connections across backend servers
-
-2. UDP Applications
-   └── Distribute UDP traffic across backend servers
-
-3. Gaming Applications
-   └── Handle low-latency game traffic
-
-4. DNS Services
-   └── Distribute DNS traffic across DNS servers
-
-5. Real-Time Applications
-   └── Handle latency-sensitive network traffic
-
-6. Voice Applications
-   └── Handle real-time voice communication traffic
-
-7. Video / Media Applications
-   └── Handle high-performance network connections
-
-8. IoT Applications
-   └── Distribute TCP/UDP connections from IoT devices
-
-9. Custom TCP Applications
-   └── Load balance applications using custom TCP protocols
-
-10. High-Performance Applications
-    └── Handle large volumes of network traffic
-
-11. Low-Latency Applications
-    └── Minimize load-balancing overhead
-
-12. Source IP-Based Applications
-    └── Preserve the original client source IP
-
-13. IP-Based Access Control
-    └── Backend can use the original client IP for access decisions
-
-14. Network Services
-    └── Distribute network-level connections across servers
-
-15. Real-Time Communication
-    └── Support latency-sensitive communication systems
-
-16. High-Throughput Services
-    └── Handle large amounts of TCP/UDP traffic efficiently
-```
+| **#** | **OCI Load Balancer (LB)** | **OCI Network Load Balancer (NLB)** |
+|---:|---|---|
+| **1** | **Websites**<br>└── Load balance traffic between multiple web servers | **TCP Applications**<br>└── Distribute TCP connections across backend servers |
+| **2** | **Web Applications**<br>└── Distribute HTTP/HTTPS requests across application servers | **UDP Applications**<br>└── Distribute UDP traffic across backend servers |
+| **3** | **REST APIs**<br>└── Distribute API requests across multiple backend servers | **Gaming Applications**<br>└── Handle low-latency game traffic |
+| **4** | **HTTPS Applications**<br>└── Handle SSL/TLS termination | **DNS Services**<br>└── Distribute DNS traffic across DNS servers |
+| **5** | **URL-Based Routing**<br>└── `/api` → API Servers<br>└── `/app` → Application Servers<br>└── `/admin` → Admin Servers | **Real-Time Applications**<br>└── Handle latency-sensitive network traffic |
+| **6** | **Host-Based Routing**<br>└── `api.example.com` → API Servers<br>└── `app.example.com` → Application Servers | **Voice Applications**<br>└── Handle real-time voice communication traffic |
+| **7** | **High Availability**<br>└── Send traffic only to healthy backend servers | **Video / Media Applications**<br>└── Handle high-performance network connections |
+| **8** | **Session-Based Applications**<br>└── Maintain user sessions using session persistence | **IoT Applications**<br>└── Distribute TCP/UDP connections from IoT devices |
+| **9** | **E-Commerce Websites**<br>└── Distribute shopping and checkout traffic | **Custom TCP Applications**<br>└── Load balance applications using custom TCP protocols |
+| **10** | **Enterprise Portals**<br>└── Balance traffic across multiple application servers | **High-Performance Applications**<br>└── Handle large volumes of network traffic |
+| **11** | **Public-Facing Applications**<br>└── Provide a single public entry point for users | **Low-Latency Applications**<br>└── Minimize load-balancing overhead |
+| **12** | **API Gateways / Backend APIs**<br>└── Distribute large numbers of HTTP/HTTPS API requests | **Source IP-Based Applications**<br>└── Preserve the original client source IP |
+| **13** | **Multi-Tier Applications**<br>└── Distribute web/application tier traffic | **IP-Based Access Control**<br>└── Backend can use the original client IP for access decisions |
+| **14** | **SSL/TLS Offloading**<br>└── Handle HTTPS encryption at the Load Balancer | **Network Services**<br>└── Distribute network-level connections across servers |
+| **15** | **Application Health Monitoring**<br>└── Remove unhealthy backend servers from traffic | **Real-Time Communication**<br>└── Support latency-sensitive communication systems |
+| **16** | **Scalable Web Applications**<br>└── Add or remove backend servers without changing the client endpoint | **High-Throughput Services**<br>└── Handle large amounts of TCP/UDP traffic efficiently |
 
 - **step 2:-**
 <img width="1361" height="579" alt="image" src="https://github.com/user-attachments/assets/88d3b674-137c-45a0-a601-c42322d927fe" />
