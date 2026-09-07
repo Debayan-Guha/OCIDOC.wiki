@@ -1,3 +1,10 @@
+# 3 tier
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/2bff71c6-ebcd-4f9b-b61d-345989908659" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/d4b65d35-af03-4c34-87c2-cd9a76d2d471" />
+<img width="1376" height="768" alt="Gemini_Generated_Image_70qc7o70qc7o70qc" src="https://github.com/user-attachments/assets/0baf418a-4933-4b74-95b1-a41e2bcd298e" />
+
+
 # setting up loadbalancer and run application
 
 - **step 1:-**
@@ -234,13 +241,13 @@ Without these rules, the load balancer cannot receive user traffic or send healt
 
 3. **checking backend security list**
 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/5f60685f-8e5e-48b5-98fa-69e5c261291b" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f5260b1c-ce38-4726-97fe-17a5b6ba164e" />
 
 Current backend security list **does not have ingress rules** that explicitly allow traffic from the load balancer to reach your application instances.
 
 Even though the instances are running and the application is listening on the correct port, the security list is blocking the traffic because there is no rule permitting it. This is why the load balancer health checks are failing and showing a "Critical" status.
 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/8119300b-1574-4190-93bc-2c52f7e4b100" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/2459659e-b062-4103-9e74-7a3b5a0566bf" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/610d3f0c-a44f-4dad-aee2-a600491528bd" />
 
 
