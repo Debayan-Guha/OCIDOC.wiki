@@ -258,7 +258,7 @@ High TTL → IP address is cached longer, fewer DNS queries, but changes take lo
 
 
 
-# setting up dns
+# setting up dns - public zone
 
 **step 1:-** 
 
@@ -270,3 +270,6 @@ High TTL → IP address is cached longer, fewer DNS queries, but changes take lo
 
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/28a30b61-e466-4778-b618-fd75bd3f4fd7" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/9e85f88a-d196-40a1-9555-b66ee95363af" />
+
+
+
