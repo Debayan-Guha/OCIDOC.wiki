@@ -1,3 +1,16 @@
+# OCI Private DNS: Private Views and Zones Architecture
+
+## 1. Core Definitions
+* **Private Zone:** The static database or container that stores your DNS records (such as `A` records mapping hostnames to private IP addresses for domains like `internal.local`). 
+* **Private View:** The logical container and access-control lens that links one or multiple Private Zones to a VCN, determining which networks have permission to resolve those DNS records.
+
+## 2. Cross-Zone and Inter-VM Communication
+* **Resolution via Shared Views:** Private zones do not communicate with each other directly; rather, they are bridged together by being attached to the same **Private View**.
+* **Inter-VM Resolution:** When a Virtual Machine in **Zone A** needs to talk to a Virtual Machine in **Zone B**, both zones must be associated with the same Private View and linked to your VCN. 
+* **Seamless Querying:** OCI's internal DNS resolver uses the shared view to resolve hostnames across both distinct zones, allowing instances to discover and communicate with each other effortlessly.
+
+
+
 # OCI DNS: Public Zone and Private Zone
 
 ## Public DNS Zone
