@@ -76,6 +76,8 @@ The OCI Load Balancer is a separate, fully managed PaaS service where the Listen
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/89e0df88-a472-4d70-a0ff-13f4d738d829" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/89346a52-0b73-488b-a7fa-d185fb191de0" />
 
+Same-VCN traffic is handled automatically by OCI's local routing, so no custom route rule is required between the Web, App, and DB subnets.
+
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/5a179002-0a13-4105-a2bb-a46b079223df" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/ea6ce11c-f0e2-437e-9526-e1c630ec8462" />
 
@@ -116,8 +118,19 @@ Ensure the web server (HTTPD/Apache) and the application are running and that th
 
 <img width="663" height="224" alt="image" src="https://github.com/user-attachments/assets/59b34fac-c173-42d8-ab18-10a833356ade" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/511c9bdb-00f2-45f3-a292-4b018ee38e8c" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/6fb729c7-f893-4ae2-8685-cc77146c8cc4" />
+<img width="1365" height="426" alt="image" src="https://github.com/user-attachments/assets/d7233c2a-d302-46de-ba8f-9a492b5d2774" />
 
+By default, Apache has directory listing turned off for security reasons. When a request comes in for / and no index file is present, Apache looks for a file to display, fails to find one, and blocks access with a 403 Forbidden error.
+
+To fix this and get a 200 OK response for your health check, ensure your static website files (including your index.html) are copied back into the directory.
+**step 3:-**
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/63fd9528-edcf-436c-bda6-1ca77a83e0e8" />
+
+ 
+# access through lb ip
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/dcdd2e1c-5080-490c-a49b-4f895d6f2b29" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/bf6b11e0-d8ce-4afc-abfa-a1c9dc9d695e" />
 
 
 
