@@ -273,3 +273,62 @@ High TTL → IP address is cached longer, fewer DNS queries, but changes take lo
 
 
 
+
+
+
+
+# setting up dns - private zone
+
+**step 1:-**
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/da3ee26f-cfa8-4ff8-9412-453ae700dedb" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/8e63272b-f0ae-4cc7-a981-04bf385662af" />
+
+As observed directly within the Oracle Cloud Infrastructure (OCI) console under the subnet details, when the **DNS Domain Name** field displays the message *"DNS isn't enabled for this subnet,"* it indicates that automatic fully qualified domain name (FQDN) and hostname generation is entirely inactive. This limitation arises fundamentally because a `dns_label` was not provided during the initial creation phase of either the parent Virtual Cloud Network (VCN) or the subnet itself. Furthermore, OCI architecture does not permit administrators to retroactively enable, add, or modify a `dns_label` on existing VCNs or subnets once they have already been provisioned. 
+
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/db70be1d-b1b2-4e09-98bb-eebebe7b5ebd" />
+
+We only need to provide the DNS label; OCI will automatically map and generate the full domain name.
+
+
+**step 2:-**
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/b6d66be7-2351-43a0-884b-4ec74f07b6d0" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/91dc48a5-f349-4478-8827-05845c768c72" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/39c1dbb3-7299-4a2f-bd8f-3448e6c4bdc1" />
+
+
+
+**step 3:-**
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/c093f491-6bb2-4b39-8aff-47bb3f97cad3" />
+
+Now we can see the FQDN! It is automatically attached and managed by OCI. This only happens when we give a DNS label or enable DNS resolution in both the VCN and the subnet.
+
+
+**step 4:-**
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/74728aa8-ea13-4fbc-a398-9dd11d782291" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/b2ad2c2e-5785-4d9d-82f0-fb560017b13b" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/80f10682-8871-4ba6-9e3d-b062a7f2efb7" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/56ad060b-718b-464f-9300-17fd0aa6d75a" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/afe2228c-b3cc-49c5-a67a-c478481a8d26" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/b878bbcb-b840-4746-8a38-502df4b84586" />
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/3eae1aea-f4ca-40b5-9519-0e515a79cd5e" />
+
+
+
+**step 5:-**
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/182eb575-c4e1-45aa-ba92-669e78e02b3b" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/d2a43a98-81e3-451d-8a41-a305672ac421" />
+
+
+When DNS labels are properly configured during the initial creation of both the VCN and its subnets, OCI automatically generates, attaches, and manages the Internal FQDNs for all compute instances. Because this native name resolution is fully automated and maintained by the cloud platform from the ground up, administrators never need to manually modify or manage private DNS records for standard instance-to-instance communication.
+
+
+
+
+
