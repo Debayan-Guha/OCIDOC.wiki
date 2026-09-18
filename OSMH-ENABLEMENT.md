@@ -28,15 +28,6 @@ OSMH supports both **Group-Based Management** and **Individual Instance Manageme
 * **Standalone / Individual Instance Management:** For custom, non-standard, or highly critical Virtual Machines that cannot follow a standardized group policy, OSMH allows you to target individual instances directly. You can inspect software packages, schedule maintenance, and trigger patches specifically on a single VM without affecting any other instances in your compartment.
 
 
-# steps
-
-**step 1:-** Create the Dynamic Group
-
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/e102ae2a-9e50-4324-9226-24022d5dd570" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/5de5e3d0-37b1-4fa7-97c2-c516f23cde5f" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/18c3b67b-8da4-4abf-b015-4a1382039d44" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/6e54c943-37bd-40c3-b5a5-a8e3721e830d" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/1f8eb19f-206b-41e1-a939-cd8478137a1d" />
 
 
 
