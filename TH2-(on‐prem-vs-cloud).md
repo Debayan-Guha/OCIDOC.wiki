@@ -37,3 +37,13 @@ CLOUD (OCI)
 │  👨‍💻 You just use the console/API    │
 └─────────────────────────────────────┘
 ```
+
+---
+
+| Feature | Capital Expenditure (CapEx) | Operational Expenditure (OpEx) |
+| :--- | :--- | :--- |
+| **Definition** | Upfront investment in long-term assets | Ongoing costs to run day-to-day operations |
+| **Payment Model** | Large upfront payment | Small, recurring payments (monthly/annual) |
+| **Financial Statement** | Balance Sheet (Asset) & Cash Flow | Income Statement (Expense) |
+| **Tax Treatment** | Deducted slowly over time (Depreciation) | Fully deducted in the current tax year |
+| **Value Horizon** | Long-term (>1 year) | Short-term (<1 year) |
