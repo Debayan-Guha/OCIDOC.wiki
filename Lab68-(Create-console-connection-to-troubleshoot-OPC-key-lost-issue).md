@@ -23,63 +23,56 @@
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/c05f2fbf-1a92-4586-af51-5b03de297ab1" />
 
 
-**step 4:** A screen full of code will appear. Use your arrow keys to scroll down until you find the long line starting with `linux` and go to the very end of that line and then Type a space and add: `rd.break`.
+**step 4:** A screen full of code will appear. Use your arrow keys to scroll down until you find the long line starting with `linux` and go to the very end of that line and then Type a space and add: `init=/bin/bash`.
 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/15b9287e-6d52-45b0-bdff-10bc5a0c8c64" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/31f0a23c-a0ae-45cb-bdfc-89e80207b65a" />
 
 
 **step 5:** Press `Ctrl + X` (or `F10`) to boot using these modified settings. This will drop you into an emergency rescue shell.
 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/9c2e93e9-b400-4181-885c-f699a9217a2d" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/ccf56f08-4fdf-40b3-b9a0-3ff09edc80fe" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/dbcc7967-59cd-4332-ab01-946714e8e05a" />
 
 
 **step 6:** Remount the root file system as read-write.
 
 ```bash
-mount -o remount,rw /sysroot
+mount -o remount,rw /
 ```
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/18844dca-955e-4dbc-9f36-dd42ec6259d9" />
+```bash
+mount | grep " / "
+```
+```bash
+/usr/sbin/load_policy -i
+```
+```bash
+cd /home/opc/.ssh && ls -l
+```
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/b15c174d-b438-401e-a235-bd5666516ba6" />
 
 
-
-**step 7:** Chroot into the system environment.
+**step 7:** Taking the backup of the existing key.
 
 ```bash
-chroot /sysroot
+cp authorized_keys authorized_keys.bak && ls -l
 ```
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/1572df8b-cb01-4910-95ff-4a99837b1cb8" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/d1733391-38ca-4690-a330-3db89aa1bb20" />
 
 
-**step 8:** Set a password for the `opc` user.
+**step 8:** Adding new public key.
 
-```bash
-passwd opc
-```
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/61fccc1b-2849-4cd1-861c-b64dfb74c9ef" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/7aba93c6-e5a5-4d00-bb71-3946075fc54e" />
 
 
+**step 9:** Change the permission of the new added key.
 
-**step 9:** Permit `root`/`opc` password logins via the console. ***Oracle Linux instances explicitly block password logins for the opc user over a local connection by default, even if a password is valid.***
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/43f14d2d-750d-4c50-abe9-f69ab38ea7ed" />
 
-```bash
-# Permit root/opc password logins via the console
+**step 10:** Reboot.
 
-echo "ttyS0" >> /etc/securetty
-echo "tty1" >> /etc/securetty
-```
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/89b7c966-2f98-4282-88e2-743914abc660" />
-
-
-**step 10:** Exit and reboot.
-
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/4f9c7a19-6679-4913-aa5c-1439d0e3fc72" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/92dbf756-a6d6-48c1-a0d5-eb901cbcfeb1" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f23f4363-aca3-48d9-a34d-ef0f4396053a" />
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/09f92a10-f7e1-4be2-8eef-4ec67129d5c7" />
 
 
-**step 10:**
 
 
 
