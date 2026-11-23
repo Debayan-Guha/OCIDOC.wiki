@@ -159,13 +159,24 @@ This workflow lets you preview the import during `terraform plan` and automatica
    * Copy the **OCID** of the existing resource from the OCI Console or OCI CLI (for example, `ocid1.vcn.oc1.iad.aaaaaaaaxxxxx`).
 
 2. **Add an `import` Block in Your `.tf` File:**
-   * Create a file (such as `imports.tf`) specifying the target Terraform resource address and the OCI resource OCID:
+   * Create a file (such as `imports.tf`) specifying the target Terraform address and the OCI resource OCID.
+
+   * **Option A: Importing Directly into a Root Resource**
      ```hcl
      import {
        to = oci_core_vcn.imported_vcn
        id = "ocid1.vcn.oc1.iad.aaaaaaaaxxxxx"
      }
      ```
+
+   * **Option B: Importing into a Module (e.g., with `for_each`)**
+     ```hcl
+     import {
+       to = module.vcn["prod_vcn"].oci_core_vcn.this
+       id = "ocid1.vcn.oc1.iad.aaaaaaaaxxxxx"
+     }
+     ```
+     *(Note: Replace `oci_core_vcn.this` with the exact resource name defined inside your module.)*
 
 3. **Auto-Generate the HCL Resource Configuration:**
    * Run `terraform plan` with the `-generate-config-out` flag so Terraform inspects the live OCI resource and writes its configuration automatically:
