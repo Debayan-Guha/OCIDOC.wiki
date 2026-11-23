@@ -187,44 +187,45 @@ This workflow lets you preview the import during `terraform plan` and automatica
 
 
 
-## 5. Suppose you want to change the name (display_name) of an existing OCI resource managed by Terraform. How can you determine whether Terraform will update the resource in place or destroy and recreate it? How can you safely change the resource name without recreating the existing OCI resource?
+## 5. Suppose you want to change the name (`display_name`) of an existing OCI resource managed by Terraform. How can you determine whether Terraform will update the resource in place or destroy and recreate it? How can you safely change the resource name without recreating the existing OCI resource?
 
 ### How to Determine In-Place Update vs. Destroy and Recreate
 
 1. **Run `terraform plan` and Check the Action Symbol:**
-   * Update the `display_name` value in your `.tf` file and run `terraform plan`.
-   * **`~` (Update in-place):** Confirms Terraform will modify the existing OCI resource's name without recreating it (`Plan: 0 to add, 1 to change, 0 to destroy`).
-   * **`-/+` (Destroy and create replacement):** Indicates the attribute cannot be updated in place. Terraform will display **`# forces replacement`** next to the attribute causing the recreation.
+   * Update the configuration in your `.tf` file and run `terraform plan`.
+   * **`~` (Update in-place):** Confirms Terraform will modify the existing OCI resource without recreating it (`Plan: 0 to add, 1 to change, 0 to destroy`).
+   * **`-/+` (Destroy and create replacement):** Indicates Terraform plans to destroy the existing resource and create a new one (`# forces replacement`).
 
 2. **Check the OCI Terraform Provider Documentation:**
-   * In the resource's documentation, attributes marked **`(Updatable)`**—such as `display_name` on Compute instances, VCNs, Subnets, and Block Volumes—are always updated in place.
+   * In the OCI provider documentation, attributes marked **`(Updatable)`**—such as `display_name` on Compute instances, VCNs, and Subnets—are updated in place.
 
 
 ### How to Safely Change the Resource Name Without Recreating It
 
-For standard OCI resources, simply updating `display_name` in your `.tf` configuration is enough:
+When changing both the OCI `display_name` and the Terraform resource/module identifier (such as a `for_each` map key), use a `moved` block so Terraform updates the state address instead of recreating the resource:
 
-1. **Update `display_name` in Your `.tf` File:**
+1. **Update the Name in Your Main Configuration File:**
+   * Change the key/name (e.g., from `"flipkart_vm"` to `"flipkart_vm1"`) and update `display_name` in your `.tf` configuration.
+
+2. **Create a `moved.tf` File with a `moved` Block:**
    ```hcl
-   resource "oci_core_instance" "web_server" {
-     compartment_id      = var.compartment_id
-     availability_domain = var.ad
-     shape               = "VM.Standard.E4.Flex"
-     display_name        = "prod-web-server-01" # Updated from "dev-web-server-01"
+   moved {
+     from = module.instance["flipkart_vm"]
+     to   = module.instance["flipkart_vm1"]
    }
    ```
 
-2. **Verify the Plan:**
+3. **Verify the Plan:**
    ```bash
    terraform plan
    ```
-   * Ensure the output shows **`~ update in-place`** and **`0 to destroy`**. (Be sure not to rename the Terraform resource block header `"web_server"` itself, as changing the block identifier causes Terraform to treat it as a new resource.)
+   * Confirm the output shows **`# module.instance["flipkart_vm"] has moved to module.instance["flipkart_vm1"]`**, **`~ update in-place`**, and **`0 to destroy`**.
 
-3. **Apply the Update:**
+4. **Apply and Clean Up:**
    ```bash
    terraform apply
    ```
-   * Terraform calls the OCI Update API and renames the existing resource cleanly with zero downtime.
+   * Terraform updates the state mapping and renames the existing OCI resource in place with zero downtime. Once applied across all environments, you can delete `moved.tf`.
 
 
 
