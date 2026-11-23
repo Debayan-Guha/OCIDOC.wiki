@@ -174,7 +174,8 @@ This workflow lets you preview the import during `terraform plan` and automatica
      ```
 
 4. **Review and Clean Up the Generated `.tf` File:**
-   * Open `generated_vcn.tf` and remove read-only or computed attributes (such as `id`, `time_created`, or `state`) so the configuration stays clean and maintainable.
+   * Open `generated_vcn.tf`, copy the resource block, and paste it into your main Terraform configuration file so the configuration stays clean and maintainable.
+   * Delete `generated_vcn.tf` afterward so you don't end up with duplicate resource definitions or leftover temporary files.
 
 5. **Apply the Import to Update State:**
    * Run `terraform apply` to record the resource in `terraform.tfstate`:
