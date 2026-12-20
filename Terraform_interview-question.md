@@ -415,6 +415,64 @@ Terraform requires sensitive values—such as OCI API signing keys, Autonomous D
 
 
 
+## 9. Can you walk me through your Standard Terraform Workflow & which Commands do you use at Each Stage
+
+
+### Stage 1: Write & Configure Code (Configuration-Driven Setup)
+* **What I Do:**
+  * Keep core infrastructure logic modular inside reusable `.tf` files (`main.tf`, `variables.tf`, `outputs.tf`, `providers.tf`) and supply environment-specific values (CIDR blocks, compartment OCIDs, shapes, instance counts) strictly inside `.tfvars` files (`dev.tfvars`, `prod.tfvars`).
+  * Ensure sensitive files (`*.tfvars`, `.terraform/`, `*.tfstate`) are listed in `.gitignore`.
+
+### Stage 2: Initialize the Working Directory (`terraform init`)
+* **Command Used:**
+  ```bash
+  terraform init
+  ```
+  *(Or `terraform init -upgrade` when updating provider/module versions)*
+* **What Happens:**
+  * Downloads the required **OCI Provider plugin** (`hashicorp/oci`), initializes all local/remote **modules**, and connects to the **Remote State Backend** (such as an OCI Object Storage S3-compatible bucket with state locking).
+
+### Stage 3: Format & Validate Syntax (`terraform fmt` & `terraform validate`)
+* **Commands Used:**
+  ```bash
+  terraform fmt -recursive
+  terraform validate
+  ```
+* **What Happens:**
+  * `terraform fmt -recursive` formats all `.tf` and `.tfvars` files to canonical HCL style across root and child modules.
+  * `terraform validate` checks syntax, variable types, and internal resource references locally before making any API calls to OCI.
+
+### Stage 4: Preview & Review Execution Plan (`terraform plan`)
+* **Command Used:**
+  ```bash
+  terraform plan -var-file="dev.tfvars" -out="tfplan.out"
+  ```
+* **What Happens:**
+  * Refreshes current OCI resource state, compares desired `.tf` configuration against existing infrastructure, and outputs a color-coded execution plan:
+    * **`+` (Create):** New resources to be provisioned.
+    * **`~` (Update in-place):** Non-destructive updates (e.g., adding a Security List rule or tag).
+    * **`-/+` (Destroy & Recreate):** Destructive replacement (checked carefully so running VMs or volumes aren't wiped accidentally!).
+  * Saving `-out="tfplan.out"` guarantees the exact reviewed plan is what gets executed next.
+
+### Stage 5: Provision / Apply Changes (`terraform apply`)
+* **Command Used:**
+  ```bash
+  terraform apply "tfplan.out"
+  ```
+  *(Or `terraform apply -var-file="dev.tfvars"` with interactive `yes` approval)*
+* **What Happens:**
+  * Acquires a state lock, calls the OCI APIs in dependency order (e.g., VCN -> Subnet -> Compute -> Block Volume Attachment), provisions the resources, and updates `terraform.tfstate` along with `terraform output` values (like Private/Public IPs and OCIDs).
+
+### Stage 6: Verify & Clean Up (`terraform destroy`)
+* **Commands Used:**
+  ```bash
+  terraform output
+  terraform state list
+  terraform destroy -var-file="dev.tfvars"   # Used only when tearing down test/lab environments
+  ```
+* **What Happens:**
+  * `terraform output` and `terraform state list` confirm all expected resources are tracked cleanly in state (paired with verification in the OCI Console).
+  * `terraform destroy -var-file="dev.tfvars"` cleanly tears down temporary dev/lab environments in reverse dependency order to prevent idle cloud costs.
 
 
 
